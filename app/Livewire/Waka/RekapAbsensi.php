@@ -7,6 +7,7 @@ use App\Models\Kelas;
 use App\Models\PengaturanAkademik;
 use App\Models\Siswa;
 use App\Support\CsvSanitizer;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -27,12 +28,17 @@ class RekapAbsensi extends Component
 
     public $search = '';
 
+    public string $viewMode = 'summary'; // summary | matrix
+
+    public string $matrixMonth = '';
+
     public function mount()
     {
         $this->ensureWakaOrAdmin();
         [$semStart, $semEnd] = PengaturanAkademik::activeSemesterWindow();
         $this->startDate = $semStart ?: date('Y-m-01');
         $this->endDate = $semEnd ?: date('Y-m-d');
+        $this->matrixMonth = date('Y-m');
     }
 
     private function ensureWakaOrAdmin(): void
@@ -213,11 +219,57 @@ class RekapAbsensi extends Component
             'total' => $totalCount,
         ];
 
+        $matrixDays = 0;
+        $matrixMonthLabel = '';
+        $dailyMatrix = [];
+
+        if ($this->viewMode === 'matrix') {
+            try {
+                $monthAnchor = Carbon::createFromFormat('Y-m', $this->matrixMonth ?: date('Y-m'))?->startOfMonth() ?? now()->startOfMonth();
+            } catch (\Throwable) {
+                $monthAnchor = now()->startOfMonth();
+            }
+
+            $matrixDays = $monthAnchor->daysInMonth;
+            $matrixMonthLabel = $monthAnchor->translatedFormat('F Y');
+            $mStart = $monthAnchor->toDateString();
+            $mEnd = $monthAnchor->copy()->endOfMonth()->toDateString();
+
+            if ($siswaIds->isNotEmpty()) {
+                // Single batched indexed query for current page students across the selected month.
+                $matrixRows = Absensi::whereIn('siswa_id', $siswaIds)
+                    ->whereDate('tanggal', '>=', $mStart)
+                    ->whereDate('tanggal', '<=', $mEnd)
+                    ->orderBy('tanggal')
+                    ->get(['siswa_id', 'tanggal', 'status']);
+
+                $rankStatus = static fn (?string $status): int => match ($status) {
+                    'alfa' => 4,
+                    'sakit' => 3,
+                    'izin' => 2,
+                    'hadir' => 1,
+                    default => 0,
+                };
+                foreach ($matrixRows as $row) {
+                    $day = (int) Carbon::parse((string) $row->tanggal)->day;
+                    $sid = (int) $row->siswa_id;
+                    $st = (string) $row->status;
+                    $prev = $dailyMatrix[$sid][$day] ?? null;
+                    if ($prev === null || $rankStatus($st) >= $rankStatus($prev)) {
+                        $dailyMatrix[$sid][$day] = $st;
+                    }
+                }
+            }
+        }
+
         return view('livewire.waka.rekap-absensi', [
             'siswas' => $siswas,
             'rekapData' => $rekapData,
             'kelases' => $kelases,
             'summaryStats' => $summaryStats,
+            'matrixDays' => $matrixDays,
+            'matrixMonthLabel' => $matrixMonthLabel,
+            'dailyMatrix' => $dailyMatrix,
         ])->layout('layouts.app', ['header' => 'Rekapitulasi Absensi']);
     }
 }

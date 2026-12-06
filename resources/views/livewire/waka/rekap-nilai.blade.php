@@ -121,7 +121,7 @@
                 <tbody class="divide-y divide-border-default/60 font-body-default text-text-main">
                     @forelse($siswas as $s)
                         @php $n = $rekapNilai[$s->id] ?? ['tugas'=>'-','uh'=>'-','pts'=>'-','pas'=>'-','rata_rata'=>'-']; @endphp
-                        <tr class="hover:bg-slate-50 transition-colors">
+                        <tr class="hover:bg-surface-container-low transition-colors">
                             <td class="py-3.5 px-5">
                                 <div class="flex items-center gap-3">
                                     <div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-xs shrink-0">
@@ -145,24 +145,21 @@
                                     $isNumeric = is_numeric($n['rata_rata']);
                                     $val = $isNumeric ? (float)$n['rata_rata'] : null;
                                 @endphp
-                                @if($isNumeric)
-                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold {{ $val >= 75 ? 'bg-status-hadir/15 text-status-hadir border border-status-hadir/30' : 'bg-status-alfa/15 text-status-alfa border border-status-alfa/30' }}">
-                                        <span>{{ $val }}</span>
-                                        <span>&bull;</span>
-                                        <span class="text-[10px] uppercase">{{ $val >= 75 ? 'Tuntas' : 'Remedi' }}</span>
-                                    </span>
-                                @else
-                                    <span class="text-xs text-outline italic">Belum Ada</span>
-                                @endif
+                                    @if($isNumeric)
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tabular-nums {{ $val >= $kkmDefault ? 'bg-status-hadir/15 text-status-hadir border border-status-hadir/30' : 'bg-status-alfa/15 text-status-alfa border border-status-alfa/30' }}">
+                                            <span>{{ $val }}</span>
+                                            <span>&bull;</span>
+                                            <span class="text-[10px] uppercase">{{ $val >= $kkmDefault ? 'Tuntas' : 'Remedi' }}</span>
+                                        </span>
+                                    @else
+                                        <span class="text-xs text-outline italic">Belum Ada</span>
+                                    @endif
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="py-12 px-4 text-center text-on-surface-variant">
-                                <div class="flex flex-col items-center justify-center gap-2">
-                                    <svg class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
-                                    <p class="font-label-md text-sm font-semibold">Tidak ada data rekap nilai ditemukan.</p>
-                                </div>
+                            <td colspan="7" class="p-6">
+                                <x-empty-state title="Tidak ada data rekap nilai" description="Tidak ada data rekap nilai formatif ditemukan untuk filter yang dipilih." />
                             </td>
                         </tr>
                     @endforelse
@@ -170,9 +167,12 @@
             </table>
         </div>
 
-        @if($siswas->hasPages())
-            <div class="p-4 border-t border-border-default bg-surface-container-low">
-                {{ $siswas->links() }}
+        @if($siswas->hasPages() || $siswas->total() > 0)
+            <div class="p-4 border-t border-border-default bg-surface flex flex-col sm:flex-row sm:items-center justify-between gap-3 print:hidden">
+                <x-pagination-summary :paginator="$siswas" />
+                @if($siswas->hasPages())
+                    <div>{{ $siswas->links() }}</div>
+                @endif
             </div>
         @endif
     </div>

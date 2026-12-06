@@ -20,6 +20,8 @@ class JadwalManager extends Component
 
     public $selectedKelas = '';
 
+    public string $viewMode = 'table'; // table | grid
+
     // CRUD State
     public $isFormOpen = false;
 
@@ -210,7 +212,7 @@ class JadwalManager extends Component
             });
         }
 
-        if (! empty($this->selectedHari)) {
+        if (! empty($this->selectedHari) && $this->viewMode === 'table') {
             $query->where('hari', $this->selectedHari);
         }
 
@@ -218,7 +220,19 @@ class JadwalManager extends Component
             $query->where('kelas_id', $this->selectedKelas);
         }
 
-        $jadwals = $query->orderBy('hari')->orderBy('jam_ke')->paginate(10);
+        $jadwals = (clone $query)->orderBy('hari')->orderBy('jam_ke')->paginate(10);
+
+        $gridDays = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        $gridCells = [];
+        $gridMaxJam = 0;
+
+        if ($this->viewMode === 'grid') {
+            $gridItems = (clone $query)->orderBy('jam_ke')->get();
+            $gridMaxJam = (int) ($gridItems->max('jam_ke') ?? 0);
+            foreach ($gridItems as $item) {
+                $gridCells[$item->jam_ke][$item->hari][] = $item;
+            }
+        }
 
         if ($isOwn) {
             $kelasIds = JadwalPelajaran::where('guru_id', $ownGuruId)->pluck('kelas_id')->unique();
@@ -242,6 +256,9 @@ class JadwalManager extends Component
             'gurus' => $gurus,
             'totalJadwal' => $totalJadwal,
             'totalGuruMengajar' => $totalGuruMengajar,
+            'gridDays' => $gridDays,
+            'gridCells' => $gridCells,
+            'gridMaxJam' => $gridMaxJam,
         ])->layout('layouts.app', ['header' => 'Manajemen Jadwal Pelajaran']);
     }
 }

@@ -3,10 +3,12 @@
 namespace Tests\Feature;
 
 use App\Livewire\Waka\JadwalManager;
+use App\Livewire\Waka\LaporanAkademik;
 use App\Livewire\Waka\RekapAbsensi;
 use App\Livewire\Waka\RekapNilai;
 use App\Models\Absensi;
 use App\Models\Guru;
+use App\Models\JadwalPelajaran;
 use App\Models\Kelas;
 use App\Models\Mapel;
 use App\Models\NilaiFormatif;
@@ -262,5 +264,105 @@ class WakaTest extends TestCase
             ->assertDontSee('94.2%')
             ->assertDontSee('5.8%')
             ->assertDontSee('Sangat Baik');
+    }
+
+    public function test_rekap_absensi_monthly_matrix_mode_renders_daily_cells(): void
+    {
+        $kelas = Kelas::first();
+        $siswa = Siswa::create([
+            'nisn' => '0077770001',
+            'nama' => 'Siswa Matriks Bulanan',
+            'kelas_id' => $kelas->id,
+        ]);
+
+        Absensi::create([
+            'siswa_id' => $siswa->id,
+            'jadwal_id' => 1,
+            'tanggal' => '2026-08-05',
+            'status' => 'hadir',
+            'dicatat_oleh' => $this->wakaUser->id,
+        ]);
+        Absensi::create([
+            'siswa_id' => $siswa->id,
+            'jadwal_id' => 1,
+            'tanggal' => '2026-08-12',
+            'status' => 'alfa',
+            'dicatat_oleh' => $this->wakaUser->id,
+        ]);
+
+        Livewire::actingAs($this->wakaUser)
+            ->test(RekapAbsensi::class)
+            ->set('viewMode', 'matrix')
+            ->set('matrixMonth', '2026-08')
+            ->assertSet('viewMode', 'matrix')
+            ->assertSee('Matriks Kehadiran Harian')
+            ->assertSee('Siswa Matriks Bulanan')
+            ->assertViewHas('matrixDays', 31)
+            ->assertViewHas('dailyMatrix', fn (array $m) => ($m[$siswa->id][5] ?? null) === 'hadir' && ($m[$siswa->id][12] ?? null) === 'alfa');
+    }
+
+    public function test_laporan_akademik_renders_weekly_trend_attention_classes_and_subject_breakdown(): void
+    {
+        $kelas = Kelas::create(['tingkat' => 'XII', 'nama_kelas' => 'XII-Attention']);
+        $mapel = Mapel::first();
+        $guru = Guru::first();
+        $siswa = Siswa::create(['nisn' => '0077770099', 'nama' => 'Siswa Analitik', 'kelas_id' => $kelas->id]);
+
+        Absensi::create([
+            'siswa_id' => $siswa->id,
+            'jadwal_id' => 1,
+            'tanggal' => now()->toDateString(),
+            'status' => 'alfa',
+            'dicatat_oleh' => $this->wakaUser->id,
+        ]);
+        NilaiFormatif::create([
+            'siswa_id' => $siswa->id,
+            'guru_id' => $guru->id,
+            'mapel_id' => $mapel->id,
+            'jenis' => 'tugas',
+            'tanggal' => now()->toDateString(),
+            'nilai' => 60,
+        ]);
+
+        Livewire::actingAs($this->wakaUser)
+            ->test(LaporanAkademik::class)
+            ->assertSee('Tren Kehadiran 6 Minggu Terakhir')
+            ->assertSee('Perlu Perhatian')
+            ->assertSee('XII-Attention')
+            ->assertSee($mapel->nama_mapel)
+            ->assertViewHas('hasTrendData', true);
+    }
+
+    public function test_jadwal_manager_weekly_grid_mode_renders_and_scopes_for_guru(): void
+    {
+        $guruUser = User::where('email', 'guru@smartakademik.test')->first();
+        $otherGuru = Guru::where('user_id', '!=', $guruUser->id)->first();
+        $kelas = Kelas::first();
+        $mapelForeign = Mapel::create(['kode_mapel' => 'GEO-GRID', 'nama_mapel' => 'Geografi Eksklusif']);
+
+        if ($otherGuru) {
+            JadwalPelajaran::create([
+                'kelas_id' => $kelas->id,
+                'mapel_id' => $mapelForeign->id,
+                'guru_id' => $otherGuru->id,
+                'hari' => 'Jumat',
+                'jam_ke' => 4,
+                'waktu_mulai' => '09:30',
+                'waktu_selesai' => '11:00',
+            ]);
+        }
+
+        // Waka sees Grid Mingguan with all classes/subjects
+        Livewire::actingAs($this->wakaUser)
+            ->test(JadwalManager::class)
+            ->set('viewMode', 'grid')
+            ->assertSee('Senin')
+            ->assertSee('Jam 1');
+
+        // Guru in grid mode only sees own schedules, never another guru's exclusive subject
+        Livewire::actingAs($guruUser)
+            ->test(JadwalManager::class)
+            ->set('viewMode', 'grid')
+            ->assertDontSee('Geografi Eksklusif');
     }
 }
