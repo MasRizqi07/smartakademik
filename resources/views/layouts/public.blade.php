@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ $title ?? 'Portal Akademik Terpadu' }} — SmartAkademik MAN 4 Jombang</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <meta name="description" content="Sistem Informasi & Manajemen Akademik Digital MAN 4 Jombang. Presensi presisi, rapor kurikulum merdeka, dan transparansi pembelajaran terpadu.">
 
     <!-- Fonts -->
@@ -23,10 +24,8 @@
             <div class="flex items-center justify-between h-16 sm:h-20">
                 <!-- Logo & School Brand -->
                 <a href="{{ url('/') }}" class="flex items-center gap-3.5 group">
-                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-brand text-white font-extrabold text-xl flex items-center justify-center shadow-xs">
-                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342" />
-                        </svg>
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-brand text-white flex items-center justify-center shadow-xs transition-transform duration-150 group-hover:scale-[1.03]">
+                        <x-application-logo class="w-7 h-7 text-white" />
                     </div>
                     <div class="flex flex-col">
                         <span class="text-base sm:text-lg font-black tracking-tight text-text-primary leading-tight font-display group-hover:text-brand transition-colors">
@@ -40,23 +39,23 @@
 
                 <!-- Desktop Nav Links -->
                 <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
-                    <a href="{{ url('/') }}" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all relative {{ request()->is('/') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:text-text-primary hover:bg-slate-100/70' }}">
+                    <a href="{{ url('/') }}" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all relative {{ request()->is('/') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:text-text-primary hover:bg-surface-container-low' }}">
                         Beranda
                     </a>
                     @if(config('features.public_marketing'))
-                    <a href="{{ route('tentang') }}" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all {{ request()->routeIs('tentang') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:text-text-primary hover:bg-slate-100/70' }}">
+                    <a href="{{ route('tentang') }}" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all {{ request()->routeIs('tentang') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:text-text-primary hover:bg-surface-container-low' }}">
                         Tentang
                     </a>
-                    <a href="{{ route('fitur') }}" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all {{ request()->routeIs('fitur') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:text-text-primary hover:bg-slate-100/70' }}">
+                    <a href="{{ route('fitur') }}" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all {{ request()->routeIs('fitur') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:text-text-primary hover:bg-surface-container-low' }}">
                         Fitur Unggulan
                     </a>
-                    <a href="{{ route('prestasi') }}" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all {{ request()->routeIs('prestasi') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:text-text-primary hover:bg-slate-100/70' }}">
-                        Prestasi Santri
+                    <a href="{{ route('prestasi') }}" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all {{ request()->routeIs('prestasi') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:text-text-primary hover:bg-surface-container-low' }}">
+                        Prestasi Siswa
                     </a>
-                    <a href="{{ route('kalender') }}" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all {{ request()->routeIs('kalender') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:text-text-primary hover:bg-slate-100/70' }}">
+                    <a href="{{ route('kalender') }}" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all {{ request()->routeIs('kalender') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:text-text-primary hover:bg-surface-container-low' }}">
                         Kalender Akademik
                     </a>
-                    <a href="{{ route('bantuan') }}" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all {{ request()->routeIs('bantuan') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:text-text-primary hover:bg-slate-100/70' }}">
+                    <a href="{{ route('bantuan') }}" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all {{ request()->routeIs('bantuan') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:text-text-primary hover:bg-surface-container-low' }}">
                         Bantuan
                     </a>
                     <a href="{{ route('kontak') }}" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all {{ request()->routeIs('kontak') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:text-text-primary hover:bg-slate-100/70' }}">
