@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Livewire\Guru\NilaiGuru;
 use App\Models\Guru;
+use App\Models\JadwalPelajaran;
 use App\Models\Kelas;
 use App\Models\Mapel;
 use App\Models\Siswa;
@@ -74,5 +75,24 @@ class NilaiGuruTest extends TestCase
             'nilai' => 90,
             'tanggal' => $testDate.' 00:00:00',
         ]);
+    }
+
+    public function test_kombinasi_options_preserve_kelas_mapel_composite_keys_after_sorting(): void
+    {
+        $kelas2 = Kelas::create(['tingkat' => 'X', 'nama_kelas' => 'X-B']);
+        JadwalPelajaran::create([
+            'guru_id' => $this->guru->id,
+            'kelas_id' => $kelas2->id,
+            'mapel_id' => $this->mapel->id,
+            'hari' => 'Selasa',
+            'jam_ke' => 2,
+            'waktu_mulai' => '08:00',
+            'waktu_selesai' => '09:30',
+        ]);
+
+        Livewire::actingAs($this->guruUser)
+            ->test(NilaiGuru::class)
+            ->assertSeeHtml('value="'.$this->kelas->id.'_'.$this->mapel->id.'"')
+            ->assertSeeHtml('value="'.$kelas2->id.'_'.$this->mapel->id.'"');
     }
 }

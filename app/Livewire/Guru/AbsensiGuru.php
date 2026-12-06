@@ -64,6 +64,11 @@ class AbsensiGuru extends Component
             $this->selectedJadwalId = $selectedJadwalId;
         } else {
             $this->loadJadwals();
+            $requestedJadwal = request()->query('jadwal');
+            if ($requestedJadwal && collect($this->jadwals)->contains('id', (int) $requestedJadwal)) {
+                $this->selectedJadwalId = (int) $requestedJadwal;
+                $this->loadSiswas();
+            }
         }
     }
 
@@ -270,12 +275,16 @@ class AbsensiGuru extends Component
         $sakitCount = collect($this->absensiData)->filter(fn ($s) => $s === 'sakit')->count();
         $alfaCount = collect($this->absensiData)->filter(fn ($s) => $s === 'alfa')->count();
 
+        $activeJadwal = collect($this->jadwals)->firstWhere('id', (int) $this->selectedJadwalId);
+
         return view('livewire.guru.absensi-guru', [
             'hadirCount' => $hadirCount,
             'izinCount' => $izinCount,
             'sakitCount' => $sakitCount,
             'alfaCount' => $alfaCount,
             'totalSiswa' => count($this->siswas),
+            'activeJadwal' => $activeJadwal,
+            'markedCount' => $hadirCount + $izinCount + $sakitCount + $alfaCount,
         ])->layout('layouts.app', ['header' => 'Input Presensi Kelas']);
     }
 }

@@ -30,6 +30,12 @@ class NilaiGuru extends Component
     {
         $this->tanggal = date('Y-m-d');
         $this->loadKombinasi();
+
+        $requestedKombinasi = (string) request()->query('kombinasi', '');
+        if ($requestedKombinasi !== '' && array_key_exists($requestedKombinasi, $this->kombinasiKelasMapel)) {
+            $this->selectedKombinasi = $requestedKombinasi;
+            $this->loadSiswas();
+        }
     }
 
     public function loadKombinasi()
@@ -39,28 +45,36 @@ class NilaiGuru extends Component
             return;
         }
 
-        // Get unique combinations of Kelas and Mapel taught by this Guru
-        $jadwals = JadwalPelajaran::with(['kelas', 'mapel'])
-            ->where('guru_id', $guru->id)
+        // Get unique combinations of Kelas and Mapel taught by this Guru, ordered by class & subject
+        $jadwals = JadwalPelajaran::query()
+            ->join('kelas', 'jadwal_pelajaran.kelas_id', '=', 'kelas.id')
+            ->join('mapel', 'jadwal_pelajaran.mapel_id', '=', 'mapel.id')
+            ->where('jadwal_pelajaran.guru_id', $guru->id)
+            ->orderBy('kelas.nama_kelas')
+            ->orderBy('mapel.nama_mapel')
+            ->select([
+                'jadwal_pelajaran.kelas_id',
+                'jadwal_pelajaran.mapel_id',
+                'kelas.nama_kelas',
+                'mapel.nama_mapel',
+            ])
             ->get();
 
         $kombinasi = [];
         foreach ($jadwals as $j) {
-            $key = $j->kelas_id.'_'.$j->mapel_id;
+            $kelasIdVal = (int) $j->getAttribute('kelas_id');
+            $mapelIdVal = (int) $j->getAttribute('mapel_id');
+            $key = $kelasIdVal.'_'.$mapelIdVal;
+
             if (! isset($kombinasi[$key])) {
                 $kombinasi[$key] = [
-                    'kelas_id' => $j->kelas_id,
-                    'mapel_id' => $j->mapel_id,
-                    'kelas_nama' => $j->kelas->nama_kelas,
-                    'mapel_nama' => $j->mapel->nama_mapel,
+                    'kelas_id' => $kelasIdVal,
+                    'mapel_id' => $mapelIdVal,
+                    'kelas_nama' => (string) $j->getAttribute('nama_kelas'),
+                    'mapel_nama' => (string) $j->getAttribute('nama_mapel'),
                 ];
             }
         }
-
-        // Sort by kelas nama
-        usort($kombinasi, function ($a, $b) {
-            return strcmp($a['kelas_nama'], $b['kelas_nama']);
-        });
 
         $this->kombinasiKelasMapel = $kombinasi;
     }
@@ -199,6 +213,21 @@ class NilaiGuru extends Component
 
     public function render()
     {
-        return view('livewire.guru.nilai-guru')->layout('layouts.app', ['header' => 'Input Nilai Formatif']);
+        $setting = PengaturanAkademik::current();
+        $kkm = (int) ($setting ? ($setting->kkm_default ?? 75) : 75);
+        $filledValues = collect($this->nilaiData)
+            ->filter(fn ($val) => trim((string) $val) !== '' && is_numeric($val))
+            ->map(fn ($val) => (float) $val);
+        $classAverage = $filledValues->isNotEmpty() ? round($filledValues->avg(), 1) : null;
+        $passedCount = $filledValues->filter(fn ($val) => $val >= $kkm)->count();
+        $activeMeta = $this->kombinasiKelasMapel[$this->selectedKombinasi] ?? null;
+
+        return view('livewire.guru.nilai-guru', [
+            'kkm' => $kkm,
+            'filledCount' => $filledValues->count(),
+            'classAverage' => $classAverage,
+            'passedCount' => $passedCount,
+            'activeMeta' => $activeMeta,
+        ])->layout('layouts.app', ['header' => 'Input Nilai Formatif']);
     }
 }

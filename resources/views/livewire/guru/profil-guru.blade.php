@@ -52,6 +52,20 @@
                             </div>
                         </div>
                     </div>
+
+                    @php
+                        $uniqueMapels = $jadwals->pluck('mapel.nama_mapel')->filter()->unique()->values();
+                        $todayHari = \App\Models\JadwalPelajaran::hariSekarang();
+                        $todayScheds = $todayHari ? $jadwals->where('hari', $todayHari)->sortBy('jam_ke') : collect();
+                    @endphp
+                    @if($uniqueMapels->isNotEmpty())
+                        <div class="pt-3 border-t border-border-default flex flex-wrap items-center gap-1.5">
+                            <span class="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider mr-1">Bidang Ajar:</span>
+                            @foreach($uniqueMapels as $mNama)
+                                <span class="px-2.5 py-1 rounded-lg bg-brand-surface text-brand-dark text-xs font-semibold border border-brand/20">{{ $mNama }}</span>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>
@@ -93,25 +107,52 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 @forelse($jadwals as $j)
-                    <div class="p-4 rounded-xl bg-surface border border-border-default/80 flex justify-between items-center transition-shadow hover:shadow-md">
+                    <div class="p-4 rounded-xl bg-surface border border-border-default flex justify-between items-center transition-shadow hover:shadow-md">
                         <div>
                             <h4 class="font-label-md text-sm font-bold text-text-main">{{ $j->mapel->nama_mapel ?? 'Mapel' }}</h4>
                             <p class="text-xs text-on-surface-variant mt-0.5">Kelas {{ $j->kelas->tingkat ?? '' }} {{ $j->kelas->nama_kelas ?? '' }} &bull; Hari {{ $j->hari }}</p>
                         </div>
-                        <span class="bg-surface-container-high px-2.5 py-1 rounded-md text-xs font-bold text-on-surface-variant">Jam {{ $j->jam_ke }}</span>
+                        <span class="bg-surface-container-high px-2.5 py-1 rounded-md text-xs font-bold text-on-surface-variant tabular-nums">Jam {{ $j->jam_ke }}</span>
                     </div>
                 @empty
-                    <div class="col-span-full py-8 text-center text-xs text-on-surface-variant">
-                        Belum ada data jadwal mengajar aktif terhubung ke akun Anda.
+                    <div class="col-span-full">
+                        <x-empty-state title="Belum ada jadwal mengajar" description="Belum ada data jadwal mengajar aktif terhubung ke akun Anda." />
                     </div>
                 @endforelse
             </div>
         </div>
+
+        @if($todayScheds->isNotEmpty())
+            <div class="lg:col-span-12 bg-surface-container-lowest rounded-2xl shadow-card p-6 md:p-8 border border-border-default space-y-4">
+                <h3 class="font-headline-md text-base font-bold text-text-main flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand"></span>
+                    <span>Timeline Mengajar Hari Ini ({{ $todayHari }})</span>
+                </h3>
+                <div class="space-y-3">
+                    @foreach($todayScheds as $ts)
+                        @php $sess = $ts->sessionStatus(); @endphp
+                        <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-surface border border-border-default">
+                            <div class="flex items-center gap-3">
+                                <span class="font-mono text-xs font-bold text-brand tabular-nums">{{ substr((string) $ts->waktu_mulai, 0, 5) }}–{{ substr((string) $ts->waktu_selesai, 0, 5) }}</span>
+                                <div>
+                                    <p class="text-sm font-bold text-text-main">{{ $ts->mapel->nama_mapel ?? '-' }}</p>
+                                    <p class="text-xs text-on-surface-variant">Kelas {{ $ts->kelas->nama_kelas ?? '-' }} &bull; Jam ke-{{ $ts->jam_ke }}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase {{ $sess['key'] === 'berlangsung' ? 'bg-status-hadir/15 text-status-hadir' : 'bg-surface-container text-on-surface-variant' }}">{{ $sess['label'] }}</span>
+                                <a href="{{ route('guru.absensi', ['jadwal' => $ts->id]) }}" wire:navigate class="min-h-[36px] px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-bold hover:bg-brand-hover transition-colors">Presensi</a>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        @endif
     </div>
 
     <!-- Edit Profile Modal -->
     @if($isEditOpen)
-        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 animate-fade-in">
+        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fade-in" role="dialog" aria-modal="true">
             <div class="bg-surface-container-lowest rounded-2xl max-w-md w-full p-6 shadow-2xl border border-border-default flex flex-col gap-4">
                 <div class="flex justify-between items-center border-b border-border-default pb-3">
                     <h3 class="font-headline-md text-lg font-bold text-text-main">Edit Profil Guru</h3>
