@@ -1,0 +1,8 @@
+[PASS] Debug mode
+[PASS] Application key
+[PASS] Timezone
+[PASS] Writable directories
+[PASS] Session secure cookie
+[PASS] Database connectivity
+[PASS] Demo credentials absent
+EXIT_CODE:0
