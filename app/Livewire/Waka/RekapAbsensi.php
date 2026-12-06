@@ -5,8 +5,10 @@ namespace App\Livewire\Waka;
 use App\Models\Absensi;
 use App\Models\Kelas;
 use App\Models\Siswa;
+use App\Support\CsvSanitizer;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -25,8 +27,14 @@ class RekapAbsensi extends Component
 
     public function mount()
     {
+        $this->ensureWakaOrAdmin();
         $this->startDate = date('Y-m-01'); // start of current month
         $this->endDate = date('Y-m-d');
+    }
+
+    private function ensureWakaOrAdmin(): void
+    {
+        abort_unless(auth()->user()?->hasAnyRole(['admin_tu', 'waka_kurikulum']) ?? false, 403);
     }
 
     public function updatingSelectedKelas()
@@ -42,9 +50,10 @@ class RekapAbsensi extends Component
     /**
      * Base query for fetching filtered students.
      */
-    private function getBaseSiswaQuery(): Builder
+    private function getBaseSiswaQuery(bool $withKelas = true): Builder
     {
-        return Siswa::with('kelas')
+        return Siswa::query()
+            ->when($withKelas, fn ($q) => $q->with('kelas'))
             ->when(! empty($this->selectedKelas), fn ($q) => $q->where('kelas_id', $this->selectedKelas))
             ->when(! empty($this->search), function ($q) {
                 $q->where(function ($sub) {
@@ -97,6 +106,14 @@ class RekapAbsensi extends Component
 
     public function exportCsv(): StreamedResponse
     {
+        $this->ensureWakaOrAdmin();
+
+        $rateKey = 'export-rekap-absensi:'.auth()->id();
+        if (RateLimiter::tooManyAttempts($rateKey, 10)) {
+            abort(429, 'Terlalu banyak permintaan ekspor CSV. Coba lagi sebentar.');
+        }
+        RateLimiter::hit($rateKey, 60);
+
         $siswas = $this->getBaseSiswaQuery()->get();
         $rekapData = $this->getRekapDataForSiswas($siswas);
         $fileName = 'rekap-absensi-'.date('Ymd-His').'.csv';
@@ -115,7 +132,7 @@ class RekapAbsensi extends Component
                     'persentase' => 0,
                 ];
 
-                fputcsv($handle, [
+                fputcsv($handle, array_map([CsvSanitizer::class, 'cell'], [
                     $siswa->nisn,
                     $siswa->nama,
                     $siswa->kelas?->nama_kelas ?? '-',
@@ -125,7 +142,7 @@ class RekapAbsensi extends Component
                     $stat['alfa'],
                     $stat['total'],
                     $stat['persentase'].'%',
-                ]);
+                ]));
             }
 
             fclose($handle);
@@ -138,7 +155,11 @@ class RekapAbsensi extends Component
     public function render()
     {
         $kelases = Kelas::orderBy('nama_kelas')->get();
-        $siswas = $this->getBaseSiswaQuery()->paginate(15);
+        $kelasMap = $kelases->keyBy('id');
+        $siswas = $this->getBaseSiswaQuery(false)->paginate(15);
+        foreach ($siswas->getCollection() as $siswa) {
+            $siswa->setRelation('kelas', $kelasMap->get($siswa->getAttribute('kelas_id')));
+        }
         $rekapData = $this->getRekapDataForSiswas($siswas->items());
 
         $summaryQuery = Absensi::query()

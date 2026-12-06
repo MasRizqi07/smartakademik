@@ -1,0 +1,167 @@
+
+ ANY / .. home › Illuminate\Routing › RedirectController
+ ⇂ web
+ GET|HEAD admin/dashboard .. admin.dashboard
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ ⇂ Spatie\Permission\Middleware\RoleMiddleware:admin_tu
+ GET|HEAD admin/event-ujian .. admin.event-ujian › App\Livewire\Admin\EventUjianManager
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ ⇂ Spatie\Permission\Middleware\RoleMiddleware:admin_tu
+ GET|HEAD admin/guru .. admin.guru › App\Livewire\Admin\GuruManager
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ ⇂ Spatie\Permission\Middleware\RoleMiddleware:admin_tu
+ GET|HEAD admin/import .. admin.import › App\Livewire\Admin\ImportExcel
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ ⇂ Spatie\Permission\Middleware\RoleMiddleware:admin_tu
+ GET|HEAD admin/jadwal .. admin.jadwal › App\Livewire\Waka\JadwalManager
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ ⇂ Spatie\Permission\Middleware\RoleMiddleware:admin_tu
+ GET|HEAD admin/kelas .. admin.kelas › App\Livewire\Admin\KelasManager
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ ⇂ Spatie\Permission\Middleware\RoleMiddleware:admin_tu
+ GET|HEAD admin/laporan .. admin.laporan › App\Livewire\Waka\LaporanAkademik
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ ⇂ Spatie\Permission\Middleware\RoleMiddleware:admin_tu
+ GET|HEAD admin/mapel .. admin.mapel › App\Livewire\Admin\MapelManager
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ ⇂ Spatie\Permission\Middleware\RoleMiddleware:admin_tu
+ GET|HEAD admin/pengaturan .. admin.pengaturan › App\Livewire\Admin\PengaturanManager
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ ⇂ Spatie\Permission\Middleware\RoleMiddleware:admin_tu
+ GET|HEAD admin/siswa .. admin.siswa › App\Livewire\Admin\SiswaManager
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ ⇂ Spatie\Permission\Middleware\RoleMiddleware:admin_tu
+ GET|HEAD admin/users .. admin.users › App\Livewire\Admin\UserRoleManager
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ ⇂ Spatie\Permission\Middleware\RoleMiddleware:admin_tu
+ GET|HEAD confirm-password .. password.confirm › vendor/livewire/volt/src/VoltManager.php:34
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ GET|HEAD dashboard .. dashboard › routes/web.php:39
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ GET|HEAD forgot-password .. password.request › vendor/livewire/volt/src/VoltManager.php:34
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\RedirectIfAuthenticated
+ GET|HEAD guru/absensi .. guru.absensi › App\Livewire\Guru\AbsensiGuru
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ ⇂ Spatie\Permission\Middleware\RoleMiddleware:guru
+ GET|HEAD guru/dashboard .. guru.dashboard
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ ⇂ Spatie\Permission\Middleware\RoleMiddleware:guru
+ GET|HEAD guru/jadwal .. guru.jadwal › App\Livewire\Waka\JadwalManager
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ ⇂ Spatie\Permission\Middleware\RoleMiddleware:guru
+ GET|HEAD guru/nilai .. guru.nilai › App\Livewire\Guru\NilaiGuru
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ ⇂ Spatie\Permission\Middleware\RoleMiddleware:guru
+ GET|HEAD guru/profil .. guru.profil › App\Livewire\Guru\ProfilGuru
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ ⇂ Spatie\Permission\Middleware\RoleMiddleware:guru
+ GET|HEAD livewire/livewire.js .. Livewire\Mechanisms › FrontendAssets@returnJavaScriptAsFile
+ GET|HEAD livewire/livewire.min.js.map .. Livewire\Mechanisms › FrontendAssets@maps
+ GET|HEAD livewire/preview-file/{filename} livewire.preview-file › Livewire\Features › FilePreviewController@handle
+ ⇂ web
+ POST livewire/update .. default.livewire.update › Livewire\Mechanisms › HandleRequests@handleUpdate
+ ⇂ web
+ POST livewire/upload-file .. livewire.upload-file › Livewire\Features › FileUploadController@handle
+ ⇂ web
+ ⇂ Illuminate\Routing\Middleware\ThrottleRequests:60,1
+ GET|HEAD login .. login › vendor/livewire/volt/src/VoltManager.php:34
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\RedirectIfAuthenticated
+ GET|HEAD portal .. portal
+ ⇂ web
+ GET|HEAD profile .. profile
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ GET|HEAD register .. register › vendor/livewire/volt/src/VoltManager.php:34
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\RedirectIfAuthenticated
+ GET|HEAD reset-password/{token} .. password.reset › vendor/livewire/volt/src/VoltManager.php:34
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\RedirectIfAuthenticated
+ GET|HEAD siswa/dashboard .. siswa.dashboard › App\Livewire\Siswa\SiswaDashboard
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ ⇂ Spatie\Permission\Middleware\RoleMiddleware:siswa
+ GET|HEAD storage/{path} storage.local › vendor/laravel/framework/src/Illuminate/Filesystem/FilesystemServiceProvider.php:111
+ PUT storage/{path} storage.local.upload › vendor/laravel/framework/src/Illuminate/Filesystem/FilesystemServiceProvider.php:119
+ GET|HEAD up .. Illuminate\Foundation › HealthCheck
+ GET|HEAD verify-email .. verification.notice › vendor/livewire/volt/src/VoltManager.php:34
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ GET|HEAD verify-email/{id}/{hash} .. verification.verify › Auth\VerifyEmailController
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Routing\Middleware\ValidateSignature
+ ⇂ Illuminate\Routing\Middleware\ThrottleRequests:6,1
+ GET|HEAD waka/dashboard .. waka.dashboard
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ ⇂ Spatie\Permission\Middleware\RoleMiddleware:waka_kurikulum
+ GET|HEAD waka/event-ujian .. waka.event-ujian › App\Livewire\Admin\EventUjianManager
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ ⇂ Spatie\Permission\Middleware\RoleMiddleware:waka_kurikulum
+ GET|HEAD waka/jadwal .. waka.jadwal › App\Livewire\Waka\JadwalManager
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ ⇂ Spatie\Permission\Middleware\RoleMiddleware:waka_kurikulum
+ GET|HEAD waka/laporan .. waka.laporan › App\Livewire\Waka\LaporanAkademik
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ ⇂ Spatie\Permission\Middleware\RoleMiddleware:waka_kurikulum
+ GET|HEAD waka/rekap-absensi .. waka.rekap-absensi › App\Livewire\Waka\RekapAbsensi
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ ⇂ Spatie\Permission\Middleware\RoleMiddleware:waka_kurikulum
+ GET|HEAD waka/rekap-nilai .. waka.rekap-nilai › App\Livewire\Waka\RekapNilai
+ ⇂ web
+ ⇂ Illuminate\Auth\Middleware\Authenticate
+ ⇂ Illuminate\Auth\Middleware\EnsureEmailIsVerified
+ ⇂ Spatie\Permission\Middleware\RoleMiddleware:waka_kurikulum
+
+ Showing [42] routes
+
+EXIT_CODE:0

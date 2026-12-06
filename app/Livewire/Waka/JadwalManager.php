@@ -6,6 +6,7 @@ use App\Models\Guru;
 use App\Models\JadwalPelajaran;
 use App\Models\Kelas;
 use App\Models\Mapel;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -22,6 +23,7 @@ class JadwalManager extends Component
     // CRUD State
     public $isFormOpen = false;
 
+    #[Locked]
     public $jadwalId = null;
 
     public $hari = 'Senin';
@@ -124,7 +126,8 @@ class JadwalManager extends Component
             return;
         }
 
-        JadwalPelajaran::updateOrCreate(
+        $isUpdate = (bool) $this->jadwalId;
+        $jadwal = JadwalPelajaran::updateOrCreate(
             ['id' => $this->jadwalId],
             [
                 'hari' => $this->hari,
@@ -137,14 +140,27 @@ class JadwalManager extends Component
             ]
         );
 
+        audit($isUpdate ? 'jadwal.updated' : 'jadwal.created', $jadwal, [
+            'hari' => $jadwal->hari,
+            'jam_ke' => $jadwal->jam_ke,
+            'kelas_id' => $jadwal->kelas_id,
+            'mapel_id' => $jadwal->mapel_id,
+            'guru_id' => $jadwal->guru_id,
+        ]);
+
         $this->resetForm();
-        session()->flash('message', $this->jadwalId ? 'Jadwal pelajaran berhasil diperbarui.' : 'Jadwal pelajaran baru berhasil ditambahkan tanpa konflik.');
+        session()->flash('message', $isUpdate ? 'Jadwal pelajaran berhasil diperbarui.' : 'Jadwal pelajaran baru berhasil ditambahkan tanpa konflik.');
     }
 
     public function delete($id)
     {
         $this->ensureCanManage();
-        JadwalPelajaran::findOrFail($id)->delete();
+        $jadwal = JadwalPelajaran::findOrFail($id);
+        audit('jadwal.deleted', $jadwal, [
+            'hari' => $jadwal->hari,
+            'jam_ke' => $jadwal->jam_ke,
+        ]);
+        $jadwal->delete();
         session()->flash('message', 'Jadwal pelajaran berhasil dihapus.');
     }
 

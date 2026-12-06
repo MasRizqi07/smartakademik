@@ -18,10 +18,12 @@ new class extends Component
     }
 
     /**
-     * Switch user role for instant demonstration & testing
+     * Switch user role for instant demonstration & testing (local/testing only)
      */
     public function switchRole(string $targetRole): void
     {
+        abort_unless(app()->environment('local', 'testing'), 403);
+
         $email = match($targetRole) {
             'admin' => 'admin@smartakademik.test',
             'waka' => 'waka@smartakademik.test',
@@ -223,6 +225,7 @@ new class extends Component
 
         <!-- Demo Role Switcher Dropdown (Frictionless Paired Evaluation) -->
         <div class="pt-2 border-t border-border-default/60 relative">
+            @if(app()->environment('local', 'testing'))
             <div class="p-2 bg-surface rounded-xl border border-border-default mb-2">
                 <div class="flex items-center justify-between mb-1.5">
                     <span class="text-[10px] font-bold text-primary uppercase tracking-wider">Uji Coba Peran:</span>
@@ -242,6 +245,7 @@ new class extends Component
                     </button>
                 </div>
             </div>
+            @endif
 
             <!-- User Info & Logout Button -->
             <div class="flex items-center justify-between pt-1">

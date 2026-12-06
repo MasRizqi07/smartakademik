@@ -30,8 +30,14 @@ class EventUjianManager extends Component
 
     public $status = 'Terjadwal';
 
+    private function ensureCanManage(): void
+    {
+        abort_unless(auth()->user()?->hasAnyRole(['admin_tu', 'waka_kurikulum']) ?? false, 403);
+    }
+
     public function openAddModal()
     {
+        $this->ensureCanManage();
         $this->namaUjian = '';
         $this->jenisUjian = 'PTS Ganjil';
         $this->tanggalUjian = date('Y-m-d');
@@ -43,6 +49,7 @@ class EventUjianManager extends Component
 
     public function saveEvent()
     {
+        $this->ensureCanManage();
         $this->validate([
             'namaUjian' => 'required|string|max:255',
             'jenisUjian' => 'required|in:PTS Ganjil,PAS Ganjil,PTS Genap,PAT/AAT,Asesmen Madrasah',
@@ -52,7 +59,7 @@ class EventUjianManager extends Component
             'pengawasNama' => 'required|string|max:255',
         ]);
 
-        EventUjian::create([
+        $event = EventUjian::create([
             'nama' => $this->namaUjian,
             'jenis' => $this->jenisUjian,
             'tanggal' => $this->tanggalUjian,
@@ -63,13 +70,18 @@ class EventUjianManager extends Component
             'status' => 'Terjadwal',
         ]);
 
+        audit('event_ujian.created', $event, ['nama' => $event->nama, 'jenis' => $event->jenis]);
+
         $this->isAddOpen = false;
         session()->flash('message', 'Jadwal event ujian & asesmen berhasil ditambahkan!');
     }
 
     public function deleteEvent($id)
     {
-        EventUjian::findOrFail($id)->delete();
+        $this->ensureCanManage();
+        $event = EventUjian::findOrFail($id);
+        audit('event_ujian.deleted', $event, ['nama' => $event->nama]);
+        $event->delete();
         session()->flash('message', 'Event asesmen berhasil dihapus.');
     }
 

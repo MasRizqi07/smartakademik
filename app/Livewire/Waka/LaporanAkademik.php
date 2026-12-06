@@ -7,7 +7,9 @@ use App\Models\Kelas;
 use App\Models\Mapel;
 use App\Models\NilaiFormatif;
 use App\Models\Siswa;
+use App\Support\CsvSanitizer;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -25,12 +27,18 @@ class LaporanAkademik extends Component
 
     public function mount(): void
     {
-        abort_unless(auth()->user()->hasAnyRole(['admin_tu', 'waka_kurikulum']), 403);
+        abort_unless(auth()->user()?->hasAnyRole(['admin_tu', 'waka_kurikulum']) ?? false, 403);
     }
 
     public function exportCsv(): StreamedResponse
     {
-        abort_unless(auth()->user()->hasAnyRole(['admin_tu', 'waka_kurikulum']), 403);
+        abort_unless(auth()->user()?->hasAnyRole(['admin_tu', 'waka_kurikulum']) ?? false, 403);
+
+        $rateKey = 'export-laporan-akademik:'.auth()->id();
+        if (RateLimiter::tooManyAttempts($rateKey, 10)) {
+            abort(429, 'Terlalu banyak permintaan ekspor CSV. Coba lagi sebentar.');
+        }
+        RateLimiter::hit($rateKey, 60);
 
         $headers = [
             'Content-Type' => 'text/csv; charset=UTF-8',
@@ -96,7 +104,7 @@ class LaporanAkademik extends Component
                 $tuntasCount = $nilai ? (int) $nilai->total_tuntas : 0;
                 $persenTuntasStr = $totalNilai > 0 ? round(($tuntasCount / $totalNilai) * 100, 1).'%' : '-';
 
-                fputcsv($handle, [
+                fputcsv($handle, array_map([CsvSanitizer::class, 'cell'], [
                     $no++,
                     $kls->nama_kelas,
                     $kls->tingkat,
@@ -104,7 +112,7 @@ class LaporanAkademik extends Component
                     $persenHadirStr,
                     $rerataNilai,
                     $persenTuntasStr,
-                ]);
+                ]));
             }
 
             fclose($handle);

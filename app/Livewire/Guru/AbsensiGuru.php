@@ -112,6 +112,8 @@ class AbsensiGuru extends Component
             ->whereDate('tanggal', $this->tanggal)
             ->delete();
 
+        audit('absensi.reset_all', $jadwal, ['tanggal' => $this->tanggal]);
+
         foreach ($this->siswas as $siswa) {
             $this->absensiData[$siswa->id] = null;
         }

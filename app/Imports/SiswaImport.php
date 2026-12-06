@@ -11,61 +11,92 @@ use Maatwebsite\Excel\Concerns\SkipsFailures;
 use Maatwebsite\Excel\Concerns\SkipsOnError;
 use Maatwebsite\Excel\Concerns\SkipsOnFailure;
 use Maatwebsite\Excel\Concerns\ToModel;
-use Maatwebsite\Excel\Concerns\WithBatchInserts;
 use Maatwebsite\Excel\Concerns\WithChunkReading;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
 use Maatwebsite\Excel\Concerns\WithValidation;
 
-class SiswaImport implements SkipsOnError, SkipsOnFailure, ToModel, WithBatchInserts, WithChunkReading, WithHeadingRow, WithValidation
+class SiswaImport implements SkipsOnError, SkipsOnFailure, ToModel, WithChunkReading, WithHeadingRow, WithValidation
 {
     use SkipsErrors, SkipsFailures;
 
+    public int $importedCount = 0;
+
     public function model(array $row)
     {
-        // Cari kelas_id berdasarkan tingkat dan nama_kelas
-        $kelas = Kelas::where('tingkat', $row['tingkat'])
-            ->where('nama_kelas', $row['nama_kelas'])
+        $nisn = trim((string) $row['nisn']);
+        $nama = trim((string) $row['nama']);
+        $kelas = Kelas::where('tingkat', trim((string) $row['tingkat']))
+            ->where('nama_kelas', trim((string) $row['nama_kelas']))
             ->first();
 
         if (! $kelas) {
-            return null; // Should be caught by validation, but just in case
+            return null;
         }
 
-        $email = $row['nisn'].'@siswa.smartakademik.local';
-        $user = User::firstOrCreate(
-            ['email' => $email],
+        $existingSiswa = Siswa::where('nisn', $nisn)->first();
+        $user = $existingSiswa?->user_id ? User::find($existingSiswa->user_id) : null;
+
+        if (! $user) {
+            $email = $nisn.'@siswa.smartakademik.local';
+            $user = User::firstOrCreate(
+                ['email' => $email],
+                [
+                    'name' => $nama,
+                    'password' => Hash::make($nisn),
+                    'must_change_password' => true,
+                ]
+            );
+        } else {
+            $user->update(['name' => $nama]);
+        }
+
+        if (! $user->hasRole('siswa')) {
+            $user->assignRole('siswa');
+        }
+
+        Siswa::updateOrCreate(
+            ['nisn' => $nisn],
             [
-                'name' => $row['nama'],
-                'password' => Hash::make($row['nisn']),
-                'must_change_password' => true,
+                'nama' => $nama,
+                'kelas_id' => $kelas->id,
+                'user_id' => $user->id,
             ]
         );
-        $user->assignRole('siswa');
 
-        return new Siswa([
-            'nisn' => $row['nisn'],
-            'nama' => $row['nama'],
-            'kelas_id' => $kelas->id,
-            'user_id' => $user->id,
-        ]);
+        $this->importedCount++;
+
+        return null;
     }
 
     public function rules(): array
     {
         return [
-            'nisn' => 'required|unique:siswa,nisn',
+            'nisn' => 'required',
             'nama' => 'required|string|max:255',
             'tingkat' => 'required|string',
             'nama_kelas' => 'required|string|exists:kelas,nama_kelas',
         ];
     }
 
-    public function chunkSize(): int
+    public function withValidator($validator): void
     {
-        return 250;
+        $validator->after(function ($validator) {
+            foreach ($validator->getData() as $rowNum => $row) {
+                $tingkat = trim((string) ($row['tingkat'] ?? ''));
+                $namaKelas = trim((string) ($row['nama_kelas'] ?? ''));
+
+                if ($tingkat === '' || $namaKelas === '') {
+                    continue;
+                }
+
+                if (Kelas::where('tingkat', $tingkat)->where('nama_kelas', $namaKelas)->doesntExist()) {
+                    $validator->errors()->add("{$rowNum}.nama_kelas", "Kelas {$namaKelas} pada tingkat {$tingkat} tidak ditemukan.");
+                }
+            }
+        });
     }
 
-    public function batchSize(): int
+    public function chunkSize(): int
     {
         return 250;
     }

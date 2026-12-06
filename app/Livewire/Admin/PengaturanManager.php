@@ -31,8 +31,15 @@ class PengaturanManager extends Component
 
     public $durasiJamKbm = 45; // menit
 
+    private function ensureAdmin(): void
+    {
+        abort_unless(auth()->user()?->hasRole('admin_tu') ?? false, 403);
+    }
+
     public function mount()
     {
+        $this->ensureAdmin();
+
         $pengaturan = PengaturanAkademik::first();
         if ($pengaturan) {
             $this->tahunAjaran = $pengaturan->tahun_ajaran;
@@ -52,6 +59,8 @@ class PengaturanManager extends Component
 
     public function saveSettings()
     {
+        $this->ensureAdmin();
+
         $this->validate([
             'namaMadrasah' => 'required|string|max:255',
             'npsn' => 'required|string|max:255',
@@ -78,8 +87,14 @@ class PengaturanManager extends Component
         if ($pengaturan) {
             $pengaturan->update($data);
         } else {
-            PengaturanAkademik::create($data);
+            $pengaturan = PengaturanAkademik::create($data);
         }
+
+        audit('pengaturan.updated', $pengaturan, [
+            'tahun_ajaran' => $this->tahunAjaran,
+            'semester_aktif' => $this->semesterAktif,
+            'kkm_default' => (int) $this->kkmDefault,
+        ]);
 
         session()->flash('message', 'Konfigurasi parameter akademik dan profil madrasah berhasil diperbarui!');
     }
