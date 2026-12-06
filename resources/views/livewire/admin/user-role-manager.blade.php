@@ -29,25 +29,25 @@
 
     <!-- 4 KPI Role Cards -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-surface rounded-2xl p-4 border border-border shadow-card">
-            <div class="text-[11px] font-bold text-text-secondary uppercase">Total Pengguna</div>
-            <div class="text-2xl font-extrabold text-text-primary mt-1">{{ $totalUsers }}</div>
-            <div class="text-[10px] text-text-secondary mt-0.5">Akun Aktif Terdaftar</div>
+        <div class="bg-surface-container-lowest rounded-2xl p-4 border border-border-default shadow-card">
+            <div class="text-[11px] font-bold text-on-surface-variant uppercase">Total Pengguna</div>
+            <div class="text-2xl font-extrabold text-text-main mt-1 font-display tabular-nums">{{ $totalUsers }}</div>
+            <div class="text-[11px] text-on-surface-variant mt-0.5">Akun Aktif Terdaftar</div>
         </div>
-        <div class="bg-surface rounded-2xl p-4 border border-border shadow-card">
+        <div class="bg-surface-container-lowest rounded-2xl p-4 border border-border-default shadow-card">
             <div class="text-[11px] font-bold text-brand uppercase">Guru Pengampu</div>
-            <div class="text-2xl font-extrabold text-brand mt-1">{{ $guruCount }}</div>
-            <div class="text-[10px] text-text-secondary mt-0.5">Hak Akses Presensi & Nilai</div>
+            <div class="text-2xl font-extrabold text-brand mt-1 font-display tabular-nums">{{ $guruCount }}</div>
+            <div class="text-[11px] text-on-surface-variant mt-0.5">Presensi &amp; Nilai</div>
         </div>
-        <div class="bg-surface rounded-2xl p-4 border border-border shadow-card">
-            <div class="text-[11px] font-bold text-info uppercase">Siswa Terdata</div>
-            <div class="text-2xl font-extrabold text-info mt-1">{{ $siswaCount }}</div>
-            <div class="text-[10px] text-text-secondary mt-0.5">Portal Rapor & Jadwal</div>
+        <div class="bg-surface-container-lowest rounded-2xl p-4 border border-border-default shadow-card">
+            <div class="text-[11px] font-bold text-status-sakit uppercase">Siswa Terdata</div>
+            <div class="text-2xl font-extrabold text-status-sakit mt-1 font-display tabular-nums">{{ $siswaCount }}</div>
+            <div class="text-[11px] text-on-surface-variant mt-0.5">Portal Jadwal &amp; Nilai</div>
         </div>
-        <div class="bg-surface rounded-2xl p-4 border border-border shadow-card">
-            <div class="text-[11px] font-bold text-status-izin uppercase">Admin TU & Waka</div>
-            <div class="text-2xl font-extrabold text-status-izin mt-1">{{ $adminCount + $wakaCount }}</div>
-            <div class="text-[10px] text-text-secondary mt-0.5">Akses Penuh Manajemen</div>
+        <div class="bg-surface-container-lowest rounded-2xl p-4 border border-border-default shadow-card">
+            <div class="text-[11px] font-bold text-status-izin uppercase">Admin TU &amp; Waka</div>
+            <div class="text-2xl font-extrabold text-status-izin mt-1 font-display tabular-nums">{{ $adminCount + $wakaCount }}</div>
+            <div class="text-[11px] text-on-surface-variant mt-0.5 tabular-nums">Admin: {{ $adminCount }} &bull; Waka: {{ $wakaCount }}</div>
         </div>
     </div>
 
@@ -89,7 +89,7 @@
                         @php
                             $roleName = $u->roles->first()?->name ?? 'Belum ada peran';
                         @endphp
-                        <tr class="hover:bg-slate-50 transition-colors">
+                        <tr class="hover:bg-surface-container-low transition-colors">
                             <td class="py-3.5 px-5 font-bold text-text-primary">
                                 <div class="flex items-center gap-3">
                                     <div class="w-8 h-8 rounded-full bg-brand/10 text-brand font-bold text-xs flex items-center justify-center">
@@ -119,7 +119,7 @@
                                         Siswa
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-surface-container text-on-surface-variant">
                                         {{ $roleName }}
                                     </span>
                                 @endif
@@ -143,8 +143,8 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="py-8 text-center text-xs text-text-secondary">
-                                Tidak ada data pengguna yang sesuai dengan kriteria.
+                            <td colspan="4" class="p-6">
+                                <x-empty-state title="Tidak ada data pengguna" description="Tidak ada akun pengguna yang sesuai dengan kriteria pencarian." />
                             </td>
                         </tr>
                     @endforelse
@@ -152,9 +152,14 @@
             </table>
         </div>
 
-        <div class="p-4 border-t border-border">
-            {{ $users->links() }}
-        </div>
+        @if($users->hasPages() || $users->total() > 0)
+            <div class="p-4 border-t border-border-default bg-surface flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <x-pagination-summary :paginator="$users" />
+                @if($users->hasPages())
+                    <div>{{ $users->links() }}</div>
+                @endif
+            </div>
+        @endif
     </div>
 
     <!-- Create / Edit User Modal -->

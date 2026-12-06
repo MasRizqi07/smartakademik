@@ -71,7 +71,7 @@
                     <div>
                         <label class="block text-xs font-semibold text-on-surface-variant mb-1">Standar KKM Nasional</label>
                         <div class="relative">
-                            <input wire:model="kkmDefault" type="number" min="50" max="100" class="w-full h-touch-target rounded-lg border border-border-default bg-surface text-sm font-bold pr-12">
+                            <input wire:model="kkmDefault" type="number" min="50" max="100" class="w-full h-touch-target rounded-lg border border-border-default bg-surface text-sm font-bold pr-12 tabular-nums">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-on-surface-variant">Poin</span>
                         </div>
                     </div>
@@ -79,7 +79,7 @@
                     <div>
                         <label class="block text-xs font-semibold text-on-surface-variant mb-1">Durasi 1 Jam KBM</label>
                         <div class="relative">
-                            <input wire:model="durasiJamKbm" type="number" min="30" max="60" class="w-full h-touch-target rounded-lg border border-border-default bg-surface text-sm font-bold pr-14">
+                            <input wire:model="durasiJamKbm" type="number" min="30" max="60" class="w-full h-touch-target rounded-lg border border-border-default bg-surface text-sm font-bold pr-14 tabular-nums">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-on-surface-variant">Menit</span>
                         </div>
                     </div>

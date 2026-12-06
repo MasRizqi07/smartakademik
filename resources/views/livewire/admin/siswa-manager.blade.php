@@ -194,11 +194,8 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="py-12 px-4 text-center text-on-surface-variant">
-                                <div class="flex flex-col items-center justify-center gap-2">
-                                    <svg class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
-                                    <p class="font-label-md text-sm font-semibold">Tidak ada data siswa yang cocok.</p>
-                                </div>
+                            <td colspan="5" class="p-6">
+                                <x-empty-state title="Tidak ada data siswa" description="Tidak ada data siswa yang cocok dengan pencarian atau filter." />
                             </td>
                         </tr>
                     @endforelse
@@ -206,9 +203,12 @@
             </table>
         </div>
 
-        @if($siswas->hasPages())
-            <div class="p-4 border-t border-border-default bg-surface-container-low">
-                {{ $siswas->links() }}
+        @if($siswas->hasPages() || $siswas->total() > 0)
+            <div class="p-4 border-t border-border-default bg-surface flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <x-pagination-summary :paginator="$siswas" />
+                @if($siswas->hasPages())
+                    <div>{{ $siswas->links() }}</div>
+                @endif
             </div>
         @endif
     </div>

@@ -115,8 +115,8 @@
                 </thead>
                 <tbody class="divide-y divide-border-default/60 font-body-default text-text-main">
                     @forelse ($gurus as $guru)
-                        <tr class="hover:bg-slate-50 transition-colors">
-                            <td class="py-3.5 px-5 font-mono text-xs font-semibold text-slate-700">{{ $guru->nip_nuptk }}</td>
+                        <tr class="hover:bg-surface-container-low transition-colors">
+                            <td class="py-3.5 px-5 font-mono text-xs font-semibold text-on-surface-variant tabular-nums">{{ $guru->nip_nuptk }}</td>
                             <td class="py-3.5 px-5 font-medium">
                                 <div class="flex items-center gap-3">
                                     <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xs shrink-0">
@@ -156,11 +156,8 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="py-12 px-4 text-center text-on-surface-variant">
-                                <div class="flex flex-col items-center justify-center gap-2">
-                                    <svg class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
-                                    <p class="font-label-md text-sm font-semibold">Tidak ada data guru ditemukan.</p>
-                                </div>
+                            <td colspan="5" class="p-6">
+                                <x-empty-state title="Tidak ada data guru" description="Belum ada data tenaga pendidik yang cocok dengan pencarian Anda." />
                             </td>
                         </tr>
                     @endforelse
@@ -168,9 +165,12 @@
             </table>
         </div>
 
-        @if($gurus->hasPages())
-            <div class="p-4 border-t border-border-default bg-surface-container-low">
-                {{ $gurus->links() }}
+        @if($gurus->hasPages() || $gurus->total() > 0)
+            <div class="p-4 border-t border-border-default bg-surface flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <x-pagination-summary :paginator="$gurus" />
+                @if($gurus->hasPages())
+                    <div>{{ $gurus->links() }}</div>
+                @endif
             </div>
         @endif
     </div>

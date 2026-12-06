@@ -7,9 +7,10 @@
         </div>
         <div class="flex items-center gap-3 w-full sm:w-auto">
             <div class="relative w-full sm:w-64">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
-                <input wire:model.live.debounce.300ms="search" type="text" placeholder="Cari Kode atau Nama..." 
-                       class="w-full pl-10 pr-4 h-touch-target rounded-lg border border-border-default bg-surface font-input-text text-sm focus:ring-2 focus:ring-primary focus:border-transparent transition-colors">
+                <label for="mapel-search" class="sr-only">Cari Kode atau Nama Mapel</label>
+                <svg class="w-4 h-4 text-outline absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
+                <input id="mapel-search" wire:model.live.debounce.300ms="search" type="text" placeholder="Cari Kode atau Nama..."
+                       class="w-full pl-10 pr-4 h-touch-target rounded-xl border border-border-default bg-surface-container-lowest font-input-text text-sm focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none transition-colors">
             </div>
             <button wire:click="create" class="h-touch-target px-5 bg-primary hover:bg-primary-container text-on-primary font-label-md text-sm font-semibold rounded-lg shadow-sm transition-all flex items-center justify-center gap-2 shrink-0 active:scale-95">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
@@ -84,7 +85,7 @@
                 </thead>
                 <tbody class="divide-y divide-border-default/60 font-body-default text-text-main">
                     @forelse ($mapels as $mapel)
-                        <tr class="hover:bg-slate-50 transition-colors">
+                        <tr class="hover:bg-surface-container-low transition-colors">
                             <td class="py-3.5 px-5">
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono font-bold bg-secondary-container/40 text-on-secondary-container border border-border-default uppercase">
                                     {{ $mapel->kode_mapel }}
@@ -110,11 +111,8 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="py-12 px-4 text-center text-on-surface-variant">
-                                <div class="flex flex-col items-center justify-center gap-2">
-                                    <svg class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
-                                    <p class="font-label-md text-sm font-semibold">Tidak ada data mata pelajaran ditemukan.</p>
-                                </div>
+                            <td colspan="4" class="p-6">
+                                <x-empty-state title="Tidak ada data mata pelajaran" description="Belum ada mata pelajaran yang cocok dengan kata kunci pencarian." />
                             </td>
                         </tr>
                     @endforelse
@@ -122,9 +120,12 @@
             </table>
         </div>
 
-        @if($mapels->hasPages())
-            <div class="p-4 border-t border-border-default bg-surface-container-low">
-                {{ $mapels->links() }}
+        @if($mapels->hasPages() || $mapels->total() > 0)
+            <div class="p-4 border-t border-border-default bg-surface flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <x-pagination-summary :paginator="$mapels" />
+                @if($mapels->hasPages())
+                    <div>{{ $mapels->links() }}</div>
+                @endif
             </div>
         @endif
     </div>

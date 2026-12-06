@@ -58,7 +58,7 @@
                     <a href="{{ route('bantuan') }}" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all {{ request()->routeIs('bantuan') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:text-text-primary hover:bg-surface-container-low' }}">
                         Bantuan
                     </a>
-                    <a href="{{ route('kontak') }}" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all {{ request()->routeIs('kontak') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:text-text-primary hover:bg-slate-100/70' }}">
+                    <a href="{{ route('kontak') }}" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all {{ request()->routeIs('kontak') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:text-text-primary hover:bg-surface-container-low' }}">
                         Kontak
                     </a>
                     @endif
@@ -89,7 +89,7 @@
                     @endauth
 
                     <!-- Mobile Drawer Toggle -->
-                    <button @click="mobileOpen = !mobileOpen" type="button" class="lg:hidden p-2 rounded-xl text-text-secondary hover:text-text-primary hover:bg-slate-100 transition-colors">
+                    <button @click="mobileOpen = !mobileOpen" type="button" class="lg:hidden min-w-[44px] min-h-[44px] p-2 rounded-xl text-text-secondary hover:text-text-primary hover:bg-surface-container-low transition-colors flex items-center justify-center" aria-label="Buka menu navigasi">
                         <svg x-show="!mobileOpen" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
                         <svg x-show="mobileOpen" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
                     </button>
@@ -99,14 +99,14 @@
 
         <!-- Mobile Drawer Navigation -->
         <div x-show="mobileOpen" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-4" class="lg:hidden bg-surface border-b border-border px-4 pt-2 pb-6 space-y-2 shadow-card">
-            <a href="{{ url('/') }}" class="block px-4 py-2.5 rounded-xl text-sm font-bold {{ request()->is('/') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:bg-slate-50' }}">Beranda</a>
+            <a href="{{ url('/') }}" class="block px-4 py-2.5 rounded-xl text-sm font-bold {{ request()->is('/') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:bg-surface-container-low' }}">Beranda</a>
             @if(config('features.public_marketing'))
-            <a href="{{ route('tentang') }}" class="block px-4 py-2.5 rounded-xl text-sm font-bold {{ request()->routeIs('tentang') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:bg-slate-50' }}">Tentang Madrasah</a>
-            <a href="{{ route('fitur') }}" class="block px-4 py-2.5 rounded-xl text-sm font-bold {{ request()->routeIs('fitur') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:bg-slate-50' }}">Fitur Unggulan</a>
-            <a href="{{ route('prestasi') }}" class="block px-4 py-2.5 rounded-xl text-sm font-bold {{ request()->routeIs('prestasi') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:bg-slate-50' }}">Prestasi Santri</a>
-            <a href="{{ route('kalender') }}" class="block px-4 py-2.5 rounded-xl text-sm font-bold {{ request()->routeIs('kalender') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:bg-slate-50' }}">Kalender Akademik</a>
-            <a href="{{ route('bantuan') }}" class="block px-4 py-2.5 rounded-xl text-sm font-bold {{ request()->routeIs('bantuan') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:bg-slate-50' }}">Pusat Bantuan</a>
-            <a href="{{ route('kontak') }}" class="block px-4 py-2.5 rounded-xl text-sm font-bold {{ request()->routeIs('kontak') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:bg-slate-50' }}">Kontak Support</a>
+            <a href="{{ route('tentang') }}" class="block px-4 py-2.5 rounded-xl text-sm font-bold {{ request()->routeIs('tentang') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:bg-surface-container-low' }}">Tentang Madrasah</a>
+            <a href="{{ route('fitur') }}" class="block px-4 py-2.5 rounded-xl text-sm font-bold {{ request()->routeIs('fitur') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:bg-surface-container-low' }}">Fitur Unggulan</a>
+            <a href="{{ route('prestasi') }}" class="block px-4 py-2.5 rounded-xl text-sm font-bold {{ request()->routeIs('prestasi') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:bg-surface-container-low' }}">Prestasi Siswa</a>
+            <a href="{{ route('kalender') }}" class="block px-4 py-2.5 rounded-xl text-sm font-bold {{ request()->routeIs('kalender') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:bg-surface-container-low' }}">Kalender Akademik</a>
+            <a href="{{ route('bantuan') }}" class="block px-4 py-2.5 rounded-xl text-sm font-bold {{ request()->routeIs('bantuan') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:bg-surface-container-low' }}">Pusat Bantuan</a>
+            <a href="{{ route('kontak') }}" class="block px-4 py-2.5 rounded-xl text-sm font-bold {{ request()->routeIs('kontak') ? 'text-brand bg-brand-surface' : 'text-text-secondary hover:bg-surface-container-low' }}">Kontak Support</a>
             @endif
             <div class="pt-3 border-t border-border flex gap-2">
                 <a href="{{ route('portal') }}" class="flex-1 text-center py-2.5 rounded-xl text-xs font-bold border border-border text-text-secondary">Pilih Gerbang</a>
@@ -121,24 +121,22 @@
     </main>
 
     <!-- Master Footer -->
-    <footer class="bg-slate-900 text-slate-400 text-xs border-t border-slate-800 relative z-10 mt-16 sm:mt-24">
+    <footer class="bg-text-main text-surface-container-low text-xs border-t border-border relative z-10 mt-16 sm:mt-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
                 <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-xl bg-brand text-white font-black text-base flex items-center justify-center">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342" />
-                        </svg>
+                    <div class="w-9 h-9 rounded-xl bg-brand text-white font-black text-base flex items-center justify-center shrink-0">
+                        <x-application-logo class="w-5 h-5 text-white" />
                     </div>
                     <div>
                         <span class="text-white font-bold text-sm">SmartAkademik MAN 4 Jombang</span>
-                        <p class="text-[11px] text-slate-400">Jl. KH. Bishri Syansuri No. 79, Denanyar, Jombang, Jawa Timur</p>
+                        <p class="text-[11px] text-surface-container-low/80">Jl. KH. Bishri Syansuri No. 79, Denanyar, Jombang, Jawa Timur</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-4 text-xs">
                     <a href="{{ route('portal') }}" class="hover:text-white transition-colors">Portal</a>
                     <a href="{{ route('login') }}" class="hover:text-white transition-colors">Masuk</a>
-                    <span class="text-slate-600">&copy; {{ date('Y') }} MAN 4 Jombang PP. Mamba'ul Ma'arif</span>
+                    <span class="text-surface-container-low/70">&copy; {{ date('Y') }} MAN 4 Jombang PP. Mamba'ul Ma'arif</span>
                 </div>
             </div>
         </div>

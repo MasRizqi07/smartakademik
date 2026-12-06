@@ -7,9 +7,10 @@
         </div>
         <div class="flex items-center gap-3 w-full sm:w-auto">
             <div class="relative w-full sm:w-64">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
-                <input wire:model.live.debounce.300ms="search" type="text" placeholder="Cari Nama Kelas..." 
-                       class="w-full pl-10 pr-4 h-touch-target rounded-DEFAULT border border-border-default bg-surface-bright font-input-text text-input-text text-text-main placeholder:text-outline-variant focus-ring transition-colors">
+                <label for="kelas-search" class="sr-only">Cari Nama Kelas</label>
+                <svg class="w-4 h-4 text-outline absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
+                <input id="kelas-search" wire:model.live.debounce.300ms="search" type="text" placeholder="Cari Nama Kelas..."
+                       class="w-full pl-10 pr-4 h-touch-target rounded-xl border border-border-default bg-surface-container-lowest font-input-text text-sm text-text-main placeholder:text-outline focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none transition-colors">
             </div>
             <button wire:click="create" class="h-touch-target px-5 bg-primary hover:bg-primary-container text-on-primary font-label-md rounded-DEFAULT shadow-xs hover:shadow-md transition-all flex items-center justify-center gap-2 shrink-0 active:scale-95">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
@@ -126,11 +127,8 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="py-12 px-4 text-center text-on-surface-variant">
-                                <div class="flex flex-col items-center justify-center gap-2">
-                                    <svg class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
-                                    <p class="font-label-md text-label-md">Tidak ada data kelas ditemukan.</p>
-                                </div>
+                            <td colspan="4" class="p-6">
+                                <x-empty-state title="Tidak ada data kelas" description="Belum ada rombel kelas yang cocok dengan kata kunci pencarian." />
                             </td>
                         </tr>
                     @endforelse
@@ -138,9 +136,12 @@
             </table>
         </div>
 
-        @if($kelases->hasPages())
-            <div class="p-4 border-t border-border-default bg-surface-container-low">
-                {{ $kelases->links() }}
+        @if($kelases->hasPages() || $kelases->total() > 0)
+            <div class="p-4 border-t border-border-default bg-surface flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <x-pagination-summary :paginator="$kelases" />
+                @if($kelases->hasPages())
+                    <div>{{ $kelases->links() }}</div>
+                @endif
             </div>
         @endif
     </div>

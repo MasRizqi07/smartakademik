@@ -4,6 +4,8 @@ namespace App\Livewire\Admin;
 
 use App\Models\EventUjian;
 use App\Models\Guru;
+use Illuminate\Support\Carbon;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -17,6 +19,9 @@ class EventUjianManager extends Component
 
     public $isAddOpen = false;
 
+    #[Locked]
+    public ?int $eventId = null;
+
     public $namaUjian = '';
 
     public $jenisUjian = 'PTS Ganjil'; // PTS Ganjil, PAS Ganjil, PTS Genap, PAT/AAT, Asesmen Madrasah
@@ -28,6 +33,8 @@ class EventUjianManager extends Component
     public $ruangan = 'Ruang 01';
 
     public $pengawasNama = 'Ahmad Fauzi, S.Pd.';
+
+    public $peserta = null;
 
     public $status = 'Terjadwal';
 
@@ -49,12 +56,33 @@ class EventUjianManager extends Component
     public function openAddModal()
     {
         $this->ensureCanManage();
+        $this->resetValidation();
+        $this->eventId = null;
         $this->namaUjian = '';
         $this->jenisUjian = 'PTS Ganjil';
         $this->tanggalUjian = date('Y-m-d');
         $this->waktuUjian = '07:30 - 09:30';
         $this->ruangan = 'Ruang 01';
         $this->pengawasNama = Guru::first()?->nama ?? 'Ahmad Fauzi, S.Pd.';
+        $this->peserta = null;
+        $this->status = 'Terjadwal';
+        $this->isAddOpen = true;
+    }
+
+    public function openEditModal(int $id): void
+    {
+        $this->ensureCanManage();
+        $this->resetValidation();
+        $event = EventUjian::findOrFail($id);
+        $this->eventId = $event->id;
+        $this->namaUjian = $event->nama;
+        $this->jenisUjian = $event->jenis;
+        $this->tanggalUjian = Carbon::parse($event->tanggal)->toDateString();
+        $this->waktuUjian = $event->waktu;
+        $this->ruangan = $event->ruangan;
+        $this->pengawasNama = $event->pengawas_nama ?? '';
+        $this->peserta = $event->peserta;
+        $this->status = $event->status;
         $this->isAddOpen = true;
     }
 
@@ -68,23 +96,30 @@ class EventUjianManager extends Component
             'waktuUjian' => 'required|string|max:255',
             'ruangan' => 'required|string|max:255',
             'pengawasNama' => 'required|string|max:255',
+            'peserta' => 'nullable|integer|min:1|max:500',
+            'status' => 'required|in:Terjadwal,Persiapan',
         ]);
 
-        $event = EventUjian::create([
-            'nama' => $this->namaUjian,
-            'jenis' => $this->jenisUjian,
-            'tanggal' => $this->tanggalUjian,
-            'waktu' => $this->waktuUjian,
-            'ruangan' => $this->ruangan,
-            'pengawas_nama' => $this->pengawasNama,
-            'peserta' => null,
-            'status' => 'Terjadwal',
-        ]);
+        $isUpdate = (bool) $this->eventId;
+        $event = EventUjian::updateOrCreate(
+            ['id' => $this->eventId],
+            [
+                'nama' => $this->namaUjian,
+                'jenis' => $this->jenisUjian,
+                'tanggal' => $this->tanggalUjian,
+                'waktu' => $this->waktuUjian,
+                'ruangan' => $this->ruangan,
+                'pengawas_nama' => $this->pengawasNama,
+                'peserta' => $this->peserta !== '' && $this->peserta !== null ? (int) $this->peserta : null,
+                'status' => $this->status,
+            ]
+        );
 
-        audit('event_ujian.created', $event, ['nama' => $event->nama, 'jenis' => $event->jenis]);
+        audit($isUpdate ? 'event_ujian.updated' : 'event_ujian.created', $event, ['nama' => $event->nama, 'jenis' => $event->jenis]);
 
         $this->isAddOpen = false;
-        session()->flash('message', 'Jadwal event ujian & asesmen berhasil ditambahkan!');
+        $this->eventId = null;
+        session()->flash('message', $isUpdate ? 'Jadwal event ujian berhasil diperbarui!' : 'Jadwal event ujian & asesmen berhasil ditambahkan!');
     }
 
     public function deleteEvent($id)
