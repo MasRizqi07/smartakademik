@@ -17,3 +17,8 @@
 - Enabling `Model::preventLazyLoading(! $this->app->isProduction())` exposed 0 test failures in the existing 96 tests (existing collection queries in managers/dashboards/rekap already used `with(...)` or `setRelation(...)`).
 - Proactively eager-loaded `user` in `LoginForm::authenticate()` (`Guru::with('user')`, `Siswa::with('user')`).
 - Added explicit `QualityGatesTest` proving `LazyLoadingViolationException` triggers on collection lazy loads outside production and passes when eager loaded.
+
+## CI Fix Attempt 1
+- First CI run (`47644210212` on `0540e68`) failed at `Run test suite` because `public/build/` is gitignored and `npm ci && npm run build` ran after `php artisan test`, causing `ViteManifestNotFoundException` on view tests.
+- Moved `Install JS dependencies and build assets` before `Run test suite` and added `gd` extension in `.github/workflows/ci.yml`.
+
