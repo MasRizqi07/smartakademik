@@ -1,0 +1,326 @@
+PHPUnit 12.5.47 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.9
+Configuration: D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\phpunit.xml
+
+Time: 00:00.663, Memory: 64.00 MB
+
+[4mPerformance And Reliability (Tests\Feature\PerformanceAndReliability)[0m
+[32m ✔ [0mDashboard redirect controller routes each role and handles no role
+[32m ✔ [0mDashboards execute within strict query budgets
+[33m ✘ [0mManagers and reports have constant query counts as data scales
+   [33m┐[0m
+   [33m├[0m [43;30mIlluminate\View\ViewException: Method Illuminate\Database\Eloquent\Collection::hasPages does not exist. (View: D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\resources\views\livewire\admin\event-ujian-manager.blade.php) (View: D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\resources\views\livewire\admin\event-ujian-manager.blade.php)[0m
+   [33m│[0m
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Macroable\Traits\Macroable.php:117
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:58
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:59
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:22
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:10
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:208
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:191
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:160
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\Compilers\BladeCompiler.php:363
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Support\Facades\Facade.php:364
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:25
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\CallableDispatcher.php:39
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Route.php:254
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Route.php:219
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:835
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:834
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:813
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:777
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:766
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:200
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:175
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:144
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php:638
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:33
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\RequestBroker.php:30
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:32
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\Render.php:24
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:31
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:17
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\Testable.php:44
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\LivewireManager.php:197
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\tests\Feature\PerformanceAndReliabilityTest.php:149
+   [33m│[0m  
+   [33m│[0m Caused by:
+   [33m├[0m [43;30mIlluminate\View\ViewException: Method Illuminate\Database\Eloquent\Collection::hasPages does not exist. (View: D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\resources\views\livewire\admin\event-ujian-manager.blade.php)[0m
+   [33m│[0m
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Macroable\Traits\Macroable.php:117
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:58
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:40
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:16
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:208
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:191
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:160
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\HandleComponents\HandleComponents.php:282
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\HandleComponents\HandleComponents.php:326
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\HandleComponents\HandleComponents.php:274
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\HandleComponents\HandleComponents.php:54
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\LivewireManager.php:73
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\volt\src\LivewireManager.php:23
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\storage\framework\views\108d9cf8b9a881a636e3dbe4135bcfa8.php:11
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:127
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:128
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:22
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:10
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:208
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:191
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:160
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\Compilers\BladeCompiler.php:363
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Support\Facades\Facade.php:364
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:25
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\CallableDispatcher.php:39
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Route.php:254
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Route.php:219
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:835
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:834
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:813
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:777
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:766
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:200
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:175
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:144
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php:638
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:33
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\RequestBroker.php:30
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:32
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\Render.php:24
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:31
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:17
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\Testable.php:44
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\LivewireManager.php:197
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\tests\Feature\PerformanceAndReliabilityTest.php:149
+   [33m│[0m  
+   [33m│[0m Caused by:
+   [33m├[0m [43;30mBadMethodCallException: Method Illuminate\Database\Eloquent\Collection::hasPages does not exist.[0m
+   [33m│[0m
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Macroable\Traits\Macroable.php:117
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\storage\framework\views\8c8fd72c9c2782629d535a078c3557a7.php:149
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:37
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:38
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:16
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:208
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:191
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:160
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\HandleComponents\HandleComponents.php:282
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\HandleComponents\HandleComponents.php:326
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\HandleComponents\HandleComponents.php:274
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\HandleComponents\HandleComponents.php:54
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\LivewireManager.php:73
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\volt\src\LivewireManager.php:23
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\storage\framework\views\108d9cf8b9a881a636e3dbe4135bcfa8.php:11
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:127
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:128
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:22
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:10
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:208
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:191
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:160
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\Compilers\BladeCompiler.php:363
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Support\Facades\Facade.php:364
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:25
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\CallableDispatcher.php:39
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Route.php:254
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Route.php:219
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:835
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:834
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:813
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:777
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:766
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:200
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:175
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:144
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php:638
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:33
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\RequestBroker.php:30
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:32
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\Render.php:24
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:31
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:17
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\Testable.php:44
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\LivewireManager.php:197
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\tests\Feature\PerformanceAndReliabilityTest.php:149
+   [33m┴[0m
+[33m ✘ [0mAll listing components paginate large datasets
+   [33m┐[0m
+   [33m├[0m [43;30mIlluminate\View\ViewException: Method Illuminate\Database\Eloquent\Collection::hasPages does not exist. (View: D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\resources\views\livewire\admin\event-ujian-manager.blade.php) (View: D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\resources\views\livewire\admin\event-ujian-manager.blade.php)[0m
+   [33m│[0m
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Macroable\Traits\Macroable.php:117
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:58
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:59
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:22
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:10
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:208
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:191
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:160
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\Compilers\BladeCompiler.php:363
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Support\Facades\Facade.php:364
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:25
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\CallableDispatcher.php:39
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Route.php:254
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Route.php:219
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:835
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:834
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:813
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:777
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:766
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:200
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:175
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:144
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php:638
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:33
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\RequestBroker.php:30
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:32
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\Render.php:24
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:31
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:17
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\Testable.php:44
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\LivewireManager.php:197
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\tests\Feature\PerformanceAndReliabilityTest.php:229
+   [33m│[0m  
+   [33m│[0m Caused by:
+   [33m├[0m [43;30mIlluminate\View\ViewException: Method Illuminate\Database\Eloquent\Collection::hasPages does not exist. (View: D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\resources\views\livewire\admin\event-ujian-manager.blade.php)[0m
+   [33m│[0m
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Macroable\Traits\Macroable.php:117
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:58
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:40
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:16
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:208
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:191
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:160
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\HandleComponents\HandleComponents.php:282
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\HandleComponents\HandleComponents.php:326
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\HandleComponents\HandleComponents.php:274
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\HandleComponents\HandleComponents.php:54
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\LivewireManager.php:73
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\volt\src\LivewireManager.php:23
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\storage\framework\views\108d9cf8b9a881a636e3dbe4135bcfa8.php:11
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:127
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:128
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:22
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:10
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:208
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:191
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:160
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\Compilers\BladeCompiler.php:363
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Support\Facades\Facade.php:364
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:25
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\CallableDispatcher.php:39
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Route.php:254
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Route.php:219
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:835
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:834
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:813
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:777
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:766
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:200
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:175
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:144
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php:638
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:33
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\RequestBroker.php:30
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:32
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\Render.php:24
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:31
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:17
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\Testable.php:44
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\LivewireManager.php:197
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\tests\Feature\PerformanceAndReliabilityTest.php:229
+   [33m│[0m  
+   [33m│[0m Caused by:
+   [33m├[0m [43;30mBadMethodCallException: Method Illuminate\Database\Eloquent\Collection::hasPages does not exist.[0m
+   [33m│[0m
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Macroable\Traits\Macroable.php:117
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\storage\framework\views\8c8fd72c9c2782629d535a078c3557a7.php:149
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:37
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:38
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:16
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:208
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:191
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:160
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\HandleComponents\HandleComponents.php:282
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\HandleComponents\HandleComponents.php:326
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\HandleComponents\HandleComponents.php:274
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\HandleComponents\HandleComponents.php:54
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\LivewireManager.php:73
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\volt\src\LivewireManager.php:23
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\storage\framework\views\108d9cf8b9a881a636e3dbe4135bcfa8.php:11
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:127
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php:128
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php:57
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:22
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php:76
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Mechanisms\ExtendBlade\ExtendedCompilerEngine.php:10
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:208
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:191
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\View.php:160
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\View\Compilers\BladeCompiler.php:363
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Support\Facades\Facade.php:364
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:25
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\CallableDispatcher.php:39
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Route.php:254
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Route.php:219
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:835
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:834
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:813
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:777
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Routing\Router.php:766
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:200
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:175
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php:144
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php:638
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:33
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\RequestBroker.php:30
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:32
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\Render.php:24
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:31
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\InitialRender.php:17
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\Features\SupportTesting\Testable.php:44
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\vendor\livewire\livewire\src\LivewireManager.php:197
+   [33m│[0m D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\tests\Feature\PerformanceAndReliabilityTest.php:229
+   [33m┴[0m
+[32m ✔ [0mPrevent lazy loading guard is enabled outside production
+
+[37;41mERRORS![0m
+[37;41mTests: 5[0m[37;41m, Assertions: 27[0m[37;41m, Errors: 2[0m[37;41m.[0m
+{"tool":"phpunit","result":"failed","tests":5,"passed":3,"assertions":27,"duration_ms":664,"errors":2,"error_details":[{"test":"Tests\\Feature\\PerformanceAndReliabilityTest::test_managers_and_reports_have_constant_query_counts_as_data_scales","file":"D:\\MY CODE\\ANTIGRAVITY\\05-archive\\smartakademik\\tests\\Feature\\PerformanceAndReliabilityTest.php","line":113,"message":"Method Illuminate\\Database\\Eloquent\\Collection::hasPages does not exist. (View: D:\\MY CODE\\ANTIGRAVITY\\05-archive\\smartakademik\\resources\\views\\livewire\\admin\\event-ujian-manager.blade.php) (View: D:\\MY CODE\\ANTIGRAVITY\\05-archive\\smartakademik\\resources\\views\\livewire\\admin\\event-ujian-manager.blade.php)"},{"test":"Tests\\Feature\\PerformanceAndReliabilityTest::test_all_listing_components_paginate_large_datasets","file":"D:\\MY CODE\\ANTIGRAVITY\\05-archive\\smartakademik\\tests\\Feature\\PerformanceAndReliabilityTest.php","line":196,"message":"Method Illuminate\\Database\\Eloquent\\Collection::hasPages does not exist. (View: D:\\MY CODE\\ANTIGRAVITY\\05-archive\\smartakademik\\resources\\views\\livewire\\admin\\event-ujian-manager.blade.php) (View: D:\\MY CODE\\ANTIGRAVITY\\05-archive\\smartakademik\\resources\\views\\livewire\\admin\\event-ujian-manager.blade.php)"}]}
+EXIT_CODE:2

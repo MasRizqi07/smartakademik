@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DashboardRedirectController;
 use App\Livewire\Admin\EventUjianManager;
 use App\Livewire\Admin\GuruManager;
 use App\Livewire\Admin\ImportExcel;
@@ -36,21 +37,7 @@ if (config('features.public_marketing')) {
 // Authenticated Routes
 Route::middleware(['auth', 'verified'])->group(function () {
     // Dashboard — redirects based on role
-    Route::get('dashboard', function () {
-        $user = auth()->user();
-
-        if ($user->hasRole('admin_tu')) {
-            return redirect()->route('admin.dashboard');
-        } elseif ($user->hasRole('waka_kurikulum')) {
-            return redirect()->route('waka.dashboard');
-        } elseif ($user->hasRole('guru')) {
-            return redirect()->route('guru.dashboard');
-        } elseif ($user->hasRole('siswa')) {
-            return redirect()->route('siswa.dashboard');
-        }
-
-        return view('dashboard');
-    })->name('dashboard');
+    Route::get('dashboard', DashboardRedirectController::class)->name('dashboard');
 
     Route::view('profile', 'profile')->name('profile');
 

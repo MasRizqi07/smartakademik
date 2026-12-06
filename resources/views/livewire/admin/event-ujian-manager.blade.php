@@ -142,6 +142,12 @@
                 </tbody>
             </table>
         </div>
+
+        @if ($eventList->hasPages())
+            <div class="p-4 border-t border-border-default">
+                {{ $eventList->links() }}
+            </div>
+        @endif
     </div>
 
     <!-- Add Modal Dialog -->

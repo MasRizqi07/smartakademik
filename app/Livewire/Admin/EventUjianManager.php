@@ -4,12 +4,13 @@ namespace App\Livewire\Admin;
 
 use App\Models\EventUjian;
 use App\Models\Guru;
-use App\Models\Kelas;
-use App\Models\Mapel;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class EventUjianManager extends Component
 {
+    use WithPagination;
+
     public $search = '';
 
     public $filterJenis = '';
@@ -33,6 +34,16 @@ class EventUjianManager extends Component
     private function ensureCanManage(): void
     {
         abort_unless(auth()->user()?->hasAnyRole(['admin_tu', 'waka_kurikulum']) ?? false, 403);
+    }
+
+    public function updatingSearch(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatingFilterJenis(): void
+    {
+        $this->resetPage();
     }
 
     public function openAddModal()
@@ -101,13 +112,11 @@ class EventUjianManager extends Component
             $query->where('jenis', $this->filterJenis);
         }
 
-        $eventList = $query->orderBy('tanggal')->get();
+        $eventList = $query->orderBy('tanggal')->paginate(10);
 
         return view('livewire.admin.event-ujian-manager', [
             'eventList' => $eventList,
-            'gurus' => Guru::all(),
-            'kelases' => Kelas::all(),
-            'mapels' => Mapel::all(),
+            'gurus' => $this->isAddOpen ? Guru::orderBy('nama')->get(['id', 'nama']) : collect(),
         ])->layout('layouts.app', ['header' => 'Manajemen Event & Ujian']);
     }
 }
