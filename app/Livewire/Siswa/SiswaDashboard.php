@@ -13,9 +13,20 @@ class SiswaDashboard extends Component
 {
     public $activeTab = 'jadwal'; // jadwal, absensi, nilai
 
+    public string $startDate = '';
+
+    public string $endDate = '';
+
+    public function mount(): void
+    {
+        [$semStart, $semEnd] = PengaturanAkademik::activeSemesterWindow();
+        $this->startDate = $semStart ?? '';
+        $this->endDate = $semEnd ?? '';
+    }
+
     public function render()
     {
-        $siswa = auth()->user()->siswa;
+        $siswa = auth()->user()?->siswa;
 
         $jadwals = [];
         $absensis = [];
@@ -28,6 +39,8 @@ class SiswaDashboard extends Component
 
         if ($siswa) {
             $absCount = Absensi::where('siswa_id', $siswa->id)
+                ->when($this->startDate !== '', fn ($q) => $q->whereDate('tanggal', '>=', $this->startDate))
+                ->when($this->endDate !== '', fn ($q) => $q->whereDate('tanggal', '<=', $this->endDate))
                 ->selectRaw("COUNT(*) as total, SUM(CASE WHEN status = 'hadir' THEN 1 ELSE 0 END) as hadir")
                 ->first();
 
@@ -37,6 +50,8 @@ class SiswaDashboard extends Component
 
             $kkm = (int) (PengaturanAkademik::value('kkm_default') ?? 75);
             $gradeStats = NilaiFormatif::where('siswa_id', $siswa->id)
+                ->when($this->startDate !== '', fn ($q) => $q->whereDate('tanggal', '>=', $this->startDate))
+                ->when($this->endDate !== '', fn ($q) => $q->whereDate('tanggal', '<=', $this->endDate))
                 ->selectRaw('COUNT(*) as total, AVG(nilai) as avg_nilai')
                 ->first();
 
@@ -61,11 +76,15 @@ class SiswaDashboard extends Component
             } elseif ($this->activeTab === 'absensi') {
                 $absensis = Absensi::with(['jadwal.mapel', 'dicatatOleh'])
                     ->where('siswa_id', $siswa->id)
+                    ->when($this->startDate !== '', fn ($q) => $q->whereDate('tanggal', '>=', $this->startDate))
+                    ->when($this->endDate !== '', fn ($q) => $q->whereDate('tanggal', '<=', $this->endDate))
                     ->orderBy('tanggal', 'desc')
                     ->get();
             } elseif ($this->activeTab === 'nilai') {
                 $nilais = NilaiFormatif::with(['mapel', 'guru'])
                     ->where('siswa_id', $siswa->id)
+                    ->when($this->startDate !== '', fn ($q) => $q->whereDate('tanggal', '>=', $this->startDate))
+                    ->when($this->endDate !== '', fn ($q) => $q->whereDate('tanggal', '<=', $this->endDate))
                     ->orderBy('tanggal', 'desc')
                     ->get();
             }

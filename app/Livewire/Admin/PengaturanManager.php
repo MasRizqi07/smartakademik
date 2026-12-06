@@ -3,6 +3,7 @@
 namespace App\Livewire\Admin;
 
 use App\Models\PengaturanAkademik;
+use Carbon\Carbon;
 use Livewire\Component;
 
 class PengaturanManager extends Component
@@ -10,6 +11,10 @@ class PengaturanManager extends Component
     public $tahunAjaran = '2026/2027';
 
     public $semesterAktif = 'Ganjil';
+
+    public $tanggalMulai = '';
+
+    public $tanggalSelesai = '';
 
     public $namaMadrasah = 'MAN 4 Jombang';
 
@@ -44,6 +49,8 @@ class PengaturanManager extends Component
         if ($pengaturan) {
             $this->tahunAjaran = $pengaturan->tahun_ajaran;
             $this->semesterAktif = $pengaturan->semester_aktif;
+            $this->tanggalMulai = $pengaturan->tanggal_mulai ? Carbon::parse($pengaturan->tanggal_mulai)->format('Y-m-d') : '';
+            $this->tanggalSelesai = $pengaturan->tanggal_selesai ? Carbon::parse($pengaturan->tanggal_selesai)->format('Y-m-d') : '';
             $this->namaMadrasah = $pengaturan->nama_madrasah;
             $this->npsn = $pengaturan->npsn;
             $this->nsm = $pengaturan->nsm;
@@ -61,16 +68,25 @@ class PengaturanManager extends Component
     {
         $this->ensureAdmin();
 
+        $endDateRules = ['nullable', 'date'];
+        if ($this->tanggalMulai) {
+            $endDateRules[] = 'after:tanggalMulai';
+        }
+
         $this->validate([
             'namaMadrasah' => 'required|string|max:255',
             'npsn' => 'required|string|max:255',
             'nsm' => 'required|string|max:255',
             'kkmDefault' => 'required|numeric|min:50|max:100',
+            'tanggalMulai' => 'nullable|date',
+            'tanggalSelesai' => $endDateRules,
         ]);
 
         $data = [
             'tahun_ajaran' => $this->tahunAjaran,
             'semester_aktif' => $this->semesterAktif,
+            'tanggal_mulai' => $this->tanggalMulai ?: null,
+            'tanggal_selesai' => $this->tanggalSelesai ?: null,
             'nama_madrasah' => $this->namaMadrasah,
             'npsn' => $this->npsn,
             'nsm' => $this->nsm,
@@ -93,6 +109,8 @@ class PengaturanManager extends Component
         audit('pengaturan.updated', $pengaturan, [
             'tahun_ajaran' => $this->tahunAjaran,
             'semester_aktif' => $this->semesterAktif,
+            'tanggal_mulai' => $this->tanggalMulai ?: null,
+            'tanggal_selesai' => $this->tanggalSelesai ?: null,
             'kkm_default' => (int) $this->kkmDefault,
         ]);
 

@@ -6,6 +6,7 @@ use App\Models\Absensi;
 use App\Models\Kelas;
 use App\Models\Mapel;
 use App\Models\NilaiFormatif;
+use App\Models\PengaturanAkademik;
 use App\Models\Siswa;
 use App\Support\CsvSanitizer;
 use Illuminate\Support\Facades\DB;
@@ -25,9 +26,16 @@ class LaporanAkademik extends Component
 
     public string $selectedSemester = 'Ganjil';
 
+    public string $startDate = '';
+
+    public string $endDate = '';
+
     public function mount(): void
     {
         abort_unless(auth()->user()?->hasAnyRole(['admin_tu', 'waka_kurikulum']) ?? false, 403);
+        [$semStart, $semEnd] = PengaturanAkademik::activeSemesterWindow();
+        $this->startDate = $semStart ?? '';
+        $this->endDate = $semEnd ?? '';
     }
 
     public function exportCsv(): StreamedResponse
@@ -68,6 +76,8 @@ class LaporanAkademik extends Component
             // Constant query: Aggregate attendance per class
             $absensiStats = Absensi::join('siswa', 'absensi.siswa_id', '=', 'siswa.id')
                 ->whereIn('siswa.kelas_id', $kelasIds)
+                ->when($this->startDate !== '', fn ($q) => $q->whereDate('absensi.tanggal', '>=', $this->startDate))
+                ->when($this->endDate !== '', fn ($q) => $q->whereDate('absensi.tanggal', '<=', $this->endDate))
                 ->select(
                     'siswa.kelas_id',
                     DB::raw('COUNT(*) as total_absensi'),
@@ -81,6 +91,8 @@ class LaporanAkademik extends Component
             $nilaiStats = NilaiFormatif::join('siswa', 'nilai_formatif.siswa_id', '=', 'siswa.id')
                 ->whereIn('siswa.kelas_id', $kelasIds)
                 ->when($this->selectedMapelId !== 'Semua', fn ($q) => $q->where('nilai_formatif.mapel_id', $this->selectedMapelId))
+                ->when($this->startDate !== '', fn ($q) => $q->whereDate('nilai_formatif.tanggal', '>=', $this->startDate))
+                ->when($this->endDate !== '', fn ($q) => $q->whereDate('nilai_formatif.tanggal', '<=', $this->endDate))
                 ->select(
                     'siswa.kelas_id',
                     DB::raw('COUNT(*) as total_nilai'),
@@ -138,6 +150,8 @@ class LaporanAkademik extends Component
         // Constant query: Aggregate attendance per class
         $absensiStats = Absensi::join('siswa', 'absensi.siswa_id', '=', 'siswa.id')
             ->whereIn('siswa.kelas_id', $kelasIds)
+            ->when($this->startDate !== '', fn ($q) => $q->whereDate('absensi.tanggal', '>=', $this->startDate))
+            ->when($this->endDate !== '', fn ($q) => $q->whereDate('absensi.tanggal', '<=', $this->endDate))
             ->select(
                 'siswa.kelas_id',
                 DB::raw('COUNT(*) as total_absensi'),
@@ -154,6 +168,8 @@ class LaporanAkademik extends Component
         $nilaiStats = NilaiFormatif::join('siswa', 'nilai_formatif.siswa_id', '=', 'siswa.id')
             ->whereIn('siswa.kelas_id', $kelasIds)
             ->when($this->selectedMapelId !== 'Semua', fn ($q) => $q->where('nilai_formatif.mapel_id', $this->selectedMapelId))
+            ->when($this->startDate !== '', fn ($q) => $q->whereDate('nilai_formatif.tanggal', '>=', $this->startDate))
+            ->when($this->endDate !== '', fn ($q) => $q->whereDate('nilai_formatif.tanggal', '<=', $this->endDate))
             ->select(
                 'siswa.kelas_id',
                 DB::raw('COUNT(*) as total_nilai'),

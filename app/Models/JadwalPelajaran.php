@@ -42,17 +42,26 @@ class JadwalPelajaran extends Model
         return $query->where('guru_id', $guruId);
     }
 
+    public static function hariSekarang(): ?string
+    {
+        return match (now()->dayOfWeekIso) {
+            1 => 'Senin',
+            2 => 'Selasa',
+            3 => 'Rabu',
+            4 => 'Kamis',
+            5 => 'Jumat',
+            6 => 'Sabtu',
+            default => null,
+        };
+    }
+
     /**
      * Scope: jadwal hari ini.
      */
     public function scopeHariIni(Builder $query): Builder
     {
-        $hariMap = [
-            'Monday' => 'Senin', 'Tuesday' => 'Selasa', 'Wednesday' => 'Rabu',
-            'Thursday' => 'Kamis', 'Friday' => 'Jumat', 'Saturday' => 'Sabtu',
-        ];
-        $hari = $hariMap[now()->format('l')] ?? null;
+        $hari = self::hariSekarang();
 
-        return $query->where('hari', $hari);
+        return $hari === null ? $query->whereRaw('1 = 0') : $query->where('hari', $hari);
     }
 }

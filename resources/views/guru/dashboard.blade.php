@@ -108,8 +108,8 @@
         <div class="flex flex-col gap-3">
             @php
                 $userGuru = \App\Models\Guru::where('user_id', auth()->id())->first();
-                $guruSchedules = $guruSchedules ?? ($userGuru 
-                    ? \App\Models\JadwalPelajaran::with(['kelas', 'mapel'])->where('guru_id', $userGuru->id)->get()
+                $guruSchedules = $guruSchedules ?? ($userGuru
+                    ? \App\Models\JadwalPelajaran::with(['kelas', 'mapel'])->where('guru_id', $userGuru->id)->hariIni()->orderBy('jam_ke')->get()
                     : collect());
             @endphp
 

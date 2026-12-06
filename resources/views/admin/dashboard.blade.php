@@ -55,8 +55,12 @@
                 <span class="font-label-sm uppercase tracking-wider text-on-surface-variant">Rata-rata Kehadiran</span>
             </div>
             @php
-                $adminTotalAbs = \App\Models\Absensi::count();
-                $adminHadirAbs = $adminTotalAbs > 0 ? \App\Models\Absensi::where('status', 'hadir')->count() : 0;
+                [$semStart, $semEnd] = \App\Models\PengaturanAkademik::activeSemesterWindow();
+                $adminAbsBase = \App\Models\Absensi::query()
+                    ->when($semStart, fn ($q) => $q->whereDate('tanggal', '>=', $semStart))
+                    ->when($semEnd, fn ($q) => $q->whereDate('tanggal', '<=', $semEnd));
+                $adminTotalAbs = (clone $adminAbsBase)->count();
+                $adminHadirAbs = $adminTotalAbs > 0 ? (clone $adminAbsBase)->where('status', 'hadir')->count() : 0;
                 $adminRateKehadiran = $adminTotalAbs > 0 ? number_format(($adminHadirAbs / $adminTotalAbs) * 100, 1) . '%' : '-';
             @endphp
             <div class="font-headline-lg text-3xl font-bold text-text-main mt-1">
@@ -108,7 +112,7 @@
                     </thead>
                     <tbody class="divide-y divide-border-default">
                         @php
-                            $schedules = $schedules ?? \App\Models\JadwalPelajaran::with(['kelas', 'mapel', 'guru'])->take(5)->get();
+                            $schedules = $schedules ?? \App\Models\JadwalPelajaran::with(['kelas', 'mapel', 'guru'])->hariIni()->orderBy('jam_ke')->take(5)->get();
                         @endphp
 
                         @forelse($schedules as $j)

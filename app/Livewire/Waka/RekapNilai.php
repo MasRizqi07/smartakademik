@@ -7,6 +7,7 @@ use App\Models\Mapel;
 use App\Models\NilaiFormatif;
 use App\Models\PengaturanAkademik;
 use App\Models\Siswa;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -21,7 +22,23 @@ class RekapNilai extends Component
 
     public $selectedJenis = '';
 
+    public $startDate = '';
+
+    public $endDate = '';
+
     public $search = '';
+
+    public int $kkmDefault = 75;
+
+    public function mount(): void
+    {
+        abort_unless(auth()->user()?->hasAnyRole(['admin_tu', 'waka_kurikulum']) ?? false, 403);
+
+        $pengaturan = PengaturanAkademik::first(['kkm_default', 'tanggal_mulai', 'tanggal_selesai']);
+        $this->kkmDefault = $pengaturan ? (int) $pengaturan->kkm_default : 75;
+        $this->startDate = ($pengaturan && $pengaturan->tanggal_mulai) ? Carbon::parse($pengaturan->tanggal_mulai)->toDateString() : '';
+        $this->endDate = ($pengaturan && $pengaturan->tanggal_selesai) ? Carbon::parse($pengaturan->tanggal_selesai)->toDateString() : '';
+    }
 
     public function updatingSelectedKelas()
     {
@@ -34,6 +51,16 @@ class RekapNilai extends Component
     }
 
     public function updatingSelectedJenis()
+    {
+        $this->resetPage();
+    }
+
+    public function updatingStartDate()
+    {
+        $this->resetPage();
+    }
+
+    public function updatingEndDate()
     {
         $this->resetPage();
     }
@@ -62,39 +89,60 @@ class RekapNilai extends Component
         }
 
         $siswas = $siswaQuery->orderBy('nama')->paginate(15);
+        $kelasMap = $kelases->keyBy('id');
         foreach ($siswas as $s) {
-            $s->setRelation('kelas', $kelases->firstWhere('id', $s->kelas_id));
+            $s->setRelation('kelas', $kelasMap->get($s->getAttribute('kelas_id')));
         }
 
-        // Fetch grades for these students in a single aggregated query (eliminates N+1)
-        $siswaIds = $siswas->pluck('id');
+        $kkm = $this->kkmDefault;
+        $siswaIds = collect($siswas->items())->pluck('id');
 
-        $nilaiQuery = NilaiFormatif::whereIn('siswa_id', $siswaIds)
-            ->when(! empty($this->selectedMapel), fn ($q) => $q->where('mapel_id', $this->selectedMapel))
-            ->when(! empty($this->selectedJenis), fn ($q) => $q->where('jenis', $this->selectedJenis));
-
-        $nilaiByJenis = (clone $nilaiQuery)
-            ->select('siswa_id', 'jenis', DB::raw('avg(nilai) as avg_nilai'), DB::raw('count(*) as count_nilai'))
-            ->groupBy('siswa_id', 'jenis')
-            ->get()
-            ->groupBy('siswa_id');
-
-        $kkm = (int) (PengaturanAkademik::value('kkm_default') ?? 75);
-
-        $kpiStats = NilaiFormatif::query()
+        $kpiQuery = NilaiFormatif::query()
             ->when(! empty($this->selectedKelas), function ($q) {
                 $q->whereHas('siswa', fn ($sq) => $sq->where('kelas_id', $this->selectedKelas));
             })
             ->when(! empty($this->selectedMapel), fn ($q) => $q->where('mapel_id', $this->selectedMapel))
             ->when(! empty($this->selectedJenis), fn ($q) => $q->where('jenis', $this->selectedJenis))
-            ->selectRaw("COUNT(*) as total_count, AVG(nilai) as avg_nilai, SUM(CASE WHEN nilai >= {$kkm} THEN 1 ELSE 0 END) as tuntas_count, SUM(CASE WHEN nilai < {$kkm} THEN 1 ELSE 0 END) as remedial_count")
-            ->first();
+            ->when(! empty($this->startDate), fn ($q) => $q->whereDate('tanggal', '>=', $this->startDate))
+            ->when(! empty($this->endDate), fn ($q) => $q->whereDate('tanggal', '<=', $this->endDate))
+            ->select(
+                DB::raw('0 as siswa_id'),
+                DB::raw("'' as jenis"),
+                DB::raw('AVG(nilai) as avg_nilai'),
+                DB::raw('COUNT(*) as count_nilai'),
+                DB::raw("SUM(CASE WHEN nilai >= {$kkm} THEN 1 ELSE 0 END) as tuntas_count")
+            );
 
-        $kpiTotal = $kpiStats ? (int) $kpiStats->total_count : 0;
+        if ($siswaIds->isNotEmpty()) {
+            $nilaiQuery = NilaiFormatif::whereIn('siswa_id', $siswaIds)
+                ->when(! empty($this->selectedMapel), fn ($q) => $q->where('mapel_id', $this->selectedMapel))
+                ->when(! empty($this->selectedJenis), fn ($q) => $q->where('jenis', $this->selectedJenis))
+                ->when(! empty($this->startDate), fn ($q) => $q->whereDate('tanggal', '>=', $this->startDate))
+                ->when(! empty($this->endDate), fn ($q) => $q->whereDate('tanggal', '<=', $this->endDate))
+                ->select(
+                    'siswa_id',
+                    'jenis',
+                    DB::raw('avg(nilai) as avg_nilai'),
+                    DB::raw('count(*) as count_nilai'),
+                    DB::raw('0 as tuntas_count')
+                )
+                ->groupBy('siswa_id', 'jenis');
+
+            $combined = $nilaiQuery->toBase()->unionAll($kpiQuery->toBase())->get();
+        } else {
+            $combined = $kpiQuery->toBase()->get();
+        }
+
+        $nilaiByJenis = $combined->filter(fn ($r) => (int) $r->siswa_id !== 0)->groupBy('siswa_id');
+        $kpiStats = $combined->first(fn ($r) => (int) $r->siswa_id === 0);
+
+        $kpiTotal = $kpiStats ? (int) $kpiStats->count_nilai : 0;
+        $tuntasCount = $kpiStats ? (int) $kpiStats->tuntas_count : 0;
+        $remedialCount = max(0, $kpiTotal - $tuntasCount);
         $kpiAvg = ($kpiTotal > 0 && $kpiStats->avg_nilai !== null) ? round((float) $kpiStats->avg_nilai, 1) : null;
         $kpiRataRata = $kpiAvg !== null ? (string) $kpiAvg : '-';
-        $kpiKetuntasan = $kpiTotal > 0 ? number_format(($kpiStats->tuntas_count / $kpiTotal) * 100, 1).'%' : '-';
-        $kpiRemedial = $kpiTotal > 0 ? number_format(($kpiStats->remedial_count / $kpiTotal) * 100, 1).'%' : '-';
+        $kpiKetuntasan = $kpiTotal > 0 ? number_format(($tuntasCount / $kpiTotal) * 100, 1).'%' : '-';
+        $kpiRemedial = $kpiTotal > 0 ? number_format(($remedialCount / $kpiTotal) * 100, 1).'%' : '-';
         $kpiAvgSubtext = $kpiAvg !== null ? ($kpiAvg >= $kkm ? "Memenuhi KKM ({$kkm})" : "Di bawah KKM ({$kkm})") : 'Belum ada data';
 
         $rekapNilai = [];
@@ -102,7 +150,7 @@ class RekapNilai extends Component
             $records = $nilaiByJenis->get($siswa->id, collect());
 
             $tugas = $records->firstWhere('jenis', 'tugas');
-            $uh = $records->firstWhere('jenis', 'uh');
+            $uh = $records->firstWhere('jenis', 'ulangan_harian');
             $pts = $records->firstWhere('jenis', 'pts');
             $pas = $records->firstWhere('jenis', 'pas');
 

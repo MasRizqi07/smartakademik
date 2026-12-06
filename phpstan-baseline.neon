@@ -43,12 +43,6 @@ parameters:
 			path: app/Livewire/Guru/AbsensiGuru.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\User\:\:\$guru\.$#'
-			identifier: property.notFound
-			count: 2
-			path: app/Livewire/Guru/NilaiGuru.php
-
-		-
 			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$nama_kelas\.$#'
 			identifier: property.notFound
 			count: 1
@@ -64,12 +58,6 @@ parameters:
 			message: '#^Parameter \#1 \$array of function usort contains unresolvable type\.$#'
 			identifier: argument.unresolvableType
 			count: 1
-			path: app/Livewire/Guru/NilaiGuru.php
-
-		-
-			message: '#^Parameter \#1 \$boolean of function abort_unless expects bool, App\\Models\\JadwalPelajaran\|null given\.$#'
-			identifier: argument.type
-			count: 2
 			path: app/Livewire/Guru/NilaiGuru.php
 
 		-
@@ -203,30 +191,6 @@ parameters:
 			identifier: nullsafe.neverNull
 			count: 1
 			path: app/Livewire/Waka/RekapAbsensi.php
-
-		-
-			message: '#^Access to an undefined property App\\Models\\NilaiFormatif\:\:\$avg_nilai\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Livewire/Waka/RekapNilai.php
-
-		-
-			message: '#^Access to an undefined property App\\Models\\NilaiFormatif\:\:\$remedial_count\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Livewire/Waka/RekapNilai.php
-
-		-
-			message: '#^Access to an undefined property App\\Models\\NilaiFormatif\:\:\$total_count\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Livewire/Waka/RekapNilai.php
-
-		-
-			message: '#^Access to an undefined property App\\Models\\NilaiFormatif\:\:\$tuntas_count\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Livewire/Waka/RekapNilai.php
 
 		-
 			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$guru\.$#'

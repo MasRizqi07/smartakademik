@@ -35,6 +35,17 @@
         </div>
     </div>
 
+    @php
+        [$wakaSemStart, $wakaSemEnd] = \App\Models\PengaturanAkademik::activeSemesterWindow();
+        $wakaAbsCount = \App\Models\Absensi::query()
+            ->when($wakaSemStart, fn ($q) => $q->whereDate('tanggal', '>=', $wakaSemStart))
+            ->when($wakaSemEnd, fn ($q) => $q->whereDate('tanggal', '<=', $wakaSemEnd))
+            ->count();
+        $wakaNilaiCount = \App\Models\NilaiFormatif::query()
+            ->when($wakaSemStart, fn ($q) => $q->whereDate('tanggal', '>=', $wakaSemStart))
+            ->when($wakaSemEnd, fn ($q) => $q->whereDate('tanggal', '<=', $wakaSemEnd))
+            ->count();
+    @endphp
     <!-- 4 KPI Monitoring Cards -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-surface border border-border shadow-card rounded-xl p-5 transition-shadow hover:shadow-md">
@@ -48,7 +59,7 @@
         <div class="bg-surface border border-border shadow-card rounded-xl p-5 transition-shadow hover:shadow-md">
             <div class="text-[11px] font-bold text-status-sakit uppercase">Presensi Terdata</div>
             <div class="text-2xl sm:text-3xl font-extrabold text-status-sakit mt-1 font-display">
-                {{ \App\Models\Absensi::count() }}
+                {{ $wakaAbsCount }}
             </div>
             <div class="text-[10px] text-text-secondary mt-0.5">Catatan Kehadiran Siswa</div>
         </div>
@@ -56,9 +67,9 @@
         <div class="bg-surface border border-border shadow-card rounded-xl p-5 transition-shadow hover:shadow-md">
             <div class="text-[11px] font-bold text-status-izin uppercase">Nilai Formatif</div>
             <div class="text-2xl sm:text-3xl font-extrabold text-status-izin mt-1 font-display">
-                {{ \App\Models\NilaiFormatif::count() }}
+                {{ $wakaNilaiCount }}
             </div>
-            <div class="text-[10px] text-text-secondary mt-0.5">Capaian TP Terekam</div>
+            <div class="text-[10px] text-text-secondary mt-0.5">Catatan Penilaian Formatif</div>
         </div>
 
         <div class="bg-surface border border-border shadow-card rounded-xl p-5 transition-shadow hover:shadow-md">

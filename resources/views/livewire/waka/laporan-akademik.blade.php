@@ -127,6 +127,13 @@
                     <option value="Genap">Semester Genap</option>
                 </select>
             </div>
+
+            <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-text-secondary">Rentang:</span>
+                <input type="date" wire:model.live="startDate" class="text-xs font-medium py-1.5 px-2.5 rounded-lg border border-border bg-surface-page focus:ring-1 focus:ring-brand">
+                <span class="text-xs text-text-secondary">-</span>
+                <input type="date" wire:model.live="endDate" class="text-xs font-medium py-1.5 px-2.5 rounded-lg border border-border bg-surface-page focus:ring-1 focus:ring-brand">
+            </div>
         </div>
     </div>
 

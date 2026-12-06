@@ -57,6 +57,18 @@
                     </div>
 
                     <div>
+                        <label class="block text-xs font-semibold text-on-surface-variant mb-1">Tanggal Mulai Semester</label>
+                        <input wire:model="tanggalMulai" type="date" class="w-full h-touch-target rounded-lg border border-border-default bg-surface text-sm px-3">
+                        @error('tanggalMulai') <span class="text-xs text-status-alfa mt-1 block">{{ $message }}</span> @enderror
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-on-surface-variant mb-1">Tanggal Selesai Semester</label>
+                        <input wire:model="tanggalSelesai" type="date" class="w-full h-touch-target rounded-lg border border-border-default bg-surface text-sm px-3">
+                        @error('tanggalSelesai') <span class="text-xs text-status-alfa mt-1 block">{{ $message }}</span> @enderror
+                    </div>
+
+                    <div>
                         <label class="block text-xs font-semibold text-on-surface-variant mb-1">Standar KKM Nasional</label>
                         <div class="relative">
                             <input wire:model="kkmDefault" type="number" min="50" max="100" class="w-full h-touch-target rounded-lg border border-border-default bg-surface text-sm font-bold pr-12">

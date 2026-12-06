@@ -50,6 +50,7 @@
                 <svg class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
                 <input type="date" wire:model.live="tanggal" class="w-full pl-10 pr-4 h-touch-target rounded-lg border border-border bg-surface text-sm focus:ring-2 focus:ring-brand focus:border-transparent transition-colors">
             </div>
+            @error('tanggal') <span class="text-xs text-status-alfa mt-1 block">{{ $message }}</span> @enderror
         </div>
     </div>
 
@@ -98,13 +99,16 @@
                                         {{ $isPassed ? 'Tuntas' : 'Remedial' }}
                                     </span>
                                 @endif
-                                <div class="w-full sm:w-36 relative">
-                                    <span class="absolute right-3 top-1/2 -translate-y-1/2 font-mono font-bold text-text-secondary text-xs pointer-events-none">/ 100</span>
-                                    <input type="number" inputmode="numeric" step="1" min="0" max="100" 
-                                           wire:model.defer="nilaiData.{{ $siswa->id }}" 
-                                           class="w-full min-h-touch-target pr-10 pl-4 rounded-lg border bg-surface font-bold text-base text-text-primary focus:ring-2 focus:ring-brand focus:border-transparent text-right transition-colors
-                                                  {{ $isOutOfRange && $score !== 0 ? 'border-status-alfa' : ($score >= 75 ? 'border-status-hadir' : 'border-border') }}"
-                                           placeholder="0">
+                                <div class="w-full sm:w-36">
+                                    <div class="relative">
+                                        <span class="absolute right-3 top-1/2 -translate-y-1/2 font-mono font-bold text-text-secondary text-xs pointer-events-none">/ 100</span>
+                                        <input type="number" inputmode="decimal" step="0.01" min="0" max="100"
+                                               wire:model.defer="nilaiData.{{ $siswa->id }}"
+                                               class="w-full min-h-touch-target pr-10 pl-4 rounded-lg border bg-surface font-bold text-base text-text-primary focus:ring-2 focus:ring-brand focus:border-transparent text-right transition-colors
+                                                      {{ ($isOutOfRange && $score !== 0) || $errors->has('nilaiData.'.$siswa->id) ? 'border-status-alfa' : ($score >= 75 ? 'border-status-hadir' : 'border-border') }}"
+                                               placeholder="0">
+                                    </div>
+                                    @error("nilaiData.{$siswa->id}") <span class="text-xs text-status-alfa mt-1 block text-right">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                         </div>

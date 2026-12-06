@@ -4,9 +4,11 @@ namespace App\Livewire\Waka;
 
 use App\Models\Absensi;
 use App\Models\Kelas;
+use App\Models\PengaturanAkademik;
 use App\Models\Siswa;
 use App\Support\CsvSanitizer;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Component;
@@ -28,8 +30,9 @@ class RekapAbsensi extends Component
     public function mount()
     {
         $this->ensureWakaOrAdmin();
-        $this->startDate = date('Y-m-01'); // start of current month
-        $this->endDate = date('Y-m-d');
+        [$semStart, $semEnd] = PengaturanAkademik::activeSemesterWindow();
+        $this->startDate = $semStart ?: date('Y-m-01');
+        $this->endDate = $semEnd ?: date('Y-m-d');
     }
 
     private function ensureWakaOrAdmin(): void
@@ -65,24 +68,13 @@ class RekapAbsensi extends Component
     }
 
     /**
-     * Compute aggregated attendance statistics for the given collection of students.
-     * Single aggregated query eliminates N+1 queries.
+     * Build per-student attendance map from grouped absensi rows.
      */
-    private function getRekapDataForSiswas($siswas): array
+    private function formatRekapData($siswas, Collection $absensiBySiswa): array
     {
-        $siswaIds = collect($siswas)->pluck('id');
-
-        $absensiCounts = Absensi::whereIn('siswa_id', $siswaIds)
-            ->when(! empty($this->startDate), fn ($q) => $q->where('tanggal', '>=', $this->startDate))
-            ->when(! empty($this->endDate), fn ($q) => $q->where('tanggal', '<=', $this->endDate))
-            ->select('siswa_id', 'status', DB::raw('count(*) as total'))
-            ->groupBy('siswa_id', 'status')
-            ->get()
-            ->groupBy('siswa_id');
-
         $rekapData = [];
         foreach ($siswas as $siswa) {
-            $records = $absensiCounts->get($siswa->id, collect());
+            $records = $absensiBySiswa->get($siswa->id, collect());
             $hadir = (int) ($records->firstWhere('status', 'hadir')->total ?? 0);
             $izin = (int) ($records->firstWhere('status', 'izin')->total ?? 0);
             $sakit = (int) ($records->firstWhere('status', 'sakit')->total ?? 0);
@@ -115,7 +107,16 @@ class RekapAbsensi extends Component
         RateLimiter::hit($rateKey, 60);
 
         $siswas = $this->getBaseSiswaQuery()->get();
-        $rekapData = $this->getRekapDataForSiswas($siswas);
+        $siswaIds = $siswas->pluck('id');
+        $absensiCounts = Absensi::whereIn('siswa_id', $siswaIds)
+            ->when(! empty($this->startDate), fn ($q) => $q->whereDate('tanggal', '>=', $this->startDate))
+            ->when(! empty($this->endDate), fn ($q) => $q->whereDate('tanggal', '<=', $this->endDate))
+            ->select('siswa_id', 'status', DB::raw('count(*) as total'))
+            ->groupBy('siswa_id', 'status')
+            ->get()
+            ->groupBy('siswa_id');
+
+        $rekapData = $this->formatRekapData($siswas, $absensiCounts);
         $fileName = 'rekap-absensi-'.date('Ymd-His').'.csv';
 
         return response()->streamDownload(function () use ($siswas, $rekapData) {
@@ -160,22 +161,45 @@ class RekapAbsensi extends Component
         foreach ($siswas->getCollection() as $siswa) {
             $siswa->setRelation('kelas', $kelasMap->get($siswa->getAttribute('kelas_id')));
         }
-        $rekapData = $this->getRekapDataForSiswas($siswas->items());
 
-        $summaryQuery = Absensi::query()
+        $siswaIds = collect($siswas->items())->pluck('id');
+
+        $summaryBase = Absensi::query()
             ->when(! empty($this->selectedKelas), function ($q) {
                 $q->whereHas('siswa', fn ($sq) => $sq->where('kelas_id', $this->selectedKelas));
             })
-            ->when(! empty($this->startDate), fn ($q) => $q->where('tanggal', '>=', $this->startDate))
-            ->when(! empty($this->endDate), fn ($q) => $q->where('tanggal', '<=', $this->endDate))
-            ->select('status', DB::raw('count(*) as total'))
-            ->groupBy('status')
-            ->pluck('total', 'status');
+            ->when(! empty($this->search), function ($q) {
+                $q->whereHas('siswa', function ($sq) {
+                    $sq->where('nama', 'like', '%'.$this->search.'%')
+                        ->orWhere('nisn', 'like', '%'.$this->search.'%');
+                });
+            })
+            ->when(! empty($this->startDate), fn ($q) => $q->whereDate('tanggal', '>=', $this->startDate))
+            ->when(! empty($this->endDate), fn ($q) => $q->whereDate('tanggal', '<=', $this->endDate))
+            ->select(DB::raw('0 as siswa_id'), 'status', DB::raw('count(*) as total'))
+            ->groupBy('status');
 
-        $hadirCount = (int) ($summaryQuery['hadir'] ?? 0);
-        $izinCount = (int) ($summaryQuery['izin'] ?? 0);
-        $sakitCount = (int) ($summaryQuery['sakit'] ?? 0);
-        $alfaCount = (int) ($summaryQuery['alfa'] ?? 0);
+        if ($siswaIds->isNotEmpty()) {
+            $pageQuery = Absensi::whereIn('siswa_id', $siswaIds)
+                ->when(! empty($this->startDate), fn ($q) => $q->whereDate('tanggal', '>=', $this->startDate))
+                ->when(! empty($this->endDate), fn ($q) => $q->whereDate('tanggal', '<=', $this->endDate))
+                ->select('siswa_id', 'status', DB::raw('count(*) as total'))
+                ->groupBy('siswa_id', 'status');
+
+            $combined = $pageQuery->unionAll($summaryBase)->get();
+        } else {
+            $combined = $summaryBase->get();
+        }
+
+        $absensiBySiswa = $combined->filter(fn ($row) => (int) $row->siswa_id !== 0)->groupBy('siswa_id');
+        $summaryRows = $combined->filter(fn ($row) => (int) $row->siswa_id === 0)->pluck('total', 'status');
+
+        $rekapData = $this->formatRekapData($siswas->items(), $absensiBySiswa);
+
+        $hadirCount = (int) ($summaryRows['hadir'] ?? 0);
+        $izinCount = (int) ($summaryRows['izin'] ?? 0);
+        $sakitCount = (int) ($summaryRows['sakit'] ?? 0);
+        $alfaCount = (int) ($summaryRows['alfa'] ?? 0);
         $totalCount = $hadirCount + $izinCount + $sakitCount + $alfaCount;
 
         $tingkatHadir = $totalCount > 0 ? number_format(($hadirCount / $totalCount) * 100, 1).'%' : '-';

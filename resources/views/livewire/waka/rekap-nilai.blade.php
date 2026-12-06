@@ -67,7 +67,7 @@
     </div>
 
     <!-- Filters Bar -->
-    <div class="bg-surface-container-lowest p-5 rounded-2xl shadow-card border border-border-default grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div class="bg-surface-container-lowest p-5 rounded-2xl shadow-card border border-border-default grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <div>
             <label class="block text-xs font-semibold text-on-surface-variant mb-1">Cari Siswa</label>
             <div class="relative">
@@ -92,6 +92,14 @@
                     <option value="{{ $m->id }}">{{ $m->kode_mapel }} - {{ $m->nama_mapel }}</option>
                 @endforeach
             </select>
+        </div>
+        <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1">Tanggal Mulai</label>
+            <input type="date" wire:model.live="startDate" class="w-full px-3 h-10 rounded-lg border border-border-default bg-surface text-sm focus:ring-2 focus:ring-primary focus:border-transparent">
+        </div>
+        <div>
+            <label class="block text-xs font-semibold text-on-surface-variant mb-1">Tanggal Akhir</label>
+            <input type="date" wire:model.live="endDate" class="w-full px-3 h-10 rounded-lg border border-border-default bg-surface text-sm focus:ring-2 focus:ring-primary focus:border-transparent">
         </div>
     </div>
 

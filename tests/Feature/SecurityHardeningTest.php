@@ -23,6 +23,7 @@ use App\Models\Mapel;
 use App\Models\Siswa;
 use App\Models\User;
 use App\Support\CsvSanitizer;
+use Carbon\Carbon;
 use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -313,12 +314,14 @@ class SecurityHardeningTest extends TestCase
         $jadwal = JadwalPelajaran::firstOrFail();
         $this->assertDatabaseHas('audit_logs', ['action' => 'jadwal.created', 'subject_id' => $jadwal->id]);
 
-        // AbsensiGuru::resetAll
+        // AbsensiGuru::resetAll (Monday so schedule matches today)
+        Carbon::setTestNow('2026-12-07 08:00:00');
         $guruAccount = $guru->user()->firstOrFail();
         Livewire::actingAs($guruAccount)
             ->test(AbsensiGuru::class)
             ->set('selectedJadwalId', $jadwal->id)
             ->call('resetAll');
+        Carbon::setTestNow();
         $this->assertDatabaseHas('audit_logs', ['action' => 'absensi.reset_all', 'subject_id' => $jadwal->id]);
 
         // Delete audits
