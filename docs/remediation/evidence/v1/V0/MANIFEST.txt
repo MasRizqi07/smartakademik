@@ -1,0 +1,26 @@
+﻿
+Algorithm Hash                                                             Path                                                                                                 
+--------- ----                                                             ----                                                                                                 
+SHA256    ABA83D0AF4D674838AEAE02F4D9775D5109DF4FF035A332DF81EB5B708EE40D8 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V0\build.txt            
+SHA256    17CD3870C3E678B2135EC8967332D8D1023ACC893891A1BA3AF50B34C524D4BD D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V0\check-discipline.txt 
+SHA256    EFD7F05E5ED2A86F7DF9E33B954D932B8A84E105203D94B0D961E8E6116C2F61 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V0\composer-audit.txt   
+SHA256    4033746D0C8BE96AE0E1F36033188F3302CE86D344379CE145B61128669B174F D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V0\composer-install.txt 
+SHA256    FEBC9D20EA83581C5EA7F9DBAB148868C4FA793E8483E48CDBD15A46B15F3C2B D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V0\composer-validate.txt
+SHA256    07E696E7E8F9F55B9B81B4A28388D42C9E3D7D43CD685B22284BAA94216AE698 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V0\gaps.md              
+SHA256    1FDBAAB3E35CB6B7F08CF69920898ABEF4D3D81EDCCE08184C2D139E957EA026 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V0\grep-csv.txt         
+SHA256    590F3D260D4182EE9723D4A614AA939F34E01845B8E963454D3194B1C51B15D0 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V0\grep-env.txt         
+SHA256    F826794FCCFC2C60E9BBE81A6C2F0AEA0D6F8A57A207119CF6EA05FBC7838973 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V0\grep-fallbacks.txt   
+SHA256    E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V0\grep-log.txt         
+SHA256    5EC120802F40CADF64D14FD1BA22D2A4F6B1EE27298AB4B814E3485635BC4DCA D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V0\gv1.txt              
+SHA256    AA22C71C99B715F1ED33FC221CDA7AAD011AF19D1B331866F8313F512E7D895B D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V0\LEARN.md             
+SHA256    0E1C22E82DB12B2465A8E250014293FD137EC115EFB7970D87EB47C1B4581B42 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V0\meta.txt             
+SHA256    95887A8CFEF60B6AF28CE1063F2104ADCB70C3F9F0088A8CCA492AE033BC7CC8 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V0\migrate-fresh.txt    
+SHA256    EB8E6FD757820707F3172BF510C7CAFAA8BFC023917DD59EC1B75BE7B8948B12 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V0\npm-audit.txt        
+SHA256    13B7A52EB144EAA8C77835355C4108F5E1E2537668CA9A1797DED8A1757F7D60 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V0\pint.txt             
+SHA256    3C6C94425E8FA9CCD4C9EC0C109F8852C8207488B00A1D653F01110C7732984C D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V0\review.md            
+SHA256    6F0A023E8EACC0F5C242D945B689E1A2B45612B8B2D34397084F12F77D83BD71 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V0\route-cache.txt      
+SHA256    374A01E9EFC5DCAF8E9CDA024222679F52F85266FC5C8BFD259B65147094518D D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V0\routes.txt           
+SHA256    35F072A35A3E985E51415341A60DDE7B5C1882DA3AA1E219992AC7BC82D67927 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V0\tests.txt            
+
+
+
