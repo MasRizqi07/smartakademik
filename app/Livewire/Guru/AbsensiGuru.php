@@ -44,7 +44,7 @@ class AbsensiGuru extends Component
         abort_unless($this->tanggal === today()->toDateString(), 422, 'Tanggal presensi hanya boleh hari ini. Muat ulang halaman.');
         $jadwal = JadwalPelajaran::findOrFail($this->selectedJadwalId);
         $this->authorize('create', [Absensi::class, $jadwal]);   // unconditional
-        // Temporarily disabled to prove PrdFlowsTest weekday non-vacuity
+        abort_unless($jadwal->hari === JadwalPelajaran::hariSekarang(), 422, 'Jadwal ini tidak berlangsung hari ini.');
 
         return $jadwal;
     }
