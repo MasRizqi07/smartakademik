@@ -67,6 +67,7 @@ erDiagram
         bigint id PK
         string name
         string email UK
+        timestamp email_verified_at
         string password
         boolean must_change_password
         timestamp created_at
@@ -74,27 +75,24 @@ erDiagram
 
     GURU {
         bigint id PK
-        bigint user_id FK, UK
+        bigint user_id FK
         string nip_nuptk UK
         string nama
-        string jenis_kelamin
-        string no_hp
     }
 
     KELAS {
         bigint id PK
         string tingkat
-        string nama_kelas UK
+        string nama_kelas
         bigint wali_kelas_id FK
     }
 
     SISWA {
         bigint id PK
-        bigint user_id FK, UK
+        bigint user_id FK
         bigint kelas_id FK
         string nisn UK
         string nama
-        string jenis_kelamin
     }
 
     MAPEL {
@@ -108,7 +106,7 @@ erDiagram
         bigint kelas_id FK
         bigint mapel_id FK
         bigint guru_id FK
-        string hari
+        enum hari
         int jam_ke
         time waktu_mulai
         time waktu_selesai
@@ -129,10 +127,41 @@ erDiagram
         bigint siswa_id FK
         bigint mapel_id FK
         bigint guru_id FK
-        string tujuan_pembelajaran
-        enum jenis_penilaian "tugas, kuis, ulangan_harian"
+        enum jenis "tugas, ulangan_harian"
         decimal nilai
         date tanggal
+    }
+
+    PENGATURAN_AKADEMIK {
+        bigint id PK
+        string tahun_ajaran
+        enum semester_aktif "Ganjil, Genap"
+        date tanggal_mulai
+        date tanggal_selesai
+        int kkm_default
+        int durasi_jam_kbm
+    }
+
+    EVENT_UJIAN {
+        bigint id PK
+        string nama
+        enum jenis
+        date tanggal
+        string waktu
+        string ruangan
+        string pengawas_nama
+        int peserta
+        enum status "Terjadwal, Persiapan"
+    }
+
+    AUDIT_LOGS {
+        bigint id PK
+        bigint user_id FK
+        string action
+        string subject_type
+        bigint subject_id
+        json meta
+        timestamp created_at
     }
 ```
 
@@ -161,7 +190,7 @@ SmartAkademik menerapkan 4 lapisan otorisasi independen untuk mencegah eskalasi 
 ```
 
 ### Lapisan 1: Route Middleware
-Seluruh rute diproteksi oleh middleware autentikasi dan pengecekan peran di [routes/web.php](file:///d:/MY%20CODE/ANTIGRAVITY/PHP/smartakademik/routes/web.php):
+Seluruh rute diproteksi oleh middleware autentikasi, pengecekan peran Spatie, `SecurityHeaders`, serta pengarah dashboard tanpa closure (`DashboardRedirectController`) di [routes/web.php](../routes/web.php) agar kompatibel penuh dengan `php artisan route:cache`:
 - `/admin/*` $\rightarrow$ `role:admin_tu`
 - `/waka/*` $\rightarrow$ `role:waka_kurikulum`
 - `/guru/*` $\rightarrow$ `role:guru`
@@ -177,7 +206,7 @@ $this->authorize('create', [Absensi::class, $jadwal]);
 Kebijakan `AbsensiPolicy` memvalidasi bahwa `auth()->user()->guru->id === $jadwal->guru_id` atau user memiliki peran administrator.
 
 ### Lapisan 3: Query Scoping (Schedule Isolation)
-Pada [app/Livewire/Waka/JadwalManager.php](file:///d:/MY%20CODE/ANTIGRAVITY/PHP/smartakademik/app/Livewire/Waka/JadwalManager.php), ketika diakses oleh peran guru (`isOwnScheduleOnly()`), query secara otomatis dikunci:
+Pada [app/Livewire/Waka/JadwalManager.php](../app/Livewire/Waka/JadwalManager.php), ketika diakses oleh peran guru (`isOwnScheduleOnly()`), query secara otomatis dikunci:
 ```php
 if ($isOwn) {
     $guru = auth()->user()->guru;
@@ -208,7 +237,7 @@ Jika sesi dibuka sebelum pukul 23:59 WIB lalu mutasi dikirim setelah pukul 00:01
 Salah satu kelemahan umum aplikasi akademik adalah timbulnya query $N+1$ pada laporan dan rekapitulasi nilai ketika jumlah siswa atau kelas meningkat. SmartAkademik menerapkan strategi optimasi berikut:
 
 ### Solusi Masalah $N+1$ pada Laporan Akademik
-Pada [app/Livewire/Waka/LaporanAkademik.php](file:///d:/MY%20CODE/ANTIGRAVITY/PHP/smartakademik/app/Livewire/Waka/LaporanAkademik.php), perhitungan persentase kehadiran dan ketuntasan KKM tidak dijalankan secara iteratif per baris kelas. Sebagai gantinya, digunakan agregasi SQL konstan dalam satu query:
+Pada [app/Livewire/Waka/LaporanAkademik.php](../app/Livewire/Waka/LaporanAkademik.php), perhitungan persentase kehadiran dan ketuntasan KKM tidak dijalankan secara iteratif per baris kelas. Sebagai gantinya, digunakan agregasi SQL konstan dalam satu query:
 
 ```php
 $absensiStats = Absensi::join('siswa', 'absensi.siswa_id', '=', 'siswa.id')
@@ -231,7 +260,7 @@ Ekspor rekapitulasi absensi dan analitik akademik tidak menumpuk seluruh baris d
 
 ## 5. Sinkronisasi Zona Waktu (Timezone Alignment)
 
-- Konfigurasi aplikasi diatur pada [config/app.php](file:///d:/MY%20CODE/ANTIGRAVITY/PHP/smartakademik/config/app.php):
+- Konfigurasi aplikasi diatur pada [config/app.php](../config/app.php):
   ```php
   'timezone' => env('APP_TIMEZONE', 'Asia/Jakarta'),
   ```

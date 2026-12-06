@@ -21,7 +21,7 @@ SmartAkademik dirancang dengan prinsip **"Utilitarian Speed Over Frivolous Decor
 
 ## 2. Arsitektur Token Semantik (Semantic Token System)
 
-Sistem styling SmartAkademik mengadopsi arsitektur token semantik **Material Design 3 (M3)** yang dikonfigurasi pada [tailwind.config.js](file:///d:/MY%20CODE/ANTIGRAVITY/PHP/smartakademik/tailwind.config.js).
+Sistem styling SmartAkademik mengadopsi arsitektur token semantik **Material Design 3 (M3)** yang dikonfigurasi pada [tailwind.config.js](../tailwind.config.js).
 
 ```mermaid
 graph TD
@@ -75,7 +75,7 @@ Warna status presensi tidak boleh dipertukarkan untuk menjaga refleks visual gur
 
 ## 3. Kebijakan "Zero Raw Hues" & Disiplin Desain
 
-Untuk menjaga konsistensi identitas visual dan mencegah regresi desain yang berantakan, SmartAkademik menerapkan aturan ketat yang diverifikasi otomatis via script [scripts/check-discipline.sh](file:///d:/MY%20CODE/ANTIGRAVITY/PHP/smartakademik/scripts/check-discipline.sh):
+Untuk menjaga konsistensi identitas visual dan mencegah regresi desain yang berantakan, SmartAkademik menerapkan aturan ketat yang diverifikasi otomatis via script [scripts/check-discipline.sh](../scripts/check-discipline.sh):
 
 1. **Larangan Penggunaan Raw Utility Hues:**
    Dilarang menggunakan utility warna arbitrary Tailwind seperti `bg-blue-600`, `text-indigo-500`, atau `bg-purple-700` pada view aplikasi aktif. Seluruh styling wajib menggunakan token semantik (`primary`, `secondary`, `status-*`, `surface-*`).

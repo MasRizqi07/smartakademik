@@ -14,7 +14,7 @@
 ### Posisi & Batasan Sistem (System Positioning)
 > **PENTING:** SmartAkademik merupakan **layer operasional harian sekolah**, BUKAN pengganti sistem resmi Kementerian Agama (EMIS / SIMPATIKA / eRapor).
 
-- **Fokus Utama:** Pencatatan kehadiran siswa per jam pelajaran (JP), pencatatan nilai formatif harian (tugas, kuis, ulangan harian), pemantauan jadwal pelajaran interaktif, dan rekap analitik waka kurikulum.
+- **Fokus Utama:** Pencatatan kehadiran siswa per jam pelajaran (JP), pencatatan nilai formatif harian (`tugas` dan `ulangan_harian`), pemantauan jadwal pelajaran interaktif, dan rekap analitik waka kurikulum.
 - **Nilai Formatif vs. eRapor:** Nilai yang terekam pada sistem ini adalah nilai formatif harian pendukung proses pembelajaran. Nilai akhir semester tetap diinput manual ke eRapor resmi Kemenag.
 - **Ekosistem Digital Sekolah:** Tidak menduplikasi sistem lain yang sudah aktif di MAN 4 Jombang (CBT, Perpustakaan Digital, dan Website Profil Madrasah).
 
@@ -62,6 +62,12 @@ graph TD
 
 | Lapisan | Teknologi | Deskripsi |
 |---|---|---|
+| **Runtime & Backend** | PHP `^8.3` & Laravel `13.x` | Monolit web reaktif dengan middleware keamanan, otorisasi Policy, & perintah preflight CLI |
+| **UI & Reaktivitas** | Livewire `3.x`, Volt, & Alpine.js | Interaksi real-time tanpa SPA API terpisah |
+| **Desain & CSS** | Tailwind CSS `3.x` (Token Semantik) | Tata letak *mobile-first* dengan build Vite `8.x` |
+| **RBAC & Keamanan** | Spatie Permission `8.x`, `AuditLog`, `SecurityHeaders` | Isolasi peran (`admin_tu`, `waka_kurikulum`, `guru`, `siswa`), sanitasi CSV, dan jejak audit |
+| **Import / Export** | Maatwebsite Excel `3.x` & CSV UTF-8 BOM | Import massal Excel idempoten dengan batas 2 MB & ekspor stream berpelindung formula |
+| **Database** | MySQL `>= 8.0` / MariaDB / SQLite | Constraint unik komposit & index performa lintas relasi akademik |
 
 
 ---
@@ -70,8 +76,9 @@ graph TD
 
 Sebelum menjalankan aplikasi di lingkungan lokal atau server produksi, pastikan komponen berikut telah terpasang:
 
+- **PHP** `^8.3` dengan ekstensi yang tercantum di [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
 - **Composer** $\ge$ 2.6
-- **Node.js** $\ge$ 18.x dan **NPM** $\ge$ 9.x
+- **Node.js** $\ge$ 20.19 atau $\ge$ 22.12 (diperlukan oleh Vite `^8.0.0`) dan **NPM** $\ge$ 10.x
 - **Git**
 
 ---
@@ -107,6 +114,9 @@ APP_KEY=base64:...
 APP_DEBUG=true
 APP_URL=http://localhost:8000
 APP_TIMEZONE=Asia/Jakarta
+APP_LOCALE=id
+APP_FALLBACK_LOCALE=id
+APP_FAKER_LOCALE=id_ID
 
 DB_CONNECTION=sqlite
 # Jika menggunakan MySQL di production:
@@ -119,7 +129,7 @@ DB_CONNECTION=sqlite
 ```
 
 ### 4. Migrasi Database dan Seeding Data Uji
-Jalankan migrasi tabel dan seeder data awal (termasuk role, akun pengujian, rombel, guru, dan mata pelajaran):
+Di lingkungan `local`/`testing`, `DatabaseSeeder` otomatis memanggil `RoleSeeder` dan `DemoSeeder`. Pada lingkungan `production`, `DatabaseSeeder` **hanya** menjalankan `RoleSeeder` tanpa membuat akun demo; gunakan `php artisan app:create-admin` (lihat [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)):
 ```bash
 # Untuk SQLite pastikan file database tersedia jika belum ada:
 # Windows PowerShell:
@@ -165,12 +175,19 @@ Proyek ini dilengkapi dengan suite pengujian otomatis yang komprehensif untuk me
 
 ### Menjalankan Seluruh Test Suite (PHPUnit)
 ```bash
-# Menjalankan seluruh pengujian unit & fitur (95 tests, 376 assertions)
+# Menjalankan seluruh pengujian unit & fitur (127 tests, 921 assertions)
 php artisan test
+
+# Pemeriksaan gaya kode & analisis statis
+composer lint
+composer analyse
+
+# Verifikasi kesiapan pra-produksi
+php artisan app:preflight
 ```
 
 ### Menjalankan Audit Disiplin Desain UI
-Script audit mendeteksi pelanggaran warna arbitrer, dekorasi non-standar, dan hardcoded metrics:
+Script audit mendeteksi pelanggaran warna arbitrer, dekorasi non-standar, hardcoded metrics, dan dokumentasi usang:
 ```bash
 # Git Bash / Linux:
 bash scripts/check-discipline.sh
@@ -178,13 +195,14 @@ bash scripts/check-discipline.sh
 # Windows PowerShell:
 & "C:\Program Files\Git\bin\bash.exe" scripts/check-discipline.sh
 ```
-*Hasil yang diharapkan: `raw_hues_live=0`, `decoration_live=0`, `static_numeric_literals_live=0`, `exit_code=0`.*
+*Hasil yang diharapkan: `raw_hues_live=0`, `decoration_live=0`, `static_numeric_literals_live=0`, `stale_version_claims_docs=0`, `exit_code=0`.*
 
 ### Dokumentasi Terkait
-- [Arsitektur Sistem (ARCHITECTURE.md)](file:///d:/MY%20CODE/ANTIGRAVITY/PHP/smartakademik/docs/ARCHITECTURE.md)
-- [Pedoman Sistem Desain UI/UX (DESIGN.md)](file:///d:/MY%20CODE/ANTIGRAVITY/PHP/smartakademik/docs/DESIGN.md)
-- [Panduan Pengujian untuk Tim QA (QA_REVIEW_GUIDE.md)](file:///d:/MY%20CODE/ANTIGRAVITY/PHP/smartakademik/docs/QA_REVIEW_GUIDE.md)
-- [Buku Panduan Pengguna (USER_MANUAL.md)](file:///d:/MY%20CODE/ANTIGRAVITY/PHP/smartakademik/docs/USER_MANUAL.md)
+- [Panduan Deployment Produksi (DEPLOYMENT.md)](docs/DEPLOYMENT.md)
+- [Arsitektur Sistem (ARCHITECTURE.md)](docs/ARCHITECTURE.md)
+- [Pedoman Sistem Desain UI/UX (DESIGN.md)](docs/DESIGN.md)
+- [Panduan Pengujian untuk Tim QA (QA_REVIEW_GUIDE.md)](docs/QA_REVIEW_GUIDE.md)
+- [Buku Panduan Pengguna (USER_MANUAL.md)](docs/USER_MANUAL.md)
 
 ---
 

@@ -10,9 +10,9 @@ SmartAkademik adalah platform digital yang dirancang untuk menggantikan pencatat
 
 ### Akses Masuk ke Sistem (Login)
 1. Buka peramban (browser) seperti Google Chrome atau Safari pada perangkat Anda.
-2. Kunjungi alamat portal SmartAkademik: **`http://[domain-sekolah]/login`**.
-3. Masukkan **Alamat Email / NIP / NISN** dan **Kata Sandi (Password)** Anda.
-4. Klik tombol **"Masuk ke Portal"**.
+1. Buka browser dan kunjungi **`http://[domain-sekolah]/login`** (atau `https://akademik.man4jombang.sch.id/login`).
+2. Masukkan **Email** dan **Kata Sandi (Password)** Anda.
+3. Klik tombol **"Masuk ke Sistem"**.
 5. Sistem akan secara otomatis mengarahkan Anda ke dashboard sesuai peran akun Anda.
 
 ---
@@ -75,21 +75,21 @@ Guru dapat mengakses sistem langsung dari smartphone di ruang kelas saat jam pel
 3. **Tanggal Presensi:** Tanggal akan secara otomatis menampilkan **Hari Ini** (read-only). Sistem sengaja mengunci tanggal agar pencatatan presensi berlangsung objektif dan real-time.
 4. **Menandai Kehadiran Siswa:**
    - Pada baris tiap siswa, ketuk salah satu dari 4 tombol status: **Hadir** (Hijau), **Izin** (Kuning), **Sakit** (Biru), atau **Alfa** (Merah).
-   - Jika mayoritas siswa hadir, Anda dapat menekan tombol pintas **"Set Semua Hadir"** di bagian atas untuk mempercepat pengisian.
-5. **Menambahkan Catatan Siswa (Opsional):** Ketuk ikon catatan kecil di sebelah nama siswa untuk mengisi keterangan detail (contoh: *"Izin dispensasi lomba pramuka"*).
-6. **Menyimpan Presensi:** Pastikan seluruh siswa sudah memiliki status, lalu tekan tombol biru besar **"Simpan Presensi Kelas"**.
+   - Jika mayoritas siswa hadir, Anda dapat menekan tombol pintas **"Isi Sisa sebagai Hadir"** di bagian atas untuk mempercepat pengisian.
+5. **Menambahkan Catatan Siswa (Opsional):** Ketuk ikon catatan di sebelah nama siswa untuk mengisi keterangan detail (contoh: *"Izin dispensasi lomba pramuka"*).
+6. **Menyimpan Presensi:** Pastikan seluruh siswa sudah memiliki status, lalu tekan tombol **"Simpan Presensi"**.
 
 ### 4.2 Melihat Jadwal Mengajar Pribadi
 1. Buka menu **Jadwal Mengajar**.
 2. Sistem hanya akan menampilkan jadwal kelas yang Anda ampu secara pribadi, sehingga tampilan tetap ringkas dan tidak membingungkan.
 
 ### 4.3 Menginput Nilai Formatif Harian
-1. Buka menu **Nilai Formatif**.
-2. Pilih Jadwal Kelas dan Mata Pelajaran Anda.
-3. Masukkan Tujuan Pembelajaran (TP) / Materi Pembahasan.
-4. Pilih jenis penilaian (*Tugas, Kuis, atau Ulangan Harian*).
-5. Masukkan nilai angka (skala 0–100) pada masing-masing siswa.
-6. Klik tombol **"Simpan Nilai Formatif"**.
+1. Buka menu **Input Formatif**.
+2. Pilih **Kelas & Mata Pelajaran** yang Anda ampu pada dropdown.
+3. Pilih **Jenis Penilaian** (`Tugas Formatif` atau `Ulangan Harian`).
+4. Pastikan **Tanggal Penilaian** sesuai tanggal pelaksanaan (tidak melebihi hari ini dan berada dalam rentang semester aktif bila dikonfigurasi).
+5. Masukkan nilai angka skala `0–100` (mendukung angka desimal seperti `85.5`) pada masing-masing siswa.
+6. Klik tombol **"Simpan Nilai"**.
 
 ---
 
