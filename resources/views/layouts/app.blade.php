@@ -16,7 +16,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         @livewireStyles
     </head>
-    <body class="bg-surface-page text-text-primary antialiased min-h-screen relative font-sans selection:bg-brand selection:text-white overflow-x-hidden">
+    <body class="bg-surface-page text-text-primary antialiased min-h-screen relative font-sans selection:bg-brand selection:text-white overflow-x-clip">
         @php
             $appSetting = \App\Models\PengaturanAkademik::current();
             $periodeLabel = $appSetting ? "TP {$appSetting->tahun_ajaran} {$appSetting->semester_aktif}" : '-';
@@ -27,7 +27,7 @@
             <!-- Main Content Area -->
             <div class="flex-1 md:ml-64 w-full md:w-[calc(100%-16rem)] min-h-screen flex flex-col relative z-10 transition-all">
                 <!-- Top Header Bar -->
-                <header class="bg-surface border-b border-border h-16 sm:h-20 px-4 sm:px-8 md:sticky md:top-0 flex items-center justify-between z-30">
+                <header class="print:hidden bg-surface-container-lowest border-b border-border-default h-16 sm:h-20 px-4 sm:px-8 md:sticky md:top-0 flex items-center justify-between z-30">
                     <div class="max-w-7xl w-full mx-auto flex items-center justify-between gap-3 min-w-0">
                         <div class="flex items-center gap-3 min-w-0 flex-1">
                             @if (isset($header))
@@ -43,12 +43,12 @@
 
                         <!-- Top Right Academic Badges & Date -->
                         <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-                            <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-surface text-brand-dark text-[11px] font-bold border border-brand/20 shadow-2xs">
+                            <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-surface text-brand-dark text-[11px] font-bold border border-brand/20 shadow-2xs tabular-nums">
                                 <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
                                 <span>{{ $periodeLabel }}</span>
                             </span>
 
-                            <span class="hidden lg:inline-flex text-[11px] text-text-secondary font-medium items-center gap-1.5">
+                            <span class="hidden lg:inline-flex text-[11px] text-text-secondary font-medium items-center gap-1.5 tabular-nums">
                                 <svg class="w-4 h-4 text-on-surface-variant" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
                                 <span>{{ now()->translatedFormat('d M Y') }}</span>
                             </span>
@@ -69,12 +69,12 @@
                 </div>
 
                 <!-- Page Canvas -->
-                <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full animate-fade-in space-y-6">
+                <main class="flex-1 p-4 pb-20 sm:p-6 sm:pb-20 md:pb-8 lg:p-8 max-w-7xl mx-auto w-full animate-fade-in space-y-6">
                     {{ $slot }}
                 </main>
 
                 <!-- App Footer -->
-                <footer class="mt-auto py-5 px-6 text-center text-xs text-text-secondary border-t border-border-default bg-surface">
+                <footer class="print:hidden mt-auto py-5 pb-24 md:pb-5 px-6 text-center text-xs text-text-secondary border-t border-border-default bg-surface-container-lowest">
                     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
                         <span>&copy; {{ date('Y') }} <strong>SmartAkademik</strong> — MAN 4 Jombang PP. Mamba'ul Ma'arif Denanyar.</span>
                         @if(config('features.public_marketing'))
