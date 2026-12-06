@@ -6,6 +6,7 @@ use App\Models\Absensi;
 use App\Models\NilaiFormatif;
 use App\Policies\AbsensiPolicy;
 use App\Policies\NilaiFormatifPolicy;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\URL;
@@ -27,6 +28,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Carbon::setLocale('id');
+
         Model::preventLazyLoading(! $this->app->isProduction());
 
         Password::defaults(fn () => Password::min(8)->letters()->numbers());

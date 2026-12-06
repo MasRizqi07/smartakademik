@@ -3,10 +3,10 @@
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
             <h1 class="text-2xl font-extrabold text-text-primary tracking-tight">Laporan & Analitik Akademik</h1>
-            <p class="text-sm text-text-secondary mt-1">Monitoring komprehensif performa kehadiran siswa, ketuntasan TP, dan rekapitulasi sekolah.</p>
+            <p class="text-sm text-text-secondary mt-1">Monitoring performa kehadiran siswa, ketuntasan KKM, dan rekapitulasi madrasah.</p>
         </div>
         <div class="flex items-center gap-3">
-            <button wire:click="exportCsv" class="inline-flex items-center gap-2 px-4 py-2 bg-brand text-white font-semibold text-xs rounded-lg shadow-sm hover:bg-brand-hover transition-all active:scale-95">
+            <button wire:click="exportCsv" wire:loading.attr="disabled" class="inline-flex items-center gap-2 px-4 min-h-[44px] py-2 bg-brand text-white font-semibold text-xs rounded-lg shadow-sm hover:bg-brand-hover transition-all active:scale-95 disabled:opacity-60">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
                 </svg>
@@ -79,7 +79,7 @@
             </div>
             <div class="mt-4">
                 <div class="text-3xl font-extrabold text-text-primary">{{ $totalMapel }}</div>
-                <div class="text-xs text-text-secondary font-medium mt-1">Kurikulum Merdeka 2025/2026</div>
+                <div class="text-xs text-text-secondary font-medium mt-1">Tahun Ajaran {{ \App\Models\PengaturanAkademik::current()?->tahun_ajaran ?? '-' }}</div>
             </div>
         </div>
     </div>

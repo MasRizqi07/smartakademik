@@ -1,0 +1,343 @@
+{
+  "capturedAt": "2026-12-06T13:38:35.623Z",
+  "consoleErrors": [],
+  "failedResponses": [],
+  "screens": [
+    {
+      "key": "01-login",
+      "url": "/login",
+      "viewports": {
+        "desktop": {
+          "title": "SmartAkademik - MAN 4 Jombang",
+          "href": "/login",
+          "scrollWidth": 1280,
+          "innerWidth": 1280,
+          "overflowX": false,
+          "scrollHeight": 900,
+          "textSample": "MAN 4 Jombang Sistem Informasi Akademik Terpadu Pilih Peran Akun Guru Siswa Waka Admin Username / Email / NIP / NISN Kata Sandi Ingat Saya Lupa Password? Masuk ke Sistem Kembali ",
+          "brokenImages": [],
+          "smallButtons": 0
+        },
+        "mobile": {
+          "title": "SmartAkademik - MAN 4 Jombang",
+          "href": "/login",
+          "scrollWidth": 375,
+          "innerWidth": 375,
+          "overflowX": false,
+          "scrollHeight": 812,
+          "textSample": "MAN 4 Jombang Sistem Informasi Akademik Terpadu Pilih Peran Akun Guru Siswa Waka Admin Username / Email / NIP / NISN Kata Sandi Ingat Saya Lupa Password? Masuk ke Sistem Kembali ",
+          "brokenImages": [],
+          "smallButtons": 0
+        }
+      }
+    },
+    {
+      "key": "02-admin-dashboard",
+      "url": "/admin/dashboard",
+      "viewports": {
+        "desktop": {
+          "title": "SmartAkademik — MAN 4 Jombang",
+          "href": "/admin/dashboard",
+          "scrollWidth": 1280,
+          "innerWidth": 1280,
+          "overflowX": false,
+          "scrollHeight": 900,
+          "textSample": "MAN 4 Jombang PORTAL AKADEMIK NAVIGASI ADMIN Beranda Admin Data Siswa Data Guru & User Data Rombel Kelas Mata Pelajaran Jadwal Pelajaran Event & Ujian Manajemen User (RBAC) Penga",
+          "brokenImages": [],
+          "smallButtons": 5
+        },
+        "mobile": {
+          "title": "SmartAkademik — MAN 4 Jombang",
+          "href": "/admin/dashboard",
+          "scrollWidth": 375,
+          "innerWidth": 375,
+          "overflowX": false,
+          "scrollHeight": 1854,
+          "textSample": "MAN 4 Jombang Portal Akademik Admin Selamat Datang, Admin TU MAN 4 Berikut adalah ringkasan operasional dan aktivitas akademik madrasah hari ini. KELAS AKTIF 4 Tingkat X, XI, dan",
+          "brokenImages": [],
+          "smallButtons": 0
+        }
+      }
+    },
+    {
+      "key": "03-admin-siswa",
+      "url": "/admin/siswa",
+      "viewports": {
+        "desktop": {
+          "title": "SmartAkademik — MAN 4 Jombang",
+          "href": "/admin/siswa",
+          "scrollWidth": 1280,
+          "innerWidth": 1280,
+          "overflowX": false,
+          "scrollHeight": 900,
+          "textSample": "MAN 4 Jombang PORTAL AKADEMIK NAVIGASI ADMIN Beranda Admin Data Siswa Data Guru & User Data Rombel Kelas Mata Pelajaran Jadwal Pelajaran Event & Ujian Manajemen User (RBAC) Penga",
+          "brokenImages": [],
+          "smallButtons": 5
+        },
+        "mobile": {
+          "title": "SmartAkademik — MAN 4 Jombang",
+          "href": "/admin/siswa",
+          "scrollWidth": 375,
+          "innerWidth": 375,
+          "overflowX": false,
+          "scrollHeight": 1215,
+          "textSample": "MAN 4 Jombang Kelola Data Siswa Manajemen Data Siswa Kelola direktori siswa, status akun portal, dan penempatan kelas madrasah. Import Excel Buat Akun Massal Tambah Siswa Cari Na",
+          "brokenImages": [],
+          "smallButtons": 0
+        }
+      }
+    },
+    {
+      "key": "04-admin-pengaturan",
+      "url": "/admin/pengaturan",
+      "viewports": {
+        "desktop": {
+          "title": "SmartAkademik — MAN 4 Jombang",
+          "href": "/admin/pengaturan",
+          "scrollWidth": 1265,
+          "innerWidth": 1280,
+          "overflowX": false,
+          "scrollHeight": 960,
+          "textSample": "MAN 4 Jombang PORTAL AKADEMIK NAVIGASI ADMIN Beranda Admin Data Siswa Data Guru & User Data Rombel Kelas Mata Pelajaran Jadwal Pelajaran Event & Ujian Manajemen User (RBAC) Penga",
+          "brokenImages": [],
+          "smallButtons": 7
+        },
+        "mobile": {
+          "title": "SmartAkademik — MAN 4 Jombang",
+          "href": "/admin/pengaturan",
+          "scrollWidth": 375,
+          "innerWidth": 375,
+          "overflowX": false,
+          "scrollHeight": 1998,
+          "textSample": "MAN 4 Jombang Pengaturan Akademik Pengaturan Akademik & Profil Madrasah Kelola parameter operasional madrasah, periode tahun ajaran aktif, dan standar kurikulum. Simpan Pengatura",
+          "brokenImages": [],
+          "smallButtons": 2
+        }
+      }
+    },
+    {
+      "key": "05-waka-dashboard",
+      "url": "/waka/dashboard",
+      "viewports": {
+        "desktop": {
+          "title": "SmartAkademik — MAN 4 Jombang",
+          "href": "/waka/dashboard",
+          "scrollWidth": 1280,
+          "innerWidth": 1280,
+          "overflowX": false,
+          "scrollHeight": 900,
+          "textSample": "MAN 4 Jombang PORTAL AKADEMIK KURIKULUM Dashboard Waka Jadwal Pelajaran Event & Asesmen Rekap Presensi Rekap Nilai Formatif Laporan Analitik Sekolah UJI COBA PERAN: Admin Waka Gu",
+          "brokenImages": [],
+          "smallButtons": 6
+        },
+        "mobile": {
+          "title": "SmartAkademik — MAN 4 Jombang",
+          "href": "/waka/dashboard",
+          "scrollWidth": 375,
+          "innerWidth": 375,
+          "overflowX": false,
+          "scrollHeight": 1741,
+          "textSample": "MAN 4 Jombang Kurikulum Madrasah PANEL PENGAWASAN KURIKULUM Selamat Datang, Waka Kurikulum Pantau efektivitas pembelajaran madrasah, presensi harian seluruh rombel kelas, dan reka",
+          "brokenImages": [],
+          "smallButtons": 1
+        }
+      }
+    },
+    {
+      "key": "06-waka-jadwal",
+      "url": "/waka/jadwal",
+      "viewports": {
+        "desktop": {
+          "title": "SmartAkademik — MAN 4 Jombang",
+          "href": "/waka/jadwal",
+          "scrollWidth": 1280,
+          "innerWidth": 1280,
+          "overflowX": false,
+          "scrollHeight": 900,
+          "textSample": "MAN 4 Jombang PORTAL AKADEMIK KURIKULUM Dashboard Waka Jadwal Pelajaran Event & Asesmen Rekap Presensi Rekap Nilai Formatif Laporan Analitik Sekolah UJI COBA PERAN: Admin Waka Gu",
+          "brokenImages": [],
+          "smallButtons": 5
+        },
+        "mobile": {
+          "title": "SmartAkademik — MAN 4 Jombang",
+          "href": "/waka/jadwal",
+          "scrollWidth": 375,
+          "innerWidth": 375,
+          "overflowX": false,
+          "scrollHeight": 1041,
+          "textSample": "MAN 4 Jombang Manajemen Jadwal Pelajaran Manajemen Jadwal Pelajaran Susun dan pantau jadwal kegiatan belajar mengajar lintas kelas dan guru di MAN 4 Jombang. Tambah Jadwal Baru S",
+          "brokenImages": [],
+          "smallButtons": 0
+        }
+      }
+    },
+    {
+      "key": "07-waka-rekap-absensi",
+      "url": "/waka/rekap-absensi",
+      "viewports": {
+        "desktop": {
+          "title": "SmartAkademik — MAN 4 Jombang",
+          "href": "/waka/rekap-absensi",
+          "scrollWidth": 1280,
+          "innerWidth": 1280,
+          "overflowX": false,
+          "scrollHeight": 900,
+          "textSample": "MAN 4 Jombang PORTAL AKADEMIK KURIKULUM Dashboard Waka Jadwal Pelajaran Event & Asesmen Rekap Presensi Rekap Nilai Formatif Laporan Analitik Sekolah UJI COBA PERAN: Admin Waka Gu",
+          "brokenImages": [],
+          "smallButtons": 5
+        },
+        "mobile": {
+          "title": "SmartAkademik — MAN 4 Jombang",
+          "href": "/waka/rekap-absensi",
+          "scrollWidth": 375,
+          "innerWidth": 375,
+          "overflowX": false,
+          "scrollHeight": 1531,
+          "textSample": "MAN 4 Jombang Rekapitulasi Absensi Rekapitulasi Presensi Bulanan Laporan komprehensif tingkat kehadiran siswa per kelas dan pemantauan alfa/izin. Export CSV Cetak Rekap TINGKAT ",
+          "brokenImages": [],
+          "smallButtons": 0
+        }
+      }
+    },
+    {
+      "key": "08-waka-rekap-nilai",
+      "url": "/waka/rekap-nilai",
+      "viewports": {
+        "desktop": {
+          "title": "SmartAkademik — MAN 4 Jombang",
+          "href": "/waka/rekap-nilai",
+          "scrollWidth": 1280,
+          "innerWidth": 1280,
+          "overflowX": false,
+          "scrollHeight": 900,
+          "textSample": "MAN 4 Jombang PORTAL AKADEMIK KURIKULUM Dashboard Waka Jadwal Pelajaran Event & Asesmen Rekap Presensi Rekap Nilai Formatif Laporan Analitik Sekolah UJI COBA PERAN: Admin Waka Gu",
+          "brokenImages": [],
+          "smallButtons": 5
+        },
+        "mobile": {
+          "title": "SmartAkademik — MAN 4 Jombang",
+          "href": "/waka/rekap-nilai",
+          "scrollWidth": 375,
+          "innerWidth": 375,
+          "overflowX": false,
+          "scrollHeight": 1691,
+          "textSample": "MAN 4 Jombang Rekapitulasi Nilai Formatif Laporan Akademik & Rekapitulasi Nilai Evaluasi capaian hasil belajar siswa madrasah lintas rombel, mapel, dan analisis KKM. Cetak Lapora",
+          "brokenImages": [],
+          "smallButtons": 0
+        }
+      }
+    },
+    {
+      "key": "09-guru-dashboard",
+      "url": "/guru/dashboard",
+      "viewports": {
+        "desktop": {
+          "title": "SmartAkademik — MAN 4 Jombang",
+          "href": "/guru/dashboard",
+          "scrollWidth": 1280,
+          "innerWidth": 1280,
+          "overflowX": false,
+          "scrollHeight": 900,
+          "textSample": "MAN 4 Jombang PORTAL AKADEMIK KBM & NILAI Beranda Guru Input Presensi Input Formatif Profil Tenaga Pendidik UJI COBA PERAN: Admin Waka Guru Siswa B Budi Santoso, S.Pd. GURU Dashb",
+          "brokenImages": [],
+          "smallButtons": 5
+        },
+        "mobile": {
+          "title": "SmartAkademik — MAN 4 Jombang",
+          "href": "/guru/dashboard",
+          "scrollWidth": 375,
+          "innerWidth": 375,
+          "overflowX": false,
+          "scrollHeight": 1071,
+          "textSample": "MAN 4 Jombang Dashboard Guru Selamat Datang, Budi Santoso, S.Pd. Pusat operasional mengajar, pencatatan presensi kelas harian, dan pengelolaan penilaian formatif. HARI INI - Pr",
+          "brokenImages": [],
+          "smallButtons": 0
+        }
+      }
+    },
+    {
+      "key": "10-guru-absensi",
+      "url": "/guru/absensi",
+      "viewports": {
+        "desktop": {
+          "title": "SmartAkademik — MAN 4 Jombang",
+          "href": "/guru/absensi",
+          "scrollWidth": 1280,
+          "innerWidth": 1280,
+          "overflowX": false,
+          "scrollHeight": 900,
+          "textSample": "MAN 4 Jombang PORTAL AKADEMIK KBM & NILAI Beranda Guru Input Presensi Input Formatif Profil Tenaga Pendidik UJI COBA PERAN: Admin Waka Guru Siswa B Budi Santoso, S.Pd. GURU Input",
+          "brokenImages": [],
+          "smallButtons": 5
+        },
+        "mobile": {
+          "title": "SmartAkademik — MAN 4 Jombang",
+          "href": "/guru/absensi",
+          "scrollWidth": 375,
+          "innerWidth": 375,
+          "overflowX": false,
+          "scrollHeight": 941,
+          "textSample": "MAN 4 Jombang Input Presensi Kelas Presensi Kelas Harian Pilih jadwal mengajar dan tandai status kehadiran siswa secara real-time. Isi Sisa sebagai Hadir Reset Simpan Presensi Pi",
+          "brokenImages": [],
+          "smallButtons": 0
+        }
+      }
+    },
+    {
+      "key": "11-guru-nilai",
+      "url": "/guru/nilai",
+      "viewports": {
+        "desktop": {
+          "title": "SmartAkademik — MAN 4 Jombang",
+          "href": "/guru/nilai",
+          "scrollWidth": 1280,
+          "innerWidth": 1280,
+          "overflowX": false,
+          "scrollHeight": 900,
+          "textSample": "MAN 4 Jombang PORTAL AKADEMIK KBM & NILAI Beranda Guru Input Presensi Input Formatif Profil Tenaga Pendidik UJI COBA PERAN: Admin Waka Guru Siswa B Budi Santoso, S.Pd. GURU Input",
+          "brokenImages": [],
+          "smallButtons": 5
+        },
+        "mobile": {
+          "title": "SmartAkademik — MAN 4 Jombang",
+          "href": "/guru/nilai",
+          "scrollWidth": 375,
+          "innerWidth": 375,
+          "overflowX": false,
+          "scrollHeight": 876,
+          "textSample": "MAN 4 Jombang Input Nilai Formatif Input Nilai Formatif Siswa Pencatatan nilai tugas dan ulangan harian formatif serta kalkulasi rata-rata otomatis. Kelas & Mata Pelajaran -- Pil",
+          "brokenImages": [],
+          "smallButtons": 0
+        }
+      }
+    },
+    {
+      "key": "12-siswa-dashboard",
+      "url": "/siswa/dashboard",
+      "viewports": {
+        "desktop": {
+          "title": "SmartAkademik — MAN 4 Jombang",
+          "href": "/siswa/dashboard",
+          "scrollWidth": 1280,
+          "innerWidth": 1280,
+          "overflowX": false,
+          "scrollHeight": 900,
+          "textSample": "MAN 4 Jombang PORTAL AKADEMIK PORTAL SISWA Portal & Profil Siswa UJI COBA PERAN: Admin Waka Guru Siswa A Ahmad Fauzi SISWA Dashboard Siswa TP 2026/2027 Ganjil 06 Des 2026 A Ahmad",
+          "brokenImages": [],
+          "smallButtons": 5
+        },
+        "mobile": {
+          "title": "SmartAkademik — MAN 4 Jombang",
+          "href": "/siswa/dashboard",
+          "scrollWidth": 375,
+          "innerWidth": 375,
+          "overflowX": false,
+          "scrollHeight": 1269,
+          "textSample": "MAN 4 Jombang Dashboard Siswa A Ahmad Fauzi NISN: 0012345678 • Rombel: X X-A SISWA AKTIF Tahun Pelajaran 2026/2027 Ganjil Wali Kelas - Satuan Pendidikan MAN 4 Jombang TING",
+          "brokenImages": [],
+          "smallButtons": 0
+        }
+      }
+    }
+  ]
+}

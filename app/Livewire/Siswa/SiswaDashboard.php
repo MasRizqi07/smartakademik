@@ -38,6 +38,8 @@ class SiswaDashboard extends Component
         $totalMapelCount = 0;
 
         if ($siswa) {
+            $siswa->loadMissing(['kelas.waliKelas']);
+
             $absCount = Absensi::where('siswa_id', $siswa->id)
                 ->when($this->startDate !== '', fn ($q) => $q->whereDate('tanggal', '>=', $this->startDate))
                 ->when($this->endDate !== '', fn ($q) => $q->whereDate('tanggal', '<=', $this->endDate))

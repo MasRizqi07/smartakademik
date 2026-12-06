@@ -103,7 +103,7 @@
                         <svg class="w-5 h-5 text-text-secondary shrink-0 transition-transform duration-200" :class="openFaq === 'faq-2' ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
                     </button>
                     <div x-show="openFaq === 'faq-2'" x-cloak class="px-5 pb-5 text-xs text-text-secondary leading-relaxed border-t border-border/50 pt-3">
-                        Ya! Siswa dapat login menggunakan NISN dan kata sandi yang diberikan TU. Di dashboard siswa, tersedia persentase kehadiran mandiri dan grafik capaian nilai formatif TP setiap mata pelajaran.
+                        Ya! Siswa dapat login menggunakan NISN dan kata sandi yang diberikan TU. Di dashboard siswa, tersedia persentase kehadiran mandiri dan riwayat nilai formatif setiap mata pelajaran.
                     </div>
                 </div>
 

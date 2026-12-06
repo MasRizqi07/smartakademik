@@ -39,7 +39,7 @@
                         </li>
                         <li class="flex items-center gap-2">
                             <svg class="w-5 h-5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-                            <span>Optimasi layar sentuh (touch target 44px+) nyaman digunakan di HP.</span>
+                            <span>Antarmuka tombol sentuh yang nyaman dan responsif untuk digunakan di layar ponsel.</span>
                         </li>
                     </ul>
                 </div>

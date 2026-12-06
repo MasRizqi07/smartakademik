@@ -25,7 +25,7 @@
             <div class="text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider mb-1">Total Prestasi</div>
             <div class="font-headline-lg text-2xl font-bold text-primary">{{ $totalCount }}</div>
             <div class="text-xs text-status-hadir flex items-center gap-1 mt-2">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" /></svg>
                 <span>+15% Tahun Ajaran Ini</span>
             </div>
         </div>
@@ -89,7 +89,7 @@
                             <div class="text-xs text-on-surface-variant">{{ $item['kelas'] }}</div>
                         </div>
                     </div>
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" /></svg>
                 </div>
             </div>
         @empty

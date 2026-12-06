@@ -28,7 +28,7 @@
                                 <h3 class="text-2xl font-bold text-text-primary font-display">Tenaga Pendidik</h3>
                             </div>
                             <p class="text-xs text-text-secondary mt-2 leading-relaxed">
-                                Khusus guru mata pelajaran untuk mencatat presensi harian secara instan, mengelola nilai formatif TP 1-5, dan meninjau agenda KBM.
+                                Khusus guru mata pelajaran untuk mencatat presensi harian secara instan, mengelola nilai formatif siswa, dan meninjau agenda KBM.
                             </p>
                         </div>
 
@@ -72,7 +72,7 @@
                             </div>
                             <div class="flex items-center gap-2 font-medium">
                                 <svg class="w-4 h-4 text-status-sakit" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
-                                <span>Rekap Rapor Nilai Formatif</span>
+                                <span>Rekapitulasi Nilai Formatif</span>
                             </div>
                         </div>
                     </div>

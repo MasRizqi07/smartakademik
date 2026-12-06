@@ -3,14 +3,14 @@
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
             <h2 class="text-2xl md:text-3xl font-bold text-brand">Input Nilai Formatif Siswa</h2>
-            <p class="text-sm text-text-secondary mt-1">Pencatatan capaian Tujuan Pembelajaran (TP 1-5) dan kalkulasi rata-rata otomatis.</p>
+            <p class="text-sm text-text-secondary mt-1">Pencatatan nilai tugas dan ulangan harian formatif serta kalkulasi rata-rata otomatis.</p>
         </div>
     </div>
 
     <!-- Alert Flash Message -->
     @if (session()->has('message'))
-        <div class="bg-status-hadir/10 border border-status-hadir/30 text-status-hadir rounded-lg p-4 flex items-center gap-3 animate-fade-in">
-            <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+        <div role="status" aria-live="polite" class="bg-status-hadir/10 border border-status-hadir/30 text-status-hadir rounded-lg p-4 flex items-center gap-3 animate-fade-in">
+            <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
             <span class="font-medium text-sm">{{ session('message') }}</span>
         </div>
     @endif
@@ -18,9 +18,9 @@
     <!-- Selection Bar Card -->
     <div class="bg-surface p-6 rounded-lg border border-border shadow-card grid grid-cols-1 md:grid-cols-3 gap-6">
         <div>
-            <label class="block text-xs text-text-secondary mb-1 font-semibold">Kelas &amp; Mata Pelajaran</label>
+            <label for="nilai-kombinasi" class="block text-xs text-text-secondary mb-1 font-semibold">Kelas &amp; Mata Pelajaran</label>
             @if(count($kombinasiKelasMapel) > 0)
-                <select wire:model.live="selectedKombinasi" class="w-full h-touch-target rounded-lg border border-border bg-surface text-sm focus:ring-2 focus:ring-brand focus:border-transparent transition-colors">
+                <select id="nilai-kombinasi" wire:model.live="selectedKombinasi" class="w-full h-touch-target rounded-lg border border-border bg-surface text-sm focus:ring-2 focus:ring-brand focus:border-transparent transition-colors">
                     <option value="">-- Pilih Kelas &amp; Mapel --</option>
                     @foreach($kombinasiKelasMapel as $key => $item)
                         <option value="{{ $key }}">
@@ -37,18 +37,18 @@
         </div>
 
         <div>
-            <label class="block text-xs text-text-secondary mb-1 font-semibold">Jenis Penilaian</label>
-            <select wire:model.live="jenis" class="w-full h-touch-target rounded-lg border border-border bg-surface text-sm focus:ring-2 focus:ring-brand focus:border-transparent transition-colors">
-                <option value="tugas">Tugas Formatif (TP 1-5)</option>
-                <option value="ulangan_harian">Ulangan Harian / Asesmen Sumatif</option>
+            <label for="nilai-jenis" class="block text-xs text-text-secondary mb-1 font-semibold">Jenis Penilaian</label>
+            <select id="nilai-jenis" wire:model.live="jenis" class="w-full h-touch-target rounded-lg border border-border bg-surface text-sm focus:ring-2 focus:ring-brand focus:border-transparent transition-colors">
+                <option value="tugas">Tugas Formatif</option>
+                <option value="ulangan_harian">Ulangan Harian</option>
             </select>
         </div>
         
         <div>
-            <label class="block text-xs text-text-secondary mb-1 font-semibold">Tanggal Penilaian</label>
+            <label for="nilai-tanggal" class="block text-xs text-text-secondary mb-1 font-semibold">Tanggal Penilaian</label>
             <div class="relative">
-                <svg class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
-                <input type="date" wire:model.live="tanggal" class="w-full pl-10 pr-4 h-touch-target rounded-lg border border-border bg-surface text-sm focus:ring-2 focus:ring-brand focus:border-transparent transition-colors">
+                <svg class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
+                <input id="nilai-tanggal" type="date" wire:model.live="tanggal" class="w-full pl-10 pr-4 h-touch-target rounded-lg border border-border bg-surface text-sm focus:ring-2 focus:ring-brand focus:border-transparent transition-colors">
             </div>
             @error('tanggal') <span class="text-xs text-status-alfa mt-1 block">{{ $message }}</span> @enderror
         </div>
@@ -121,8 +121,8 @@
                 <span class="text-xs text-text-secondary">
                     Total Siswa Rombel: <span class="font-bold text-text-primary text-sm">{{ count($siswas) }}</span>
                 </span>
-                <button type="submit" class="min-h-touch-target px-8 bg-brand hover:bg-brand-hover text-white font-semibold text-sm rounded-lg shadow-sm transition-all flex items-center gap-2 shrink-0 active:scale-95">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                <button type="submit" wire:loading.attr="disabled" class="min-h-touch-target px-8 bg-brand hover:bg-brand-hover text-white font-semibold text-sm rounded-lg shadow-sm transition-all flex items-center gap-2 shrink-0 active:scale-95 disabled:opacity-60">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
                     <span>Simpan Nilai Formatif</span>
                 </button>
             </div>

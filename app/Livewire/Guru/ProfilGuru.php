@@ -16,9 +16,9 @@ class ProfilGuru extends Component
 
     public $email;
 
-    public $phone = '+62 812-3456-7890';
+    public $phone = '-';
 
-    public $golongan = 'PNS Gol. IV/a';
+    public $golongan = 'Tenaga Pendidik';
 
     public $isEditOpen = false;
 
@@ -55,7 +55,7 @@ class ProfilGuru extends Component
         $this->validate([
             'nama' => 'required|string|max:255',
             'nip' => ($guru ? 'required' : 'nullable').'|string|max:30',
-            'phone' => 'required|string|max:20',
+            'phone' => 'nullable|string|max:20',
         ]);
 
         if ($guru) {

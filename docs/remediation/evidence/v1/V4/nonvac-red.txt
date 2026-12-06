@@ -1,0 +1,26 @@
+PHPUnit 12.5.47 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.9
+Configuration: D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\phpunit.xml
+
+Time: 00:00.533, Memory: 64.00 MB
+
+[4mLocale And Error Views (Tests\Feature\LocaleAndErrorViews)[0m
+[31m ✘ [0mApplication and carbon locale are indonesian
+   [31m┐[0m
+   [31m├[0m [41;37mFailed asserting that two strings are identical.[0m
+   [31m├[0m [41;37m--- Expected                                    [0m
+   [31m├[0m [41;37m+++ Actual                                      [0m
+   [31m├[0m [41;37m@@ @@                                           [0m
+   [31m├[0m [41;37m-'id'                                           [0m
+   [31m├[0m [41;37m+'en'                                           [0m
+   [31m│[0m
+   [31m│[0m D:[2m\[22mMY CODE[2m\[22mANTIGRAVITY[2m\[22m05-archive[2m\[22msmartakademik[2m\[22mtests[2m\[22mFeature[2m\[22mLocaleAndErrorViewsTest.php[2m:[22m[34m27[0m
+   [31m┴[0m
+[32m ✔ [0mError pages render custom indonesian views without stack traces or raw hues
+[32m ✔ [0mAuthenticated dashboards render offline banner and real data without leaked strings
+
+[37;41mFAILURES![0m
+[37;41mTests: 3[0m[37;41m, Assertions: 75[0m[37;41m, Failures: 1[0m[37;41m.[0m
+{"tool":"phpunit","result":"failed","tests":3,"passed":2,"assertions":75,"duration_ms":533,"failed":1,"failures":[{"test":"Tests\\Feature\\LocaleAndErrorViewsTest::test_application_and_carbon_locale_are_indonesian","file":"D:\\MY CODE\\ANTIGRAVITY\\05-archive\\smartakademik\\tests\\Feature\\LocaleAndErrorViewsTest.php","line":25,"message":"Failed asserting that two strings are identical.\n--- Expected\n+++ Actual\n@@ @@\n-'id'\n+'en'"}]}
+EXIT_CODE:1

@@ -1,13 +1,16 @@
 <x-app-layout>
+    @php
+        $wakaSetting = \App\Models\PengaturanAkademik::current();
+    @endphp
     <x-slot name="header">
-        <div class="flex items-center justify-between w-full">
-            <div class="flex items-center gap-2.5">
-                <span class="font-extrabold text-brand font-display">Kurikulum Madrasah</span>
-                <span class="text-slate-300">&bull;</span>
-                <span class="text-xs font-semibold bg-brand-surface text-brand px-3 py-1 rounded-full border border-brand/20">Waka Monitoring Hub</span>
+        <div class="flex items-center justify-between w-full gap-2 min-w-0">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <span class="font-extrabold text-brand font-display truncate">Kurikulum Madrasah</span>
+                <span class="text-on-surface-variant hidden sm:inline">&bull;</span>
+                <span class="text-xs font-semibold bg-brand-surface text-brand px-3 py-1 rounded-full border border-brand/20 hidden sm:inline">Monitoring Waka</span>
             </div>
-            <div class="text-xs text-text-secondary font-medium hidden sm:block">
-                Semester Ganjil 2026/2027
+            <div class="text-xs text-text-secondary font-medium hidden sm:block shrink-0">
+                {{ $wakaSetting ? "Semester {$wakaSetting->semester_aktif} {$wakaSetting->tahun_ajaran}" : '-' }}
             </div>
         </div>
     </x-slot>
@@ -69,7 +72,7 @@
             <div class="text-2xl sm:text-3xl font-extrabold text-status-izin mt-1 font-display">
                 {{ $wakaNilaiCount }}
             </div>
-            <div class="text-[10px] text-text-secondary mt-0.5">Catatan Penilaian Formatif</div>
+            <div class="text-[10px] text-text-secondary mt-0.5">Data Penilaian Formatif</div>
         </div>
 
         <div class="bg-surface border border-border shadow-card rounded-xl p-5 transition-shadow hover:shadow-md">
@@ -84,7 +87,7 @@
     <!-- Quick Action Cards Grid -->
     <div class="space-y-4">
         <h3 class="text-base font-bold text-text-primary font-display flex items-center gap-2">
-            <svg class="w-5 h-5 text-brand" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+            <svg class="w-5 h-5 text-brand" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" /></svg>
             <span>Modul Operasional Kurikulum</span>
         </h3>
 
@@ -96,7 +99,7 @@
                     </div>
                     <h4 class="text-base font-bold text-text-primary group-hover:text-brand transition-colors font-display">Manajemen Jadwal</h4>
                     <p class="text-xs text-text-secondary leading-relaxed">
-                        Pengaturan jadwal KBM harian dengan automated conflict detector.
+                        Pengaturan jadwal KBM harian dengan deteksi bentrok jadwal otomatis.
                     </p>
                 </div>
                 <div class="pt-4 flex items-center gap-1 text-xs font-bold text-brand">
@@ -112,7 +115,7 @@
                     </div>
                     <h4 class="text-base font-bold text-text-primary group-hover:text-brand transition-colors font-display">Rekap Presensi</h4>
                     <p class="text-xs text-text-secondary leading-relaxed">
-                        Laporan persentase kehadiran bulanan santri per rombel kelas &amp; ekspor CSV.
+                        Laporan persentase kehadiran bulanan siswa per rombel kelas &amp; ekspor CSV.
                     </p>
                 </div>
                 <div class="pt-4 flex items-center gap-1 text-xs font-bold text-brand">
@@ -126,9 +129,9 @@
                     <div class="w-12 h-12 rounded-xl bg-status-izin/15 text-status-izin flex items-center justify-center">
                         <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" /></svg>
                     </div>
-                    <h4 class="text-base font-bold text-text-primary group-hover:text-brand transition-colors font-display">Laporan Rapor Nilai</h4>
+                    <h4 class="text-base font-bold text-text-primary group-hover:text-brand transition-colors font-display">Rekap Nilai Formatif</h4>
                     <p class="text-xs text-text-secondary leading-relaxed">
-                        Rekapitulasi nilai akhir, capaian deskripsi TP, dan kesiapan cetak rapor.
+                        Rekapitulasi nilai tugas, ulangan harian, dan ketuntasan KKM siswa.
                     </p>
                 </div>
                 <div class="pt-4 flex items-center gap-1 text-xs font-bold text-brand">

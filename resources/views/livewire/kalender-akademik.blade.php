@@ -6,7 +6,7 @@
             <p class="font-body-default text-body-default text-on-surface-variant mt-1">Jadwal hari efektif belajar, agenda asesmen, dan libur madrasah.</p>
         </div>
         <button wire:click="openAddModal" class="bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md rounded-lg h-touch-target px-6 shadow-sm transition-all flex items-center gap-2 w-full md:w-auto justify-center active:scale-95">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
             <span>Tambah Agenda Kegiatan</span>
         </button>
     </div>
@@ -116,7 +116,7 @@
     <!-- Timeline of Academic Agenda -->
     <div class="bg-surface-container-lowest rounded-2xl shadow-card border border-border-default p-6 md:p-8">
         <h3 class="font-headline-md text-xl font-bold text-text-main mb-4 flex items-center gap-2">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+            <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
             <span>Rincian Agenda Kegiatan Akademik {{ $activeSemester }}</span>
         </h3>
 

@@ -36,6 +36,34 @@ class PengaturanAkademik extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        $refresh = static function (self $model): void {
+            app()->instance(self::class.':current', $model);
+        };
+
+        static::saved($refresh);
+        static::deleted(static function (): void {
+            app()->forgetInstance(self::class.':current');
+        });
+    }
+
+    public static function current(): ?self
+    {
+        $key = self::class.':current';
+
+        if (app()->bound($key)) {
+            $cached = app()->make($key);
+
+            return $cached instanceof self ? $cached : null;
+        }
+
+        $record = self::first();
+        app()->instance($key, $record ?? false);
+
+        return $record;
+    }
+
     /**
      * Return [startDate, endDate] as Y-m-d strings when configured, otherwise [null, null].
      *
@@ -43,7 +71,7 @@ class PengaturanAkademik extends Model
      */
     public static function activeSemesterWindow(): array
     {
-        $pengaturan = self::first(['tanggal_mulai', 'tanggal_selesai']);
+        $pengaturan = self::current();
         if (! $pengaturan) {
             return [null, null];
         }

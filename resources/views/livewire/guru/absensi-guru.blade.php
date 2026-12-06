@@ -7,16 +7,16 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-            <button wire:click="markAllHadir" wire:confirm="Isi semua siswa yang belum ditandai sebagai Hadir? Anda tetap perlu memeriksa lalu menekan Simpan." type="button" class="inline-flex items-center gap-1.5 px-4 py-2 bg-brand/10 text-brand border border-brand/20 font-semibold text-xs rounded-lg hover:bg-brand/20 transition-all active:scale-95">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+            <button wire:click="markAllHadir" wire:loading.attr="disabled" wire:confirm="Isi semua siswa yang belum ditandai sebagai Hadir? Anda tetap perlu memeriksa lalu menekan Simpan." type="button" class="inline-flex items-center gap-1.5 px-4 min-h-[44px] py-2 bg-brand/10 text-brand border border-brand/20 font-semibold text-xs rounded-lg hover:bg-brand/20 transition-all active:scale-95 disabled:opacity-60">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
                 <span>Isi Sisa sebagai Hadir</span>
             </button>
-            <button wire:click="resetAll" wire:confirm="Yakin ingin mereset seluruh status presensi kelas ini?" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 bg-surface text-text-secondary border border-border font-semibold text-xs rounded-lg hover:bg-slate-50 transition-all">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
+            <button wire:click="resetAll" wire:loading.attr="disabled" wire:confirm="Yakin ingin mereset seluruh status presensi kelas ini?" type="button" class="inline-flex items-center gap-1.5 px-3 min-h-[44px] py-2 bg-surface text-text-secondary border border-border font-semibold text-xs rounded-lg hover:bg-slate-50 transition-all disabled:opacity-60">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
                 <span>Reset</span>
             </button>
-            <button wire:click="save" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 bg-brand text-white font-semibold text-xs rounded-lg shadow-sm hover:bg-brand-hover transition-all active:scale-95">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+            <button wire:click="save" wire:loading.attr="disabled" type="button" class="inline-flex items-center gap-1.5 px-4 min-h-[44px] py-2 bg-brand text-white font-semibold text-xs rounded-lg shadow-sm hover:bg-brand-hover transition-all active:scale-95 disabled:opacity-60">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
                 <span>Simpan Presensi</span>
             </button>
         </div>
@@ -24,14 +24,14 @@
 
     <!-- Alert / Messages -->
     @if (session()->has('message'))
-        <div class="p-4 bg-status-hadir/10 border border-status-hadir/30 text-status-hadir text-xs font-semibold rounded-xl flex items-center gap-2 shadow-xs">
-            <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+        <div role="status" aria-live="polite" class="p-4 bg-status-hadir/10 border border-status-hadir/30 text-status-hadir text-xs font-semibold rounded-xl flex items-center gap-2 shadow-xs">
+            <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
             <span>{{ session('message') }}</span>
         </div>
     @endif
     @if (session()->has('error'))
-        <div class="p-4 bg-status-alfa/10 border border-status-alfa/30 text-status-alfa text-xs font-semibold rounded-xl flex items-center gap-2 shadow-xs">
-            <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" /></svg>
+        <div role="alert" aria-live="assertive" class="p-4 bg-status-alfa/10 border border-status-alfa/30 text-status-alfa text-xs font-semibold rounded-xl flex items-center gap-2 shadow-xs">
+            <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" /></svg>
             <span>{{ session('error') }}</span>
         </div>
     @endif
@@ -41,8 +41,8 @@
         <!-- Jadwal & Tanggal Picker (7 Cols) -->
         <div class="lg:col-span-7 bg-surface rounded-2xl p-5 border border-border shadow-card flex flex-col sm:flex-row gap-4 items-end">
             <div class="flex-1 w-full">
-                <label class="block text-xs font-bold text-text-primary mb-1.5">Pilih Jadwal Mengajar</label>
-                <select wire:model.live="selectedJadwalId" class="w-full text-xs font-semibold py-2.5 px-3 rounded-lg border border-border bg-surface-page focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all">
+                <label for="absensi-jadwal" class="block text-xs font-bold text-text-primary mb-1.5">Pilih Jadwal Mengajar</label>
+                <select id="absensi-jadwal" wire:model.live="selectedJadwalId" class="w-full min-h-[44px] text-xs font-semibold py-2.5 px-3 rounded-lg border border-border bg-surface-page focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all">
                     @forelse($jadwals as $j)
                         <option value="{{ $j->id }}">
                             {{ $j->hari }} (Jam ke-{{ $j->jam_ke }}) — {{ $j->kelas->nama_kelas ?? 'Kelas' }} • {{ $j->mapel->nama_mapel ?? 'Mapel' }}
@@ -54,8 +54,8 @@
             </div>
 
             <div class="w-full sm:w-56">
-                <label class="block text-xs font-bold text-text-primary mb-1.5">Tanggal Presensi</label>
-                <div class="w-full text-xs font-semibold py-2.5 px-3 rounded-lg border border-border bg-surface-page text-text-primary">
+                <div class="block text-xs font-bold text-text-primary mb-1.5">Tanggal Presensi</div>
+                <div class="w-full min-h-[44px] flex items-center text-xs font-semibold py-2.5 px-3 rounded-lg border border-border bg-surface-page text-text-primary">
                     {{ $tanggal ? \Carbon\Carbon::parse($tanggal)->translatedFormat('l, d F Y') : '-' }}
                 </div>
             </div>
@@ -89,7 +89,7 @@
     <!-- Student Attendance List / Table -->
     <div class="bg-surface rounded-2xl border border-border shadow-card overflow-hidden">
         <div class="p-4 border-b border-border bg-surface-page/50 flex items-center justify-between">
-            <span class="text-xs font-bold text-text-primary uppercase tracking-wider">Daftar Kehadiran Siswa ({{ count($siswas) }} Santri)</span>
+            <span class="text-xs font-bold text-text-primary uppercase tracking-wider">Daftar Kehadiran Siswa ({{ count($siswas) }} Siswa)</span>
             <span class="text-xs text-text-secondary flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-brand"></span>
                 <span>Periksa &amp; Tekan Simpan</span>

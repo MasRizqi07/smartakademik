@@ -18,7 +18,7 @@
 
                 <!-- Subtitle -->
                 <p class="text-base sm:text-lg text-text-secondary leading-relaxed max-w-2xl mx-auto font-medium">
-                    Ekosistem digital resmi madrasah untuk pencatatan presensi real-time, pengelolaan nilai formatif berbasis capaian TP, serta transparansi proses belajar santri.
+                    Ekosistem digital resmi madrasah untuk pencatatan presensi harian, pengelolaan nilai formatif tugas &amp; ulangan, serta transparansi proses belajar siswa.
                 </p>
 
                 <!-- CTA Actions -->
@@ -28,7 +28,7 @@
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
                     </a>
                     <a href="{{ route('fitur') }}" class="w-full sm:w-auto px-6 py-3.5 bg-white text-text-primary hover:text-brand font-bold text-sm rounded-xl border border-slate-200 hover:border-brand/40 shadow-xs hover:shadow-sm transition-all flex items-center justify-center gap-2">
-                        <svg class="w-4 h-4 text-brand" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+                        <svg class="w-4 h-4 text-brand" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" /></svg>
                         <span>Jelajahi Fitur</span>
                     </a>
                 </div>
@@ -74,7 +74,7 @@
                         </div>
                         <h4 class="text-xl font-bold text-text-primary font-display">Guru Pengampu</h4>
                         <p class="text-xs text-text-secondary leading-relaxed">
-                            Input presensi kelas instan, rekam nilai asesmen formatif (TP 1-5), dan kelola jadwal mengajar harian Anda.
+                            Input presensi kelas instan, rekam nilai tugas &amp; ulangan harian, dan kelola jadwal mengajar harian Anda.
                         </p>
                     </div>
                     <a href="{{ route('login', ['role' => 'guru']) }}" class="mt-6 inline-flex items-center justify-between px-4 py-2.5 bg-white text-emerald-700 text-xs font-bold rounded-xl border border-emerald-200 hover:bg-brand hover:text-white transition-all shadow-xs">
@@ -108,7 +108,7 @@
                         </div>
                         <h4 class="text-xl font-bold text-text-primary font-display">Waka &amp; Tata Usaha</h4>
                         <p class="text-xs text-text-secondary leading-relaxed">
-                            Akses analitik kehadiran, deteksi bentrok jadwal, manajemen master data madrasah, dan laporan rapor digital.
+                            Akses analitik kehadiran, deteksi bentrok jadwal, manajemen master data madrasah, dan ekspor laporan akademik.
                         </p>
                     </div>
                     <a href="{{ route('login', ['role' => 'admin']) }}" class="mt-6 inline-flex items-center justify-between px-4 py-2.5 bg-white text-amber-800 text-xs font-bold rounded-xl border border-amber-200 hover:bg-amber-600 hover:text-white transition-all shadow-xs">
@@ -161,7 +161,7 @@
                         <span class="inline-flex px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold uppercase tracking-wider">Asesmen TP</span>
                         <h4 class="text-xl font-bold text-text-primary font-display">Penilaian Formatif Berkelanjutan</h4>
                         <p class="text-xs text-text-secondary leading-relaxed">
-                            Pencatatan capaian Tujuan Pembelajaran (TP 1-5) dengan kalkulasi otomatis status tuntas remedial sesuai KKM dinamis.
+                            Pencatatan nilai tugas dan ulangan harian dengan kalkulasi otomatis status tuntas dan remedial sesuai KKM.
                         </p>
                     </div>
                     <div class="pt-6 border-t border-slate-100 flex items-center justify-between text-xs text-brand font-bold">

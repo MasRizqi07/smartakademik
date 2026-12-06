@@ -140,9 +140,10 @@ new #[Layout('layouts.guest')] class extends Component
         </div>
 
         <!-- Submit Button -->
-        <button type="submit" class="w-full py-3 bg-brand hover:bg-brand-hover text-white font-bold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 active:scale-95">
-            <span>Masuk ke Sistem</span>
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <button type="submit" wire:loading.attr="disabled" class="w-full min-h-[44px] py-3 bg-brand hover:bg-brand-hover text-white font-bold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 active:scale-95 disabled:opacity-60">
+            <span wire:loading.remove wire:target="login">Masuk ke Sistem</span>
+            <span wire:loading wire:target="login">Memproses...</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
             </svg>
         </button>

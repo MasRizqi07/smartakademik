@@ -1,0 +1,15 @@
+PHPUnit 12.5.47 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.9
+Configuration: D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\phpunit.xml
+
+Time: 00:00.533, Memory: 64.00 MB
+
+[4mLocale And Error Views (Tests\Feature\LocaleAndErrorViews)[0m
+[32m ✔ [0mApplication and carbon locale are indonesian
+[32m ✔ [0mError pages render custom indonesian views without stack traces or raw hues
+[32m ✔ [0mAuthenticated dashboards render offline banner and real data without leaked strings
+
+[30;42mOK (3 tests, 79 assertions)[0m
+{"tool":"phpunit","result":"passed","tests":3,"passed":3,"assertions":79,"duration_ms":533}
+EXIT_CODE:0
