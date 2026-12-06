@@ -16,8 +16,11 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 class LaporanAkademik extends Component
 {
     public string $selectedTingkat = 'Semua';
+
     public string $selectedKelasId = 'Semua';
+
     public string $selectedMapelId = 'Semua';
+
     public string $selectedSemester = 'Ganjil';
 
     public function mount(): void
@@ -31,12 +34,12 @@ class LaporanAkademik extends Component
 
         $headers = [
             'Content-Type' => 'text/csv; charset=UTF-8',
-            'Content-Disposition' => 'attachment; filename="laporan-akademik-man4jombang-' . date('Y-m-d') . '.csv"',
+            'Content-Disposition' => 'attachment; filename="laporan-akademik-man4jombang-'.date('Y-m-d').'.csv"',
         ];
 
         return response()->stream(function () {
             $handle = fopen('php://output', 'w');
-            fputs($handle, "\xEF\xBB\xBF"); // UTF-8 BOM
+            fwrite($handle, "\xEF\xBB\xBF"); // UTF-8 BOM
 
             fputcsv($handle, ['LAPORAN ANALITIK AKADEMIK & PRESENSI MAN 4 JOMBANG']);
             fputcsv($handle, ['Tanggal Export', date('d-m-Y H:i:s')]);
@@ -46,8 +49,8 @@ class LaporanAkademik extends Component
             fputcsv($handle, ['No', 'Kelas', 'Tingkat', 'Total Siswa', 'Rata-rata Presensi (%)', 'Rata-rata Nilai Formatif', 'Ketuntasan KKM (%)']);
 
             $kelases = Kelas::withCount('siswa as siswa_count')
-                ->when($this->selectedTingkat !== 'Semua', fn($q) => $q->where('tingkat', $this->selectedTingkat))
-                ->when($this->selectedKelasId !== 'Semua', fn($q) => $q->where('id', $this->selectedKelasId))
+                ->when($this->selectedTingkat !== 'Semua', fn ($q) => $q->where('tingkat', $this->selectedTingkat))
+                ->when($this->selectedKelasId !== 'Semua', fn ($q) => $q->where('id', $this->selectedKelasId))
                 ->orderBy('tingkat')
                 ->orderBy('nama_kelas')
                 ->get();
@@ -69,7 +72,7 @@ class LaporanAkademik extends Component
             // Constant query: Aggregate formatif grades per class
             $nilaiStats = NilaiFormatif::join('siswa', 'nilai_formatif.siswa_id', '=', 'siswa.id')
                 ->whereIn('siswa.kelas_id', $kelasIds)
-                ->when($this->selectedMapelId !== 'Semua', fn($q) => $q->where('nilai_formatif.mapel_id', $this->selectedMapelId))
+                ->when($this->selectedMapelId !== 'Semua', fn ($q) => $q->where('nilai_formatif.mapel_id', $this->selectedMapelId))
                 ->select(
                     'siswa.kelas_id',
                     DB::raw('COUNT(*) as total_nilai'),
@@ -85,13 +88,13 @@ class LaporanAkademik extends Component
                 $absensi = $absensiStats->get($kls->id);
                 $totalAbsensi = $absensi ? (int) $absensi->total_absensi : 0;
                 $totalHadir = $absensi ? (int) $absensi->total_hadir : 0;
-                $persenHadirStr = $totalAbsensi > 0 ? round(($totalHadir / $totalAbsensi) * 100, 1) . '%' : '-';
+                $persenHadirStr = $totalAbsensi > 0 ? round(($totalHadir / $totalAbsensi) * 100, 1).'%' : '-';
 
                 $nilai = $nilaiStats->get($kls->id);
                 $totalNilai = $nilai ? (int) $nilai->total_nilai : 0;
                 $rerataNilai = ($nilai && $nilai->avg_nilai !== null) ? round((float) $nilai->avg_nilai, 1) : '-';
                 $tuntasCount = $nilai ? (int) $nilai->total_tuntas : 0;
-                $persenTuntasStr = $totalNilai > 0 ? round(($tuntasCount / $totalNilai) * 100, 1) . '%' : '-';
+                $persenTuntasStr = $totalNilai > 0 ? round(($tuntasCount / $totalNilai) * 100, 1).'%' : '-';
 
                 fputcsv($handle, [
                     $no++,
@@ -116,8 +119,8 @@ class LaporanAkademik extends Component
 
         // Query classes with filters
         $kelases = Kelas::withCount('siswa as siswa_count')
-            ->when($this->selectedTingkat !== 'Semua', fn($q) => $q->where('tingkat', $this->selectedTingkat))
-            ->when($this->selectedKelasId !== 'Semua', fn($q) => $q->where('id', $this->selectedKelasId))
+            ->when($this->selectedTingkat !== 'Semua', fn ($q) => $q->where('tingkat', $this->selectedTingkat))
+            ->when($this->selectedKelasId !== 'Semua', fn ($q) => $q->where('id', $this->selectedKelasId))
             ->orderBy('tingkat')
             ->orderBy('nama_kelas')
             ->get();
@@ -142,7 +145,7 @@ class LaporanAkademik extends Component
         // Constant query: Aggregate formatif grades per class
         $nilaiStats = NilaiFormatif::join('siswa', 'nilai_formatif.siswa_id', '=', 'siswa.id')
             ->whereIn('siswa.kelas_id', $kelasIds)
-            ->when($this->selectedMapelId !== 'Semua', fn($q) => $q->where('nilai_formatif.mapel_id', $this->selectedMapelId))
+            ->when($this->selectedMapelId !== 'Semua', fn ($q) => $q->where('nilai_formatif.mapel_id', $this->selectedMapelId))
             ->select(
                 'siswa.kelas_id',
                 DB::raw('COUNT(*) as total_nilai'),

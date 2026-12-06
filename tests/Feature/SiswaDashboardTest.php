@@ -3,6 +3,12 @@
 namespace Tests\Feature;
 
 use App\Livewire\Siswa\SiswaDashboard;
+use App\Models\Absensi;
+use App\Models\Guru;
+use App\Models\Kelas;
+use App\Models\Mapel;
+use App\Models\NilaiFormatif;
+use App\Models\Siswa;
 use App\Models\User;
 use Database\Seeders\RoleAndUserSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -42,24 +48,24 @@ class SiswaDashboardTest extends TestCase
     public function test_guru_cannot_access_siswa_dashboard()
     {
         $guruUser = User::where('email', 'guru@smartakademik.test')->first();
-        
+
         $response = $this->actingAs($guruUser)->get('/siswa/dashboard');
         $response->assertStatus(403);
     }
 
     public function test_two_students_with_different_data_see_different_computed_values()
     {
-        $kelas = \App\Models\Kelas::first();
-        $guru = \App\Models\Guru::first();
-        $mapel = \App\Models\Mapel::first();
+        $kelas = Kelas::first();
+        $guru = Guru::first();
+        $mapel = Mapel::first();
 
         // Student 1 (uses $this->siswaUser)
         $siswa1 = $this->siswaUser->siswa;
-        
+
         // Student 2 with new user
         $user2 = User::factory()->create(['name' => 'Siswa Dua']);
         $user2->assignRole('siswa');
-        $siswa2 = \App\Models\Siswa::create([
+        $siswa2 = Siswa::create([
             'user_id' => $user2->id,
             'nisn' => '0099887766',
             'nama' => 'Siswa Dua',
@@ -68,22 +74,22 @@ class SiswaDashboardTest extends TestCase
 
         // Student 1: 9 hadir, 1 alfa = 90.0%; grades: 80, 90 -> avg 85
         for ($i = 1; $i <= 9; $i++) {
-            \App\Models\Absensi::create([
+            Absensi::create([
                 'siswa_id' => $siswa1->id,
                 'jadwal_id' => 1,
-                'tanggal' => "2026-08-" . sprintf('%02d', $i),
+                'tanggal' => '2026-08-'.sprintf('%02d', $i),
                 'status' => 'hadir',
                 'dicatat_oleh' => $guru->user_id,
             ]);
         }
-        \App\Models\Absensi::create([
+        Absensi::create([
             'siswa_id' => $siswa1->id,
             'jadwal_id' => 1,
             'tanggal' => '2026-08-10',
             'status' => 'alfa',
             'dicatat_oleh' => $guru->user_id,
         ]);
-        \App\Models\NilaiFormatif::create([
+        NilaiFormatif::create([
             'siswa_id' => $siswa1->id,
             'guru_id' => $guru->id,
             'mapel_id' => $mapel->id,
@@ -91,7 +97,7 @@ class SiswaDashboardTest extends TestCase
             'tanggal' => date('Y-m-d'),
             'nilai' => 80,
         ]);
-        \App\Models\NilaiFormatif::create([
+        NilaiFormatif::create([
             'siswa_id' => $siswa1->id,
             'guru_id' => $guru->id,
             'mapel_id' => $mapel->id,
@@ -102,24 +108,24 @@ class SiswaDashboardTest extends TestCase
 
         // Student 2: 5 hadir, 5 alfa = 50.0%; grades: 60, 70 -> avg 65
         for ($i = 1; $i <= 5; $i++) {
-            \App\Models\Absensi::create([
+            Absensi::create([
                 'siswa_id' => $siswa2->id,
                 'jadwal_id' => 1,
-                'tanggal' => "2026-08-" . sprintf('%02d', $i),
+                'tanggal' => '2026-08-'.sprintf('%02d', $i),
                 'status' => 'hadir',
                 'dicatat_oleh' => $guru->user_id,
             ]);
         }
         for ($i = 6; $i <= 10; $i++) {
-            \App\Models\Absensi::create([
+            Absensi::create([
                 'siswa_id' => $siswa2->id,
                 'jadwal_id' => 1,
-                'tanggal' => "2026-08-" . sprintf('%02d', $i),
+                'tanggal' => '2026-08-'.sprintf('%02d', $i),
                 'status' => 'alfa',
                 'dicatat_oleh' => $guru->user_id,
             ]);
         }
-        \App\Models\NilaiFormatif::create([
+        NilaiFormatif::create([
             'siswa_id' => $siswa2->id,
             'guru_id' => $guru->id,
             'mapel_id' => $mapel->id,
@@ -127,7 +133,7 @@ class SiswaDashboardTest extends TestCase
             'tanggal' => date('Y-m-d'),
             'nilai' => 60,
         ]);
-        \App\Models\NilaiFormatif::create([
+        NilaiFormatif::create([
             'siswa_id' => $siswa2->id,
             'guru_id' => $guru->id,
             'mapel_id' => $mapel->id,

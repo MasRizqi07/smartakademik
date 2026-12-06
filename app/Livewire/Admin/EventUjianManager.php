@@ -11,15 +11,23 @@ use Livewire\Component;
 class EventUjianManager extends Component
 {
     public $search = '';
+
     public $filterJenis = '';
 
     public $isAddOpen = false;
+
     public $namaUjian = '';
+
     public $jenisUjian = 'PTS Ganjil'; // PTS Ganjil, PAS Ganjil, PTS Genap, PAT/AAT, Asesmen Madrasah
+
     public $tanggalUjian = '';
+
     public $waktuUjian = '07:30 - 09:30';
+
     public $ruangan = 'Ruang 01';
+
     public $pengawasNama = 'Ahmad Fauzi, S.Pd.';
+
     public $status = 'Terjadwal';
 
     public function openAddModal()
@@ -69,15 +77,15 @@ class EventUjianManager extends Component
     {
         $query = EventUjian::query();
 
-        if (!empty($this->search)) {
+        if (! empty($this->search)) {
             $query->where(function ($q) {
-                $q->where('nama', 'like', '%' . $this->search . '%')
-                  ->orWhere('ruangan', 'like', '%' . $this->search . '%')
-                  ->orWhere('pengawas_nama', 'like', '%' . $this->search . '%');
+                $q->where('nama', 'like', '%'.$this->search.'%')
+                    ->orWhere('ruangan', 'like', '%'.$this->search.'%')
+                    ->orWhere('pengawas_nama', 'like', '%'.$this->search.'%');
             });
         }
 
-        if (!empty($this->filterJenis)) {
+        if (! empty($this->filterJenis)) {
             $query->where('jenis', $this->filterJenis);
         }
 

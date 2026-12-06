@@ -6,33 +6,32 @@ use App\Models\Kelas;
 use App\Models\Siswa;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
-use Maatwebsite\Excel\Concerns\ToModel;
-use Maatwebsite\Excel\Concerns\WithHeadingRow;
-use Maatwebsite\Excel\Concerns\WithValidation;
-use Maatwebsite\Excel\Concerns\SkipsOnFailure;
+use Maatwebsite\Excel\Concerns\SkipsErrors;
 use Maatwebsite\Excel\Concerns\SkipsFailures;
 use Maatwebsite\Excel\Concerns\SkipsOnError;
-use Maatwebsite\Excel\Concerns\SkipsErrors;
-use Maatwebsite\Excel\Concerns\WithChunkReading;
+use Maatwebsite\Excel\Concerns\SkipsOnFailure;
+use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Concerns\WithBatchInserts;
-use Illuminate\Validation\Rule;
+use Maatwebsite\Excel\Concerns\WithChunkReading;
+use Maatwebsite\Excel\Concerns\WithHeadingRow;
+use Maatwebsite\Excel\Concerns\WithValidation;
 
-class SiswaImport implements ToModel, WithHeadingRow, WithValidation, SkipsOnFailure, SkipsOnError, WithChunkReading, WithBatchInserts
+class SiswaImport implements SkipsOnError, SkipsOnFailure, ToModel, WithBatchInserts, WithChunkReading, WithHeadingRow, WithValidation
 {
-    use SkipsFailures, SkipsErrors;
+    use SkipsErrors, SkipsFailures;
 
     public function model(array $row)
     {
         // Cari kelas_id berdasarkan tingkat dan nama_kelas
         $kelas = Kelas::where('tingkat', $row['tingkat'])
-                      ->where('nama_kelas', $row['nama_kelas'])
-                      ->first();
+            ->where('nama_kelas', $row['nama_kelas'])
+            ->first();
 
-        if (!$kelas) {
+        if (! $kelas) {
             return null; // Should be caught by validation, but just in case
         }
 
-        $email = $row['nisn'] . '@siswa.smartakademik.local';
+        $email = $row['nisn'].'@siswa.smartakademik.local';
         $user = User::firstOrCreate(
             ['email' => $email],
             [
@@ -44,10 +43,10 @@ class SiswaImport implements ToModel, WithHeadingRow, WithValidation, SkipsOnFai
         $user->assignRole('siswa');
 
         return new Siswa([
-            'nisn'     => $row['nisn'],
-            'nama'     => $row['nama'],
+            'nisn' => $row['nisn'],
+            'nama' => $row['nama'],
             'kelas_id' => $kelas->id,
-            'user_id'  => $user->id,
+            'user_id' => $user->id,
         ]);
     }
 

@@ -4,7 +4,9 @@ namespace App\Livewire\Siswa;
 
 use App\Models\Absensi;
 use App\Models\JadwalPelajaran;
+use App\Models\Mapel;
 use App\Models\NilaiFormatif;
+use App\Models\PengaturanAkademik;
 use Livewire\Component;
 
 class SiswaDashboard extends Component
@@ -14,7 +16,7 @@ class SiswaDashboard extends Component
     public function render()
     {
         $siswa = auth()->user()->siswa;
-        
+
         $jadwals = [];
         $absensis = [];
         $nilais = [];
@@ -30,23 +32,23 @@ class SiswaDashboard extends Component
                 ->first();
 
             if ($absCount && $absCount->total > 0) {
-                $attendanceRate = number_format(($absCount->hadir / $absCount->total) * 100, 1) . '%';
+                $attendanceRate = number_format(($absCount->hadir / $absCount->total) * 100, 1).'%';
             }
 
-            $kkm = (int) (\App\Models\PengaturanAkademik::value('kkm_default') ?? 75);
+            $kkm = (int) (PengaturanAkademik::value('kkm_default') ?? 75);
             $gradeStats = NilaiFormatif::where('siswa_id', $siswa->id)
-                ->selectRaw("COUNT(*) as total, AVG(nilai) as avg_nilai")
+                ->selectRaw('COUNT(*) as total, AVG(nilai) as avg_nilai')
                 ->first();
 
             if ($gradeStats && $gradeStats->total > 0) {
-                $val = round((float)$gradeStats->avg_nilai, 1);
-                $avgGrade = (string)$val;
+                $val = round((float) $gradeStats->avg_nilai, 1);
+                $avgGrade = (string) $val;
                 $gradeSubtext = $val >= $kkm ? "Memenuhi KKM ({$kkm})" : "Di bawah KKM ({$kkm})";
             }
 
             $totalMapelCount = JadwalPelajaran::where('kelas_id', $siswa->kelas_id)->distinct('mapel_id')->count('mapel_id');
             if ($totalMapelCount === 0) {
-                $totalMapelCount = \App\Models\Mapel::count();
+                $totalMapelCount = Mapel::count();
             }
 
             if ($this->activeTab === 'jadwal') {

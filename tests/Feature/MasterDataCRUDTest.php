@@ -2,14 +2,11 @@
 
 namespace Tests\Feature;
 
-use App\Livewire\Admin\SiswaManager;
 use App\Livewire\Admin\GuruManager;
 use App\Livewire\Admin\KelasManager;
 use App\Livewire\Admin\MapelManager;
-use App\Models\Guru;
+use App\Livewire\Admin\SiswaManager;
 use App\Models\Kelas;
-use App\Models\Mapel;
-use App\Models\Siswa;
 use App\Models\User;
 use Database\Seeders\RoleAndUserSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;

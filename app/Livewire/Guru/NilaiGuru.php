@@ -13,12 +13,15 @@ class NilaiGuru extends Component
     use AuthorizesRequests;
 
     public $kombinasiKelasMapel = []; // list of unique kelas & mapel pairs for the guru
+
     public $selectedKombinasi = ''; // Will hold "kelasId_mapelId"
-    
+
     public $jenis = 'tugas';
+
     public $tanggal = '';
-    
+
     public $siswas = [];
+
     public $nilaiData = []; // [siswa_id => nilai]
 
     public function mount()
@@ -30,7 +33,7 @@ class NilaiGuru extends Component
     public function loadKombinasi()
     {
         $guru = auth()->user()->guru;
-        if (!$guru) {
+        if (! $guru) {
             return;
         }
 
@@ -38,11 +41,11 @@ class NilaiGuru extends Component
         $jadwals = JadwalPelajaran::with(['kelas', 'mapel'])
             ->where('guru_id', $guru->id)
             ->get();
-            
+
         $kombinasi = [];
         foreach ($jadwals as $j) {
-            $key = $j->kelas_id . '_' . $j->mapel_id;
-            if (!isset($kombinasi[$key])) {
+            $key = $j->kelas_id.'_'.$j->mapel_id;
+            if (! isset($kombinasi[$key])) {
                 $kombinasi[$key] = [
                     'kelas_id' => $j->kelas_id,
                     'mapel_id' => $j->mapel_id,
@@ -51,12 +54,12 @@ class NilaiGuru extends Component
                 ];
             }
         }
-        
+
         // Sort by kelas nama
-        usort($kombinasi, function($a, $b) {
+        usort($kombinasi, function ($a, $b) {
             return strcmp($a['kelas_nama'], $b['kelas_nama']);
         });
-        
+
         $this->kombinasiKelasMapel = $kombinasi;
     }
 
@@ -64,12 +67,12 @@ class NilaiGuru extends Component
     {
         $this->loadSiswas();
     }
-    
+
     public function updatedJenis()
     {
         $this->loadSiswas();
     }
-    
+
     public function updatedTanggal()
     {
         $this->loadSiswas();
@@ -77,9 +80,10 @@ class NilaiGuru extends Component
 
     public function loadSiswas()
     {
-        if (!$this->selectedKombinasi || !$this->tanggal || !$this->jenis) {
+        if (! $this->selectedKombinasi || ! $this->tanggal || ! $this->jenis) {
             $this->siswas = [];
             $this->nilaiData = [];
+
             return;
         }
 
@@ -103,7 +107,7 @@ class NilaiGuru extends Component
         foreach ($this->siswas as $siswa) {
             if ($existing->has($siswa->id)) {
                 // Remove trailing zeros for display (e.g. 85.00 -> 85)
-                $this->nilaiData[$siswa->id] = (float)$existing[$siswa->id]->nilai;
+                $this->nilaiData[$siswa->id] = (float) $existing[$siswa->id]->nilai;
             } else {
                 $this->nilaiData[$siswa->id] = '';
             }
@@ -112,12 +116,12 @@ class NilaiGuru extends Component
 
     public function save()
     {
-        if (!$this->selectedKombinasi || !$this->tanggal || !$this->jenis) {
+        if (! $this->selectedKombinasi || ! $this->tanggal || ! $this->jenis) {
             return;
         }
-        
+
         $guru = auth()->user()->guru;
-        if (!$guru) {
+        if (! $guru) {
             return;
         }
 
@@ -130,13 +134,17 @@ class NilaiGuru extends Component
 
         foreach ($this->siswas as $siswa) {
             $nilaiStr = $this->nilaiData[$siswa->id] ?? '';
-            if (trim((string)$nilaiStr) === '') {
+            if (trim((string) $nilaiStr) === '') {
                 continue; // Skip empty values
             }
-            
+
             $nilai = floatval($nilaiStr);
-            if ($nilai < 0) $nilai = 0;
-            if ($nilai > 100) $nilai = 100;
+            if ($nilai < 0) {
+                $nilai = 0;
+            }
+            if ($nilai > 100) {
+                $nilai = 100;
+            }
 
             NilaiFormatif::updateOrCreate(
                 [

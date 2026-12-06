@@ -16,8 +16,11 @@ class RekapAbsensi extends Component
     use WithPagination;
 
     public $selectedKelas = '';
+
     public $startDate = '';
+
     public $endDate = '';
+
     public $search = '';
 
     public function mount()
@@ -42,11 +45,11 @@ class RekapAbsensi extends Component
     private function getBaseSiswaQuery(): Builder
     {
         return Siswa::with('kelas')
-            ->when(!empty($this->selectedKelas), fn($q) => $q->where('kelas_id', $this->selectedKelas))
-            ->when(!empty($this->search), function($q) {
-                $q->where(function($sub) {
-                    $sub->where('nama', 'like', '%' . $this->search . '%')
-                        ->orWhere('nisn', 'like', '%' . $this->search . '%');
+            ->when(! empty($this->selectedKelas), fn ($q) => $q->where('kelas_id', $this->selectedKelas))
+            ->when(! empty($this->search), function ($q) {
+                $q->where(function ($sub) {
+                    $sub->where('nama', 'like', '%'.$this->search.'%')
+                        ->orWhere('nisn', 'like', '%'.$this->search.'%');
                 });
             })
             ->orderBy('nama');
@@ -61,8 +64,8 @@ class RekapAbsensi extends Component
         $siswaIds = collect($siswas)->pluck('id');
 
         $absensiCounts = Absensi::whereIn('siswa_id', $siswaIds)
-            ->when(!empty($this->startDate), fn($q) => $q->where('tanggal', '>=', $this->startDate))
-            ->when(!empty($this->endDate), fn($q) => $q->where('tanggal', '<=', $this->endDate))
+            ->when(! empty($this->startDate), fn ($q) => $q->where('tanggal', '>=', $this->startDate))
+            ->when(! empty($this->endDate), fn ($q) => $q->where('tanggal', '<=', $this->endDate))
             ->select('siswa_id', 'status', DB::raw('count(*) as total'))
             ->groupBy('siswa_id', 'status')
             ->get()
@@ -72,9 +75,9 @@ class RekapAbsensi extends Component
         foreach ($siswas as $siswa) {
             $records = $absensiCounts->get($siswa->id, collect());
             $hadir = (int) ($records->firstWhere('status', 'hadir')->total ?? 0);
-            $izin  = (int) ($records->firstWhere('status', 'izin')->total ?? 0);
+            $izin = (int) ($records->firstWhere('status', 'izin')->total ?? 0);
             $sakit = (int) ($records->firstWhere('status', 'sakit')->total ?? 0);
-            $alfa  = (int) ($records->firstWhere('status', 'alfa')->total ?? 0);
+            $alfa = (int) ($records->firstWhere('status', 'alfa')->total ?? 0);
             $total = $hadir + $izin + $sakit + $alfa;
 
             $persentase = $total > 0 ? round(($hadir / $total) * 100, 1) : 0;
@@ -96,7 +99,7 @@ class RekapAbsensi extends Component
     {
         $siswas = $this->getBaseSiswaQuery()->get();
         $rekapData = $this->getRekapDataForSiswas($siswas);
-        $fileName = 'rekap-absensi-' . date('Ymd-His') . '.csv';
+        $fileName = 'rekap-absensi-'.date('Ymd-His').'.csv';
 
         return response()->streamDownload(function () use ($siswas, $rekapData) {
             $handle = fopen('php://output', 'w');
@@ -121,7 +124,7 @@ class RekapAbsensi extends Component
                     $stat['sakit'],
                     $stat['alfa'],
                     $stat['total'],
-                    $stat['persentase'] . '%',
+                    $stat['persentase'].'%',
                 ]);
             }
 
@@ -139,22 +142,22 @@ class RekapAbsensi extends Component
         $rekapData = $this->getRekapDataForSiswas($siswas->items());
 
         $summaryQuery = Absensi::query()
-            ->when(!empty($this->selectedKelas), function ($q) {
-                $q->whereHas('siswa', fn($sq) => $sq->where('kelas_id', $this->selectedKelas));
+            ->when(! empty($this->selectedKelas), function ($q) {
+                $q->whereHas('siswa', fn ($sq) => $sq->where('kelas_id', $this->selectedKelas));
             })
-            ->when(!empty($this->startDate), fn($q) => $q->where('tanggal', '>=', $this->startDate))
-            ->when(!empty($this->endDate), fn($q) => $q->where('tanggal', '<=', $this->endDate))
+            ->when(! empty($this->startDate), fn ($q) => $q->where('tanggal', '>=', $this->startDate))
+            ->when(! empty($this->endDate), fn ($q) => $q->where('tanggal', '<=', $this->endDate))
             ->select('status', DB::raw('count(*) as total'))
             ->groupBy('status')
             ->pluck('total', 'status');
 
         $hadirCount = (int) ($summaryQuery['hadir'] ?? 0);
-        $izinCount  = (int) ($summaryQuery['izin'] ?? 0);
+        $izinCount = (int) ($summaryQuery['izin'] ?? 0);
         $sakitCount = (int) ($summaryQuery['sakit'] ?? 0);
-        $alfaCount  = (int) ($summaryQuery['alfa'] ?? 0);
+        $alfaCount = (int) ($summaryQuery['alfa'] ?? 0);
         $totalCount = $hadirCount + $izinCount + $sakitCount + $alfaCount;
 
-        $tingkatHadir = $totalCount > 0 ? number_format(($hadirCount / $totalCount) * 100, 1) . '%' : '-';
+        $tingkatHadir = $totalCount > 0 ? number_format(($hadirCount / $totalCount) * 100, 1).'%' : '-';
 
         $summaryStats = [
             'tingkatHadir' => $tingkatHadir,

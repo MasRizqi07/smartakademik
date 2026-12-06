@@ -14,18 +14,28 @@ class JadwalManager extends Component
     use WithPagination;
 
     public $search = '';
+
     public $selectedHari = '';
+
     public $selectedKelas = '';
 
     // CRUD State
     public $isFormOpen = false;
+
     public $jadwalId = null;
+
     public $hari = 'Senin';
+
     public $jam_ke = 1;
+
     public $waktu_mulai = '07:00';
+
     public $waktu_selesai = '08:30';
+
     public $kelas_id = '';
+
     public $mapel_id = '';
+
     public $guru_id = '';
 
     protected $rules = [
@@ -90,12 +100,13 @@ class JadwalManager extends Component
         $conflictGuru = JadwalPelajaran::where('hari', $this->hari)
             ->where('jam_ke', $this->jam_ke)
             ->where('guru_id', $this->guru_id)
-            ->when($this->jadwalId, fn($q) => $q->where('id', '!=', $this->jadwalId))
+            ->when($this->jadwalId, fn ($q) => $q->where('id', '!=', $this->jadwalId))
             ->with('kelas')
             ->first();
 
         if ($conflictGuru) {
             $this->addError('guru_id', "Bentrok Jadwal Guru! Guru ini sudah terjadwal mengajar di kelas {$conflictGuru->kelas->nama_kelas} pada {$this->hari} jam ke-{$this->jam_ke}.");
+
             return;
         }
 
@@ -103,12 +114,13 @@ class JadwalManager extends Component
         $conflictKelas = JadwalPelajaran::where('hari', $this->hari)
             ->where('jam_ke', $this->jam_ke)
             ->where('kelas_id', $this->kelas_id)
-            ->when($this->jadwalId, fn($q) => $q->where('id', '!=', $this->jadwalId))
+            ->when($this->jadwalId, fn ($q) => $q->where('id', '!=', $this->jadwalId))
             ->with('mapel')
             ->first();
 
         if ($conflictKelas) {
             $this->addError('kelas_id', "Bentrok Jadwal Kelas! Kelas ini sudah memiliki jadwal mata pelajaran {$conflictKelas->mapel->nama_mapel} pada {$this->hari} jam ke-{$this->jam_ke}.");
+
             return;
         }
 
@@ -153,6 +165,7 @@ class JadwalManager extends Component
     private function isOwnScheduleOnly(): bool
     {
         $user = auth()->user();
+
         return $user && $user->hasRole('guru') && ! $user->hasAnyRole(['admin_tu', 'waka_kurikulum']);
     }
 
@@ -169,23 +182,23 @@ class JadwalManager extends Component
             $query->where('guru_id', $ownGuruId);
         }
 
-        if (!empty($this->search)) {
-            $query->where(function($q) {
-                $q->whereHas('guru', function($g) {
-                    $g->where('nama', 'like', '%' . $this->search . '%');
-                })->orWhereHas('mapel', function($m) {
-                    $m->where('nama_mapel', 'like', '%' . $this->search . '%');
-                })->orWhereHas('kelas', function($k) {
-                    $k->where('nama_kelas', 'like', '%' . $this->search . '%');
+        if (! empty($this->search)) {
+            $query->where(function ($q) {
+                $q->whereHas('guru', function ($g) {
+                    $g->where('nama', 'like', '%'.$this->search.'%');
+                })->orWhereHas('mapel', function ($m) {
+                    $m->where('nama_mapel', 'like', '%'.$this->search.'%');
+                })->orWhereHas('kelas', function ($k) {
+                    $k->where('nama_kelas', 'like', '%'.$this->search.'%');
                 });
             });
         }
 
-        if (!empty($this->selectedHari)) {
+        if (! empty($this->selectedHari)) {
             $query->where('hari', $this->selectedHari);
         }
 
-        if (!empty($this->selectedKelas)) {
+        if (! empty($this->selectedKelas)) {
             $query->where('kelas_id', $this->selectedKelas);
         }
 

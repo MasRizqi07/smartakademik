@@ -7,25 +7,40 @@ use Livewire\Component;
 class PrestasiGaleri extends Component
 {
     public $search = '';
+
     public $category = 'Semua';
+
     public $selectedYear = '2026/2027';
 
     public $isModalOpen = false;
+
     public $modalTitle = '';
+
     public $modalStudent = '';
+
     public $modalCategory = '';
+
     public $modalLevel = '';
+
     public $modalDate = '';
+
     public $modalDesc = '';
 
     // Add Achievement Modal state
     public $isAddOpen = false;
+
     public $newNamaSiswa = '';
+
     public $newKelas = '';
+
     public $newJudul = '';
+
     public $newKategori = 'Akademik';
+
     public $newTingkat = 'Nasional';
+
     public $newTanggal = '';
+
     public $newDeskripsi = '';
 
     public $achievements = [
@@ -94,7 +109,7 @@ class PrestasiGaleri extends Component
             'tanggal' => '15 Jul 2026',
             'deskripsi' => 'Kreasi kaligrafi kontemporer terbaik pada Porseni MA tingkat Kabupaten Jombang.',
             'featured' => false,
-        ]
+        ],
     ];
 
     public function openDetail($id)
@@ -102,7 +117,7 @@ class PrestasiGaleri extends Component
         $item = collect($this->achievements)->firstWhere('id', $id);
         if ($item) {
             $this->modalTitle = $item['judul'];
-            $this->modalStudent = $item['siswa'] . ' (' . $item['kelas'] . ')';
+            $this->modalStudent = $item['siswa'].' ('.$item['kelas'].')';
             $this->modalCategory = $item['kategori'];
             $this->modalLevel = $item['tingkat'];
             $this->modalDate = $item['tanggal'];
@@ -157,7 +172,7 @@ class PrestasiGaleri extends Component
             $filtered = $filtered->where('kategori', $this->category);
         }
 
-        if (!empty($this->search)) {
+        if (! empty($this->search)) {
             $query = strtolower($this->search);
             $filtered = $filtered->filter(function ($item) use ($query) {
                 return str_contains(strtolower($item['judul']), $query) ||

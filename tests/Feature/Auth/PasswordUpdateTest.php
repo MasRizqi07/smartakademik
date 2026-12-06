@@ -20,15 +20,15 @@ class PasswordUpdateTest extends TestCase
 
         $component = Volt::test('profile.update-password-form')
             ->set('current_password', 'password')
-            ->set('password', 'new-password')
-            ->set('password_confirmation', 'new-password')
+            ->set('password', 'NewPassword123')
+            ->set('password_confirmation', 'NewPassword123')
             ->call('updatePassword');
 
         $component
             ->assertHasNoErrors()
             ->assertNoRedirect();
 
-        $this->assertTrue(Hash::check('new-password', $user->refresh()->password));
+        $this->assertTrue(Hash::check('NewPassword123', $user->refresh()->password));
     }
 
     public function test_correct_password_must_be_provided_to_update_password(): void
@@ -39,12 +39,33 @@ class PasswordUpdateTest extends TestCase
 
         $component = Volt::test('profile.update-password-form')
             ->set('current_password', 'wrong-password')
-            ->set('password', 'new-password')
-            ->set('password_confirmation', 'new-password')
+            ->set('password', 'NewPassword123')
+            ->set('password_confirmation', 'NewPassword123')
             ->call('updatePassword');
 
         $component
             ->assertHasErrors(['current_password'])
             ->assertNoRedirect();
+    }
+
+    public function test_weak_password_without_numbers_or_letters_is_rejected(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user);
+
+        Volt::test('profile.update-password-form')
+            ->set('current_password', 'password')
+            ->set('password', 'onlyletters')
+            ->set('password_confirmation', 'onlyletters')
+            ->call('updatePassword')
+            ->assertHasErrors(['password']);
+
+        Volt::test('profile.update-password-form')
+            ->set('current_password', 'password')
+            ->set('password', '12345678')
+            ->set('password_confirmation', '12345678')
+            ->call('updatePassword')
+            ->assertHasErrors(['password']);
     }
 }

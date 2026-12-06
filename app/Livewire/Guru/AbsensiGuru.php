@@ -16,20 +16,26 @@ class AbsensiGuru extends Component
     private const STATUSES = ['hadir', 'izin', 'sakit', 'alfa'];
 
     public $jadwals = [];
+
     public $selectedJadwalId = null;
+
     public $siswas = [];
 
     #[Locked]
     public $tanggal = '';
-    
+
     // absensiData: [siswa_id => status]
     public $absensiData = [];
+
     public $keteranganData = [];
 
     // Note Modal
     public $activeSiswaId = null;
+
     public $activeSiswaName = '';
+
     public $noteText = '';
+
     public $isNoteModalOpen = false;
 
     private function jadwalOrFail(): JadwalPelajaran
@@ -38,6 +44,7 @@ class AbsensiGuru extends Component
         abort_unless($this->tanggal === today()->toDateString(), 422, 'Tanggal presensi hanya boleh hari ini. Muat ulang halaman.');
         $jadwal = JadwalPelajaran::findOrFail($this->selectedJadwalId);
         $this->authorize('create', [Absensi::class, $jadwal]);   // unconditional
+
         return $jadwal;
     }
 
@@ -45,6 +52,7 @@ class AbsensiGuru extends Component
     {
         $siswa = Siswa::where('id', $siswaId)->where('kelas_id', $jadwal->kelas_id)->first();
         abort_unless($siswa, 404);
+
         return $siswa;
     }
 
@@ -61,8 +69,9 @@ class AbsensiGuru extends Component
     public function loadJadwals()
     {
         $guru = auth()->user()->guru;
-        if (!$guru) {
+        if (! $guru) {
             $this->jadwals = collect();
+
             return;
         }
 
@@ -70,8 +79,8 @@ class AbsensiGuru extends Component
             ->where('guru_id', $guru->id)
             ->orderBy('jam_ke')
             ->get();
-            
-        if ($this->jadwals->isNotEmpty() && !$this->selectedJadwalId) {
+
+        if ($this->jadwals->isNotEmpty() && ! $this->selectedJadwalId) {
             $this->selectedJadwalId = $this->jadwals->first()->id;
             $this->loadSiswas();
         }
@@ -168,10 +177,11 @@ class AbsensiGuru extends Component
 
     public function loadSiswas()
     {
-        if (!$this->selectedJadwalId || !$this->tanggal) {
+        if (! $this->selectedJadwalId || ! $this->tanggal) {
             $this->siswas = [];
             $this->absensiData = [];
             $this->keteranganData = [];
+
             return;
         }
 
@@ -207,6 +217,7 @@ class AbsensiGuru extends Component
         foreach ($allSiswaIds as $siswaId) {
             if (empty($this->absensiData[$siswaId])) {
                 session()->flash('error', 'Semua siswa wajib ditandai status kehadirannya sebelum menyimpan!');
+
                 return;
             }
 
@@ -221,7 +232,7 @@ class AbsensiGuru extends Component
 
         foreach ($allSiswaIds as $siswaId) {
             $status = $this->absensiData[$siswaId];
-            
+
             $record = Absensi::where('siswa_id', $siswaId)
                 ->where('jadwal_id', $jadwal->id)
                 ->whereDate('tanggal', $this->tanggal)
@@ -250,10 +261,10 @@ class AbsensiGuru extends Component
 
     public function render()
     {
-        $hadirCount = collect($this->absensiData)->filter(fn($s) => $s === 'hadir')->count();
-        $izinCount  = collect($this->absensiData)->filter(fn($s) => $s === 'izin')->count();
-        $sakitCount = collect($this->absensiData)->filter(fn($s) => $s === 'sakit')->count();
-        $alfaCount  = collect($this->absensiData)->filter(fn($s) => $s === 'alfa')->count();
+        $hadirCount = collect($this->absensiData)->filter(fn ($s) => $s === 'hadir')->count();
+        $izinCount = collect($this->absensiData)->filter(fn ($s) => $s === 'izin')->count();
+        $sakitCount = collect($this->absensiData)->filter(fn ($s) => $s === 'sakit')->count();
+        $alfaCount = collect($this->absensiData)->filter(fn ($s) => $s === 'alfa')->count();
 
         return view('livewire.guru.absensi-guru', [
             'hadirCount' => $hadirCount,

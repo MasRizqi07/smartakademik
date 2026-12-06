@@ -14,17 +14,24 @@ class SiswaManager extends Component
     use WithPagination;
 
     public $search = '';
+
     public $filterKelas = '';
+
     public $filterStatus = '';
-    
+
     public $isFormOpen = false;
+
     public $siswaId = null;
-    
+
     // Form fields
     public $nisn = '';
+
     public $nama = '';
+
     public $kelas_id = '';
+
     public $create_user_account = false;
+
     public $email = '';
 
     protected $rules = [
@@ -68,13 +75,13 @@ class SiswaManager extends Component
     public function store()
     {
         $rules = $this->rules;
-        if (!$this->siswaId && $this->create_user_account) {
+        if (! $this->siswaId && $this->create_user_account) {
             $rules['email'] = 'required|email|unique:users,email';
         }
         $this->validate($rules);
 
         $userId = null;
-        if (!$this->siswaId && $this->create_user_account) {
+        if (! $this->siswaId && $this->create_user_account) {
             $user = User::create([
                 'name' => $this->nama,
                 'email' => $this->email,
@@ -104,10 +111,11 @@ class SiswaManager extends Component
         $siswa = Siswa::findOrFail($id);
         if ($siswa->user_id) {
             session()->flash('message', 'Siswa sudah memiliki akun portal.');
+
             return;
         }
 
-        $email = $siswa->nisn . '@siswa.smartakademik.local';
+        $email = $siswa->nisn.'@siswa.smartakademik.local';
         $user = User::firstOrCreate(
             ['email' => $email],
             [
@@ -127,7 +135,7 @@ class SiswaManager extends Component
         $unprovisioned = Siswa::whereNull('user_id')->get();
         $count = 0;
         foreach ($unprovisioned as $siswa) {
-            $email = $siswa->nisn . '@siswa.smartakademik.local';
+            $email = $siswa->nisn.'@siswa.smartakademik.local';
             $user = User::firstOrCreate(
                 ['email' => $email],
                 [
@@ -165,11 +173,11 @@ class SiswaManager extends Component
     public function render()
     {
         $query = Siswa::with(['kelas', 'user']);
-        
+
         if ($this->search) {
             $query->where(function ($q) {
-                $q->where('nama', 'like', '%' . $this->search . '%')
-                  ->orWhere('nisn', 'like', '%' . $this->search . '%');
+                $q->where('nama', 'like', '%'.$this->search.'%')
+                    ->orWhere('nisn', 'like', '%'.$this->search.'%');
             });
         }
 

@@ -16,9 +16,13 @@ class ImportExcel extends Component
     use WithFileUploads;
 
     public $type = 'siswa'; // 'siswa', 'guru', 'kelas', 'mapel'
+
     public $file;
+
     public $failures = [];
+
     public $successCount = 0;
+
     public $isImporting = false;
 
     public function rules()
@@ -36,10 +40,10 @@ class ImportExcel extends Component
             'Content-Type' => 'text/csv',
             'Content-Disposition' => "attachment; filename=\"{$filename}\"",
         ];
-        
+
         $type = $this->type;
 
-        $callback = function() use ($type) {
+        $callback = function () use ($type) {
             $file = fopen('php://output', 'w');
             if ($type === 'guru') {
                 fputcsv($file, ['nip_nuptk', 'nama', 'email']);
@@ -76,7 +80,7 @@ class ImportExcel extends Component
             };
 
             Excel::import($importer, $this->file);
-            
+
             $rawFailures = $importer->failures();
             $this->failures = collect($rawFailures)->map(function ($failure) {
                 return [
@@ -86,15 +90,15 @@ class ImportExcel extends Component
                     'values' => $failure->values(),
                 ];
             })->toArray();
-            
+
             if (count($this->failures) > 0) {
-                session()->flash('warning', 'Import selesai dengan beberapa error pada baris tertentu (' . count($this->failures) . ' baris bermasalah).');
+                session()->flash('warning', 'Import selesai dengan beberapa error pada baris tertentu ('.count($this->failures).' baris bermasalah).');
             } else {
-                session()->flash('message', 'Semua data ' . strtoupper($this->type) . ' berhasil diimport!');
+                session()->flash('message', 'Semua data '.strtoupper($this->type).' berhasil diimport!');
             }
-            
+
         } catch (\Exception $e) {
-            session()->flash('error', 'Terjadi kesalahan sistem: ' . $e->getMessage());
+            session()->flash('error', 'Terjadi kesalahan sistem: '.$e->getMessage());
         }
 
         $this->isImporting = false;
@@ -106,4 +110,3 @@ class ImportExcel extends Component
         return view('livewire.admin.import-excel')->layout('layouts.app', ['header' => 'Import Data Massal']);
     }
 }
-

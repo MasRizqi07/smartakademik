@@ -7,17 +7,23 @@ use Livewire\Component;
 class KontakSupport extends Component
 {
     public $nama = '';
+
     public $emailOrId = '';
+
     public $kategori = 'login';
+
     public $pesan = '';
 
     public $ticketSearch = '';
+
     public $searchResult = null;
+
     public $submittedTicketId = null;
 
     public $chatMessages = [
         ['sender' => 'agent', 'time' => '10:00', 'text' => 'Halo! Ada kendala operasional portal yang bisa kami bantu?'],
     ];
+
     public $chatInput = '';
 
     public function submitTicket()
@@ -29,7 +35,7 @@ class KontakSupport extends Component
             'pesan' => 'required|string|min:5',
         ]);
 
-        $this->submittedTicketId = 'TK-' . rand(1000, 9999);
+        $this->submittedTicketId = 'TK-'.rand(1000, 9999);
         session()->flash('ticket_success', "Tiket bantuan berhasil dibuat dengan nomor referensi #{$this->submittedTicketId}. Tim IT akan merespons dalam 15-30 menit.");
 
         $this->nama = '';
@@ -41,6 +47,7 @@ class KontakSupport extends Component
     {
         if (empty($this->ticketSearch)) {
             $this->searchResult = null;
+
             return;
         }
 
@@ -51,13 +58,15 @@ class KontakSupport extends Component
             'priority' => 'Tinggi (High)',
             'updated_at' => '10 Menit yang lalu',
             'technician' => 'Rizki - IT Support Unit',
-            'note' => 'Permintaan perbaikan hak akses kelas sedang diverifikasi oleh Tim Kurikulum.'
+            'note' => 'Permintaan perbaikan hak akses kelas sedang diverifikasi oleh Tim Kurikulum.',
         ];
     }
 
     public function sendChat()
     {
-        if (trim($this->chatInput) === '') return;
+        if (trim($this->chatInput) === '') {
+            return;
+        }
 
         $this->chatMessages[] = [
             'sender' => 'user',

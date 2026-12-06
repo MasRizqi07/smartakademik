@@ -18,8 +18,11 @@ class JadwalCRUDTest extends TestCase
     use RefreshDatabase;
 
     protected $adminUser;
+
     protected $guru;
+
     protected $kelas;
+
     protected $mapel;
 
     protected function setUp(): void
@@ -27,7 +30,7 @@ class JadwalCRUDTest extends TestCase
         parent::setUp();
         $this->seed(RoleAndUserSeeder::class);
         $this->adminUser = User::where('email', 'admin@smartakademik.test')->first();
-        
+
         $this->guru = Guru::create(['nip_nuptk' => 'G001', 'nama' => 'Guru A']);
         $this->kelas = Kelas::create(['tingkat' => 'X', 'nama_kelas' => 'X-A']);
         $this->mapel = Mapel::create(['kode_mapel' => 'M001', 'nama_mapel' => 'Mapel A']);
@@ -68,11 +71,11 @@ class JadwalCRUDTest extends TestCase
             'waktu_mulai' => '07:00',
             'waktu_selesai' => '08:30',
         ]);
-        
+
         $this->assertEquals(1, JadwalPelajaran::where('guru_id', $this->guru->id)->count()); // Ensure it was created
 
         $kelasB = Kelas::create(['tingkat' => 'X', 'nama_kelas' => 'X-B']);
-        
+
         $livewire = Livewire::actingAs($this->adminUser)
             ->test(WakaJadwalManager::class)
             ->set('kelas_id', $kelasB->id)
@@ -83,16 +86,16 @@ class JadwalCRUDTest extends TestCase
             ->set('waktu_mulai', '07:00')
             ->set('waktu_selesai', '08:30')
             ->call('store');
-            
+
         $livewire->assertHasErrors(['guru_id']);
-            
+
         $this->assertEquals(1, JadwalPelajaran::where('guru_id', $this->guru->id)->count());
     }
 
     public function test_guru_cannot_mutate_jadwal_on_waka_jadwal_manager()
     {
         $guruUser = User::where('email', 'guru@smartakademik.test')->first();
-        
+
         $existingJadwal = JadwalPelajaran::create([
             'kelas_id' => $this->kelas->id,
             'mapel_id' => $this->mapel->id,
@@ -306,7 +309,7 @@ class JadwalCRUDTest extends TestCase
             ->test(WakaJadwalManager::class)
             ->assertViewHas('totalJadwal', 0)
             ->assertViewHas('totalGuruMengajar', 0)
-            ->assertViewHas('jadwals', fn($jadwals) => $jadwals->count() === 0)
+            ->assertViewHas('jadwals', fn ($jadwals) => $jadwals->count() === 0)
             ->assertDontSee($this->mapel->nama_mapel);
     }
 

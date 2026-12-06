@@ -15,21 +15,27 @@ class UserRoleManager extends Component
     use WithPagination;
 
     public string $search = '';
+
     public string $filterRole = '';
 
     // Modal Create / Edit
     public bool $isModalOpen = false;
+
     public ?int $userId = null;
+
     public string $name = '';
+
     public string $email = '';
+
     public string $role = 'guru';
+
     public string $password = '';
 
     public function rules(): array
     {
         return [
             'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255|unique:users,email,' . $this->userId,
+            'email' => 'required|email|max:255|unique:users,email,'.$this->userId,
             'role' => 'required|string',
             'password' => $this->userId ? 'nullable|min:6' : 'required|min:6',
         ];
@@ -61,7 +67,7 @@ class UserRoleManager extends Component
             $user = User::findOrFail($this->userId);
             $user->name = $this->name;
             $user->email = $this->email;
-            if (!empty($this->password)) {
+            if (! empty($this->password)) {
                 $user->password = Hash::make($this->password);
             }
             $user->save();
@@ -87,6 +93,7 @@ class UserRoleManager extends Component
     {
         if ($id === auth()->id()) {
             session()->flash('error', 'Anda tidak dapat menghapus akun Anda sendiri.');
+
             return;
         }
 
@@ -102,12 +109,12 @@ class UserRoleManager extends Component
         $roles = Role::all();
 
         $users = User::with('roles')
-            ->when(!empty($this->search), function ($q) {
-                $q->where('name', 'like', '%' . $this->search . '%')
-                  ->orWhere('email', 'like', '%' . $this->search . '%');
+            ->when(! empty($this->search), function ($q) {
+                $q->where('name', 'like', '%'.$this->search.'%')
+                    ->orWhere('email', 'like', '%'.$this->search.'%');
             })
-            ->when(!empty($this->filterRole), function ($q) {
-                $q->whereHas('roles', fn($r) => $r->where('name', $this->filterRole));
+            ->when(! empty($this->filterRole), function ($q) {
+                $q->whereHas('roles', fn ($r) => $r->where('name', $this->filterRole));
             })
             ->orderBy('id', 'desc')
             ->paginate(10);

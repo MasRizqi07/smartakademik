@@ -12,12 +12,15 @@ class KelasManager extends Component
     use WithPagination;
 
     public $search = '';
-    
+
     public $isFormOpen = false;
+
     public $kelasId = null;
-    
+
     public $nama_kelas = '';
+
     public $tingkat = '';
+
     public $wali_kelas_id = '';
 
     protected $rules = [
@@ -84,10 +87,10 @@ class KelasManager extends Component
     public function render()
     {
         $query = Kelas::with('waliKelas');
-        
+
         if ($this->search) {
-            $query->where('nama_kelas', 'like', '%' . $this->search . '%')
-                  ->orWhere('tingkat', 'like', '%' . $this->search . '%');
+            $query->where('nama_kelas', 'like', '%'.$this->search.'%')
+                ->orWhere('tingkat', 'like', '%'.$this->search.'%');
         }
 
         return view('livewire.admin.kelas-manager', [

@@ -6,8 +6,11 @@ use App\Models\Absensi;
 use App\Models\NilaiFormatif;
 use App\Policies\AbsensiPolicy;
 use App\Policies\NilaiFormatifPolicy;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -24,6 +27,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Model::preventLazyLoading(! $this->app->isProduction());
+
+        Password::defaults(fn () => Password::min(8)->letters()->numbers());
+
+        if ($this->app->isProduction()) {
+            URL::forceScheme('https');
+        }
+
         Gate::policy(Absensi::class, AbsensiPolicy::class);
         Gate::policy(NilaiFormatif::class, NilaiFormatifPolicy::class);
     }

@@ -11,14 +11,14 @@ class EnsurePasswordIsChanged
     /**
      * Handle an incoming request.
      *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     * @param  Closure(Request): (Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
     {
         $user = $request->user();
 
         if ($user && $user->must_change_password) {
-            if (!$request->routeIs('profile', 'logout') && !$request->is('livewire/*')) {
+            if (! $request->routeIs('profile', 'logout') && ! $request->is('livewire/*')) {
                 return redirect()->route('profile');
             }
         }

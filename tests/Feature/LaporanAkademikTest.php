@@ -21,8 +21,11 @@ class LaporanAkademikTest extends TestCase
     use RefreshDatabase;
 
     protected User $wakaUser;
+
     protected User $adminUser;
+
     protected User $guruUser;
+
     protected User $siswaUser;
 
     protected function setUp(): void
@@ -122,7 +125,7 @@ class LaporanAkademikTest extends TestCase
         $queries = DB::getQueryLog();
         // With 10+ classes, N+1 query loops would execute 60+ queries.
         // The aggregated batch approach must execute in <= 10 constant queries.
-        $this->assertLessThanOrEqual(10, count($queries), "Query count is " . count($queries) . ", which should be constant.");
+        $this->assertLessThanOrEqual(10, count($queries), 'Query count is '.count($queries).', which should be constant.');
     }
 
     public function test_laporan_akademik_reports_truthful_aggregates_without_mock_fallbacks()
@@ -142,8 +145,8 @@ class LaporanAkademikTest extends TestCase
         $reports = $test->viewData('classReports');
         $this->assertNotEmpty($reports);
         foreach ($reports as $rep) {
-            $this->assertNull($rep['rate_hadir'], "Rate hadir should be null when no records exist, not fake 96.5%");
-            $this->assertNull($rep['avg_nilai'], "Avg nilai should be null when no records exist, not fake 82.5");
+            $this->assertNull($rep['rate_hadir'], 'Rate hadir should be null when no records exist, not fake 96.5%');
+            $this->assertNull($rep['avg_nilai'], 'Avg nilai should be null when no records exist, not fake 82.5');
             $this->assertEquals('Belum Ada Data', $rep['status_ketuntasan']);
         }
     }
@@ -217,7 +220,7 @@ class LaporanAkademikTest extends TestCase
 
     public function test_laporan_akademik_can_export_csv()
     {
-        $component = new LaporanAkademik();
+        $component = new LaporanAkademik;
         $this->actingAs($this->wakaUser);
 
         $response = $component->exportCsv();

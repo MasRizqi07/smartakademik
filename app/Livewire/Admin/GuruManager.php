@@ -13,14 +13,18 @@ class GuruManager extends Component
     use WithPagination;
 
     public $search = '';
-    
+
     public $isFormOpen = false;
+
     public $guruId = null;
-    
+
     // Form fields
     public $nip_nuptk = '';
+
     public $nama = '';
+
     public $create_user_account = false;
+
     public $email = '';
 
     protected $rules = [
@@ -52,13 +56,13 @@ class GuruManager extends Component
     public function store()
     {
         $rules = $this->rules;
-        if (!$this->guruId && $this->create_user_account) {
+        if (! $this->guruId && $this->create_user_account) {
             $rules['email'] = 'required|email|unique:users,email';
         }
         $this->validate($rules);
 
         $userId = null;
-        if (!$this->guruId && $this->create_user_account) {
+        if (! $this->guruId && $this->create_user_account) {
             $user = User::create([
                 'name' => $this->nama,
                 'email' => $this->email,
@@ -102,10 +106,10 @@ class GuruManager extends Component
     public function render()
     {
         $query = Guru::with('user');
-        
+
         if ($this->search) {
-            $query->where('nama', 'like', '%' . $this->search . '%')
-                  ->orWhere('nip_nuptk', 'like', '%' . $this->search . '%');
+            $query->where('nama', 'like', '%'.$this->search.'%')
+                ->orWhere('nip_nuptk', 'like', '%'.$this->search.'%');
         }
 
         return view('livewire.admin.guru-manager', [

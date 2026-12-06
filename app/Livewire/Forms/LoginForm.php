@@ -37,12 +37,12 @@ class LoginForm extends Form
         $emailToAttempt = $loginIdentifier;
 
         // Check if user entered NIP
-        $guru = Guru::where('nip_nuptk', $loginIdentifier)->first();
+        $guru = Guru::with('user')->where('nip_nuptk', $loginIdentifier)->first();
         if ($guru && $guru->user) {
             $emailToAttempt = $guru->user->email;
         } else {
             // Check if user entered NISN
-            $siswa = Siswa::where('nisn', $loginIdentifier)->first();
+            $siswa = Siswa::with('user')->where('nisn', $loginIdentifier)->first();
             if ($siswa && $siswa->user) {
                 $emailToAttempt = $siswa->user->email;
             }

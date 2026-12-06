@@ -11,18 +11,20 @@ class MapelManager extends Component
     use WithPagination;
 
     public $search = '';
-    
+
     public $isFormOpen = false;
+
     public $mapelId = null;
-    
+
     // Form fields
     public $kode_mapel = '';
+
     public $nama_mapel = '';
 
     protected function rules()
     {
         return [
-            'kode_mapel' => 'required|string|max:20|unique:mapel,kode_mapel,' . $this->mapelId,
+            'kode_mapel' => 'required|string|max:20|unique:mapel,kode_mapel,'.$this->mapelId,
             'nama_mapel' => 'required|string|max:100',
         ];
     }
@@ -82,10 +84,10 @@ class MapelManager extends Component
     public function render()
     {
         $query = Mapel::query();
-        
+
         if ($this->search) {
-            $query->where('nama_mapel', 'like', '%' . $this->search . '%')
-                  ->orWhere('kode_mapel', 'like', '%' . $this->search . '%');
+            $query->where('nama_mapel', 'like', '%'.$this->search.'%')
+                ->orWhere('kode_mapel', 'like', '%'.$this->search.'%');
         }
 
         return view('livewire.admin.mapel-manager', [

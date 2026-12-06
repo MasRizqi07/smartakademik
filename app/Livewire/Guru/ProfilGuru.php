@@ -9,18 +9,24 @@ use Livewire\Component;
 class ProfilGuru extends Component
 {
     public $guru;
+
     public $nama;
+
     public $nip;
+
     public $email;
+
     public $phone = '+62 812-3456-7890';
+
     public $golongan = 'PNS Gol. IV/a';
+
     public $isEditOpen = false;
 
     public function mount()
     {
         $user = auth()->user();
         $this->guru = Guru::where('user_id', $user->id)->first() ?? Guru::first();
-        
+
         if ($this->guru) {
             $this->nama = $this->guru->nama;
             $this->nip = $this->guru->nip_nuptk;
@@ -60,7 +66,7 @@ class ProfilGuru extends Component
 
     public function render()
     {
-        $jadwals = $this->guru 
+        $jadwals = $this->guru
             ? JadwalPelajaran::with(['kelas', 'mapel'])->where('guru_id', $this->guru->id)->get()
             : collect([]);
 

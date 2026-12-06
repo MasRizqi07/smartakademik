@@ -7,14 +7,20 @@ use Livewire\Component;
 class KalenderAkademik extends Component
 {
     public $activeSemester = 'Ganjil';
+
     public $activeYear = '2026/2027';
+
     public $selectedCategory = 'Semua';
 
     // Add Event Modal
     public $isAddOpen = false;
+
     public $eventTitle = '';
+
     public $eventDate = '';
+
     public $eventCategory = 'Kegiatan'; // Ujian, Libur, Kegiatan, Rapat
+
     public $eventDesc = '';
 
     public $events = [
@@ -52,7 +58,7 @@ class KalenderAkademik extends Component
             'eventCategory' => 'required',
         ]);
 
-        $color = match($this->eventCategory) {
+        $color = match ($this->eventCategory) {
             'Ujian' => 'status-sakit',
             'Libur' => 'status-alfa',
             'Kegiatan' => 'status-izin',
