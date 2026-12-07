@@ -154,6 +154,28 @@ erDiagram
         enum status "Terjadwal, Persiapan"
     }
 
+    PRESTASI_SISWA {
+        bigint id PK
+        string judul
+        string nama_siswa
+        string kelas_nama
+        string kategori
+        string tingkat
+        date tanggal
+        text deskripsi
+    }
+
+    SUPPORT_TICKETS {
+        bigint id PK
+        string ticket_code UK
+        string nama
+        string email_or_id
+        string kategori
+        text pesan
+        string status
+        string ip_address
+    }
+
     AUDIT_LOGS {
         bigint id PK
         bigint user_id FK
@@ -251,7 +273,7 @@ $absensiStats = Absensi::join('siswa', 'absensi.siswa_id', '=', 'siswa.id')
     ->get()
     ->keyBy('kelas_id');
 ```
-Dengan pola ini, jumlah query ke database tetap konstan berjumlah 3 query terlepas dari apakah madrasah memiliki 5 kelas atau 50 kelas.
+Dengan pola ini, jumlah query ke database tetap konstan terlepas dari apakah madrasah memiliki 5 kelas atau 50 kelas (mencakup rekap rombel, tren kehadiran 6 minggu, daftar perlu perhatian, dan capaian per mata pelajaran dalam sekali muat). Selain itu, [app/Livewire/Waka/RekapAbsensi.php](../app/Livewire/Waka/RekapAbsensi.php) mendukung tampilan **Matriks Bulanan (1–31)** via kueri bulanan terbatch tunggal (`absensi` per siswa per tanggal), dan popover lonceng agenda `upcomingEvents` pada layout menggunakan Livewire `#[Computed]` lazy (0 query SQL saat halaman dimuat normal).
 
 ### Efisiensi Streaming Ekspor CSV
 Ekspor rekapitulasi absensi dan analitik akademik tidak menumpuk seluruh baris dalam memory PHP (mencegah `Fatal error: Allowed memory size exhausted`). Sistem menggunakan `response()->stream()` yang langsung menulis baris demi baris ke stream output dengan menambahkan `UTF-8 BOM` (`\xEF\xBB\xBF`) agar file CSV terbuka rapi tanpa korupsi karakter di Microsoft Excel.
@@ -280,12 +302,17 @@ Ekspor rekapitulasi absensi dan analitik akademik tidak menumpuk seluruh baris d
 | `App\Livewire\Admin` | `ImportExcel` | Bulk import multi-sheet Excel | `admin_tu` |
 | `App\Livewire\Admin` | `UserRoleManager` | Manajemen user dan role Spatie | `admin_tu` |
 | `App\Livewire\Admin` | `PengaturanManager` | Konfigurasi semester & KBM | `admin_tu` |
-| `App\Livewire\Admin` | `EventUjianManager` | Kalender jadwal agenda ujian | `admin_tu`, `waka_kurikulum` |
-| `App\Livewire\Waka` | `JadwalManager` | Penyusunan jadwal & deteksi bentrok | `admin_tu`, `waka_kurikulum`, `guru` (scoped) |
-| `App\Livewire\Waka` | `LaporanAkademik` | Analitik performa kelas & KKM | `admin_tu`, `waka_kurikulum` |
-| `App\Livewire\Waka` | `RekapAbsensi` | Rekapitulasi kehadiran bulanan | `admin_tu`, `waka_kurikulum` |
-| `App\Livewire\Waka` | `RekapNilai` | Rekapitulasi nilai formatif siswa | `admin_tu`, `waka_kurikulum` |
-| `App\Livewire\Guru` | `AbsensiGuru` | Pengambilan presensi terkunci hari ini | `guru` |
-| `App\Livewire\Guru` | `NilaiGuru` | Input nilai formatif harian | `guru` |
-| `App\Livewire\Guru` | `ProfilGuru` | Profil & rekap jam mengajar pribadi | `guru` |
-| `App\Livewire\Siswa` | `SiswaDashboard` | Ringkasan kehadiran & nilai siswa | `siswa` |
+| `App\Livewire\Admin` | `EventUjianManager` | Manajemen buat/edit/hapus agenda ujian | `admin_tu`, `waka_kurikulum` |
+| `App\Livewire\Waka` | `JadwalManager` | Tabel & Grid Mingguan (`Senin–Sabtu x JP`) + deteksi bentrok | `admin_tu`, `waka_kurikulum`, `guru` (scoped) |
+| `App\Livewire\Waka` | `LaporanAkademik` | Analitik kelas, tren 6 minggu, perhatian & mapel | `admin_tu`, `waka_kurikulum` |
+| `App\Livewire\Waka` | `RekapAbsensi` | Ringkasan & Matriks Bulanan (`1–31`) kehadiran | `admin_tu`, `waka_kurikulum` |
+| `App\Livewire\Waka` | `RekapNilai` | Rekapitulasi nilai formatif siswa vs KKM | `admin_tu`, `waka_kurikulum` |
+| `App\Livewire\Guru` | `AbsensiGuru` | Pengambilan presensi terkunci hari ini (`H/I/S/A`) | `guru` |
+| `App\Livewire\Guru` | `NilaiGuru` | Input nilai formatif harian & rata-rata kelas | `guru` |
+| `App\Livewire\Guru` | `ProfilGuru` | Profil, bidang ajar & jadwal mengajar hari ini | `guru` |
+| `App\Livewire\Siswa` | `SiswaDashboard` | Ringkasan kehadiran radial SVG & jadwal siswa | `siswa` |
+| `App\Livewire` | `KontakSupport`, `KalenderAkademik`, `PrestasiGaleri` | Halaman info publik & tiket support ter-rate-limit | Publik (`FEATURE_PUBLIC_MARKETING`) |
+
+### Helper Domain & UI Shell Penting
+- `JadwalPelajaran::sessionStatus(?CarbonInterface $clock = null): array`: menghitung status sesi real-time (`BERLANGSUNG`, `AKAN DATANG`, `SELESAI`, `TERJADWAL`) pada dashboard Guru dan Siswa.
+- `navigation.blade.php`: menyertakan sidebar dengan filter cepat (`navQuery`), identitas monogram `M4J` (`<x-application-logo>` + `public/favicon.svg`), serta sticky mobile bottom navigation (`data-mobile-bottom-nav`) khusus perangkat sentuh.

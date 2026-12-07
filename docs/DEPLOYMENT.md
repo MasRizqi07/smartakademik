@@ -108,6 +108,8 @@ QUEUE_CONNECTION=sync
 FEATURE_PUBLIC_MARKETING=false
 ```
 
+> **Catatan `FEATURE_PUBLIC_MARKETING`:** Di produksi bernilai `false` secara default agar beranda `/` langsung mengarah ke `/portal`. Jika diaktifkan (`true`), halaman publik (`/`, `/tentang`, `/fitur`, `/prestasi`, `/kalender`, `/bantuan`, `/kontak`) membaca data nyata dari `event_ujian`, `prestasi_siswa`, `pengaturan_akademik`, dan menyimpan aduan ke `support_tickets` dengan pembatasan laju (*rate limit*) `5` tiket per `10` menit per IP.
+
 ---
 
 ## 4. Prosedur Instalasi Pertama (First Deploy)
@@ -127,7 +129,7 @@ cp .env.example .env
 # (Edit .env sesuai bagian 3 di atas sebelum melanjutkan)
 php artisan key:generate --force
 
-# 4. Jalankan migrasi struktur tabel database
+# 4. Jalankan migrasi struktur tabel database (termasuk audit_logs, support_tickets, prestasi_siswa)
 php artisan migrate --force
 
 # 5. Seed role RBAC produksi SAJA (admin_tu, waka_kurikulum, guru, siswa)
@@ -225,4 +227,4 @@ Simpan skrip atau baris cron berikut (misal pukul 01:30 WIB setiap hari, retensi
 ### Lokasi Log & Jejak Audit
 - **Log Aplikasi Laravel:** `storage/logs/laravel.log`
 - **Log Web Server:** `/var/log/nginx/error.log` (VPS) atau menu *Errors / Metrics* di cPanel
-- **Jejak Audit Aksi Sensitif:** Tersimpan di tabel database `audit_logs` (`App\Models\AuditLog`), mencatat pembuatan/penghapusan akun admin & RBAC, perubahan pengaturan akademik, impor Excel, mutasi jadwal/event ujian, dan `resetAll` presensi.
+- **Jejak Audit Aksi Sensitif:** Tersimpan di tabel database `audit_logs` (`App\Models\AuditLog`), mencatat pembuatan/penghapusan akun admin & RBAC, perubahan pengaturan akademik, impor Excel, mutasi buat/edit/hapus jadwal & event ujian, serta `resetAll` presensi.

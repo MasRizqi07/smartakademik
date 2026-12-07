@@ -19,45 +19,44 @@ SmartAkademik dirancang dengan prinsip **"Utilitarian Speed Over Frivolous Decor
 
 ---
 
-## 2. Arsitektur Token Semantik (Semantic Token System)
+## 2. Arsitektur Token Semantik (3-Tier Token System)
 
-Sistem styling SmartAkademik mengadopsi arsitektur token semantik **Material Design 3 (M3)** yang dikonfigurasi pada [tailwind.config.js](../tailwind.config.js).
+Sistem styling SmartAkademik mengadopsi **arsitektur token 3-tier** (`Tier 1 Primitives` di [`resources/css/app.css`](../resources/css/app.css), `Tier 2 Semantic Tokens` & RGB channels, serta `Tier 3 M3 Aliases`) yang terekspos di [`tailwind.config.js`](../tailwind.config.js).
 
 ```mermaid
 graph TD
-    Tokens[Sistem Token Semantik] --> Surfaces[Surface & Container Scale]
-    Tokens --> Brand[Brand & Primary Tokens]
+    Tokens[Sistem Token 3-Tier] --> Surfaces[Surface & Text Tokens]
+    Tokens --> Brand[Brand & Feedback Tokens]
     Tokens --> Status[Status Kehadiran Siswa]
-    Tokens --> Typography[Tipografi & Touch Target]
+    Tokens --> Motion[Purposeful SVG & CSS Motion]
 
-    Surfaces --> S1["surface (Background Halaman: #f7f9fb)"]
-    Surfaces --> S2["surface-container-lowest (Card/Table: #ffffff)"]
-    Surfaces --> S3["surface-container-low (#f2f4f6)"]
-    Surfaces --> S4["surface-container-high (#e6e8ea)"]
+    Surfaces --> S1["surface-page (#f8fafc) & surface (#ffffff)"]
+    Surfaces --> S2["surface-container-low (#f1f5f9) & surface-container (#e2e8f0)"]
+    Surfaces --> S3["text-primary (#0f172a) & text-secondary (#475569)"]
 
-    Brand --> B1["primary (Hijau Madrasah: #006948)"]
-    Brand --> B2["on-primary (Teks Kontras: #ffffff)"]
-    Brand --> B3["primary-container (#00855d)"]
+    Brand --> B1["brand (Hijau Madrasah: #059669)"]
+    Brand --> B2["brand-hover (#047857) & brand-dark (#064e3b)"]
+    Brand --> B3["brand-surface (#ecfdf5) & danger (#e11d48)"]
 
-    Status --> St1["status-hadir (Emerald Green: #22c55e)"]
-    Status --> St2["status-izin (Amber Warm: #f59e0b)"]
-    Status --> St3["status-sakit (Sky Blue: #0ea5e9)"]
-    Status --> St4["status-alfa (Rose Red: #f43f5e)"]
+    Status --> St1["status-hadir (Green: #22c55e)"]
+    Status --> St2["status-izin (Amber: #f59e0b)"]
+    Status --> St3["status-sakit (Sky: #0ea5e9)"]
+    Status --> St4["status-alfa (Rose: #f43f5e)"]
 ```
 
 ### 2.1 Palet Warna Semantik Utama
 
 | Token Semantik | Kode Hex | Peruntukan / Penggunaan |
 |---|---|---|
-| `bg-primary` | `#006948` | Warna identitas utama MAN 4 Jombang, tombol CTA primer, header aktif |
-| `text-on-primary` | `#ffffff` | Teks di atas elemen `bg-primary` |
-| `bg-primary-container`| `#00855d` | State hover pada tombol primer, container aksen |
-| `bg-surface` | `#f7f9fb` | Latar belakang seluruh halaman aplikasi |
-| `bg-surface-container-lowest` | `#ffffff` | Latar kartu (*card*), modal, dan container tabel |
-| `bg-surface-container-low` | `#f2f4f6` | Header tabel data dan seksi input sekunder |
-| `border-border-default` | `#e2e8f0` | Garis batas (*border*) kartu, input, dan pembatas baris |
-| `text-text-main` | `#0f172a` | Warna teks utama untuk judul dan konten utama |
-| `text-on-surface-variant`| `#3d4a42` | Teks sekunder, deskripsi bantuan, timestamp |
+| `bg-brand` / `--color-brand` | `#059669` | Warna identitas utama MAN 4 Jombang, tombol CTA primer, indikator aktif |
+| `bg-brand-hover` | `#047857` | State hover pada tombol primer |
+| `bg-brand-dark` / `text-brand-dark` | `#064e3b` | Badge kontras tinggi dan aksen gelap |
+| `bg-brand-surface` | `#ecfdf5` | Latar highlight lembut dan item navigasi aktif |
+| `bg-surface-page` / `bg-surface-container-low` | `#f8fafc` / `#f1f5f9` | Latar halaman aplikasi dan header tabel |
+| `bg-surface` / `bg-surface-container-lowest` | `#ffffff` | Latar kartu (*card*), modal, topbar, dan tabel |
+| `border-border` / `border-border-default` | `#e2e8f0` | Garis batas kartu, input, dan pembatas baris |
+| `text-text-primary` / `text-text-main` | `#0f172a` | Warna teks utama untuk judul dan isi tabel |
+| `text-text-secondary` / `text-on-surface-variant` | `#475569` | Teks sekunder, label formulir, timestamp |
 
 ### 2.2 Token Status Presensi Siswa
 
@@ -88,14 +87,14 @@ Untuk menjaga konsistensi identitas visual dan mencegah regresi desain yang bera
 
 ## 4. Sistem Tipografi & Skala Teks
 
-SmartAkademik menggunakan jenis huruf modern **Plus Jakarta Sans** yang memiliki legibilitas tinggi pada layar sentuh:
+SmartAkademik memadukan **Inter** (`font-sans`, fallback `Plus Jakarta Sans`) untuk keterbacaan tabel dan formulir harian, serta **Outfit** (`font-display`) untuk judul KPI dan angka hero dengan `tabular-nums`:
 
 | Skala / Kelas | Ukuran | Line Height | Penggunaan |
 |---|---|---|---|
-| `font-headline-lg` | 24px / 30px | 1.25 | Judul utama dashboard dan halaman modul |
-| `font-headline-md` | 18px / 20px | 1.3 | Judul kartu seksi dan modal dialog |
-| `font-label-md` | 14px | 1.4 | Teks tombol CTA, tab navigasi aktif |
-| `font-body-default`| 14px | 1.5 | Teks isi default, sel tabel, keterangan |
+| `font-headline-lg` | 24px | 1.33 | Judul utama dashboard dan halaman modul |
+| `font-headline-md` | 20px | 1.4 | Judul kartu seksi dan modal dialog |
+| `font-label-md` | 14px | 1.43 | Teks tombol CTA, tab navigasi aktif |
+| `font-body-default`| 14px | 1.43 | Teks isi default, sel tabel, keterangan |
 | `text-xs` | 12px | 1.4 | Label formulir, pill status, timestamp |
 | `text-[10px]` | 10px | 1.2 | Badge akronim, pill hari/jam kecil |
 
@@ -103,23 +102,28 @@ SmartAkademik menggunakan jenis huruf modern **Plus Jakarta Sans** yang memiliki
 
 ## 5. Standar Komponen Antarmuka (Component Library)
 
-### 5.1 Baris Checklist Presensi (Attendance Roster Row)
+### 5.1 Identitas Brand (`M4J`) & Shell Navigasi
+- Komponen [`<x-application-logo>`](../resources/views/components/application-logo.blade.php) dan [`public/favicon.svg`](../public/favicon.svg) dipakai seragam pada sidebar, topbar mobile, portal, login, dan tata letak publik.
+- Sidebar desktop dilengkapi quick-filter (`navQuery`) untuk Admin/Waka, serta popover lonceng `upcomingEvents` berbasis Livewire `#[Computed]` lazy saat dibuka.
+- Di bawah `md` (`<768px`), `<nav data-mobile-bottom-nav>` menyediakan navigasi jempol persisten sesuai peran pengguna.
+
+### 5.2 Baris Checklist Presensi (Attendance Roster Row)
 Komponen paling sering digunakan guru di ruang kelas:
-- **Tampilan 1 Siswa = 1 Baris Jelas:** Menampilkan nomor urut, NISN, nama lengkap siswa, dan 4 tombol status bertarget sentuh minimal $44\text{px}$.
+- **Tampilan 1 Siswa = 1 Baris Jelas:** Menampilkan nomor urut, NISN, nama lengkap siswa, dan 4 tombol status (`H` / `I` / `S` / `A`) bertarget sentuh minimal $44\text{px}$.
 - **Feedback Visual:** Tombol status yang aktif mendapatkan warna solid token status dengan teks kontras tinggi, sedangkan tombol tidak aktif menggunakan outline netral tipis.
-- **Catatan Guru Modal:** Terdapat tombol catatan (*note icon*) untuk menyematkan keterangan sakit/izin khusus siswa secara instan.
+- **Sticky Action Bar:** Tombol **Simpan Presensi** dan **Simpan Nilai** mengambang di `bottom-16 md:bottom-4` agar tetap mudah ditekan di atas mobile bottom navigation.
 
-### 5.2 Header Presensi & Tampilan Tanggal Hari Ini
-- **Field Tanggal Read-Only:** Tanggal presensi ditampilkan dalam pill abu-abu lembut terformat lengkap (*"Senin, 13 Oktober 2026"*) dengan badge *"Hari Ini"*. Tidak menggunakan input kalender untuk mencegah kesalahan tanggal.
-- **Mini KPI Counters:** 4 counter kecil di atas daftar siswa yang secara reaktif menghitung jumlah siswa *Hadir, Izin, Sakit,* dan *Alfa* saat tombol ditekan.
+### 5.3 Visualisasi Data & Matriks Analitik (Purposeful Motion)
+- **Siswa Dashboard:** Grafik progres kehadiran SVG radial (`.progress-ring-circle`) disertai kartu 4 status kehadiran dan penanda jadwal `Hari Ini`.
+- **Waka Rekap & Laporan:** Mode **Matriks Bulanan (1–31)** dengan sticky kolom siswa, grafik batang tren kehadiran **6 Minggu** (`.chart-bar-fill`), widget *"Perlu Perhatian"* (`< 75%`), rincian ketuntasan **per Mata Pelajaran**, serta **Grid Jadwal Mingguan** (`Senin–Sabtu x Jam Ke-`).
 
-### 5.3 Filter & Pill Selector Hari
-- Pill selector hari (*Semua Hari, Senin, Selasa, Rabu, Kamis, Jumat, Sabtu*) memungkinkan Waka dan Guru memfilter jadwal dengan 1 kali tap tanpa membuka dropdown rumit.
+### 5.4 Filter, Pagination & Empty State Reusable
+- Pill selector hari (*Semua Hari, Senin–Sabtu*) dan filter terstruktur menggunakan komponen [`<x-pagination-summary>`](../resources/views/components/pagination-summary.blade.php) dan [`<x-empty-state>`](../resources/views/components/empty-state.blade.php).
 
-### 5.4 Data Table Responsive
+### 5.5 Data Table Responsive
 - Wadah tabel dibungkus dalam `overflow-x-auto` dengan garis batas halus `border-border-default/60`.
-- Baris tabel memiliki state hover lembut `hover:bg-slate-50`.
-- Sel tabel aksi ditempatkan di sisi kanan dengan icon button ber-tooltip.
+- Baris tabel memiliki state hover semantik lembut `hover:bg-surface-container-low`.
+- Sel tabel aksi ditempatkan di sisi kanan dengan target sentuh tombol $\ge 44\text{px}$ atau tooltip jelas.
 
 ---
 

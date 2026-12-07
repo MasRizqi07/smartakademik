@@ -14,11 +14,11 @@ php artisan test
 ```
 
 ### Metrik Pengujian Aktif
-- **Total Pengujian:** 127 Tests
-- **Total Assertion:** 921 Assertions
+- **Total Pengujian:** 137 Tests
+- **Total Assertion:** 973 Assertions
 - **Tingkat Kelulusan:** 100% PASS (0 Failed, 0 Skipped)
 - **Framework:** PHPUnit 12 / Laravel Testing Framework dengan SQLite In-Memory Isolation
-- **Static Analysis & Lint:** Larastan PHPStan Level 5 (`composer analyse`) + Laravel Pint (`composer lint`) + `scripts/check-discipline.sh`
+- **Static Analysis & Lint:** Larastan PHPStan Level 5 (`composer analyse`) + Laravel Pint (`composer lint`) + ESLint (`--max-warnings=0`) + `scripts/check-discipline.sh`
 
 ---
 
@@ -32,7 +32,7 @@ php artisan test
 | **QA-ADM-02** | Pembuatan Akun Otomatis saat Siswa/Guru Dibuat | [MasterDataCRUDTest.php](../tests/Feature/MasterDataCRUDTest.php) | User record otomatis terbuat dengan email/NISN dan role yang tepat. |
 | **QA-ADM-03** | Import Excel Siswa & User Provisioning | [ImportExcelTest.php](../tests/Feature/ImportExcelTest.php) | Baris valid diimport, akun dibuat, error baris invalid dilaporkan jelas tanpa crash. |
 | **QA-ADM-04** | Pengaturan Semester & Durasi KBM | [PengaturanTest.php](../tests/Feature/PengaturanTest.php) | Perubahan semester dan jam KBM tersimpan persisten ke database. |
-| **QA-ADM-05** | Manajemen Event Ujian | [EventUjianTest.php](../tests/Feature/EventUjianTest.php) | Admin dapat menambah, mencari, memfilter, dan menghapus jadwal agenda ujian. |
+| **QA-ADM-05** | Manajemen & Edit Event Ujian + Audit Log | [EventUjianTest.php](../tests/Feature/EventUjianTest.php) | Admin dapat menambah, mencari, memfilter, mengedit (`openEditModal`, `peserta`, `status`), dan menghapus agenda ujian dengan jejak `audit_logs`. |
 
 ### 2.2 Role: Waka Kurikulum (`waka_kurikulum`)
 
@@ -43,6 +43,7 @@ php artisan test
 | **QA-WAK-03** | Analitik Akademik Bebas Masalah $N+1$ | [LaporanAkademikTest.php](../tests/Feature/LaporanAkademikTest.php) | Jumlah kueri SQL tetap konstan ($O(1)$) saat memproses banyak kelas sekaligus. |
 | **QA-WAK-04** | Integritas Perhitungan Math Analitik | [LaporanAkademikTest.php](../tests/Feature/LaporanAkademikTest.php) | Persentase presensi dan ketuntasan KKM akurat sesuai rumus matematika riil. |
 | **QA-WAK-05** | Ekspor CSV Analitik & Rekap Absensi | [LaporanAkademikTest.php](../tests/Feature/LaporanAkademikTest.php), [WakaTest.php](../tests/Feature/WakaTest.php) | Berhasil men-download file CSV ber-BOM UTF-8 dengan status HTTP 200 stream. |
+| **QA-WAK-06** | Matriks Bulanan (`1–31`), Tren 6 Minggu & Grid Mingguan | [WakaTest.php](../tests/Feature/WakaTest.php) | Matriks harian menampilkan status per tanggal, tren mingguan/perhatian/mapel dihitung dari DB riil, dan Grid Mingguan patuh pada isolasi peran. |
 
 ### 2.3 Role: Guru Pengampu (`guru`)
 
@@ -62,6 +63,13 @@ php artisan test
 | **QA-SIS-01** | Akses Dashboard Siswa | [SiswaDashboardTest.php](../tests/Feature/SiswaDashboardTest.php) | Siswa berhasil memuat dashboard pribadinya dengan status HTTP 200. |
 | **QA-SIS-02** | Isolasi Data Antar Siswa | [SiswaDashboardTest.php](../tests/Feature/SiswaDashboardTest.php) | Dua siswa dengan data berbeda melihat data komputasi masing-masing, tidak tertukar. |
 | **QA-SIS-03** | Penolakan Akses Siswa ke Modul Manajemen | [RBACTest.php](../tests/Feature/RBACTest.php) | Upaya siswa mengakses endpoint guru, waka, atau admin dibatalkan dengan 403 Forbidden. |
+
+### 2.5 Modul Publik Terproteksi (`FEATURE_PUBLIC_MARKETING`)
+
+| ID Skenario | Deskripsi Pengujian | File Tes Terkait | Kriteria Kelulusan (Expected Result) |
+|---|---|---|---|
+| **QA-PUB-01** | Persistensi Tiket Kontak & Rate Limiter | [PublicPagesHardeningTest.php](../tests/Feature/PublicPagesHardeningTest.php) | Tiket tersimpan ke `support_tickets`, status lookup tanpa PII, pembatasan laju 5 tiket / 10 menit aktif. |
+| **QA-PUB-02** | Kalender, Prestasi & View Publik Tanpa Data Fiktif | [PublicPagesHardeningTest.php](../tests/Feature/PublicPagesHardeningTest.php) | Agenda & prestasi bersumber dari DB (`event_ujian`, `prestasi_siswa`), bebas mutasi anonim, metrik statis palsu, dan AI-slop CSS. |
 
 ---
 

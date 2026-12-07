@@ -8,12 +8,12 @@ Selamat datang di Buku Panduan Pengguna **SmartAkademik**. Dokumen ini dirancang
 
 SmartAkademik adalah platform digital yang dirancang untuk menggantikan pencatatan presensi dan evaluasi harian berbasis kertas. Sistem ini dapat diakses melalui komputer desktop, laptop, tablet, maupun telepon genggam (smartphone).
 
-### Akses Masuk ke Sistem (Login)
+### Akses Masuk ke Sistem (Portal & Login)
 1. Buka peramban (browser) seperti Google Chrome atau Safari pada perangkat Anda.
-1. Buka browser dan kunjungi **`http://[domain-sekolah]/login`** (atau `https://akademik.man4jombang.sch.id/login`).
-2. Masukkan **Email** dan **Kata Sandi (Password)** Anda.
-3. Klik tombol **"Masuk ke Sistem"**.
-5. Sistem akan secara otomatis mengarahkan Anda ke dashboard sesuai peran akun Anda.
+2. Kunjungi **`http://[domain-sekolah]/portal`** (untuk memilih gerbang peran) atau langsung **`http://[domain-sekolah]/login`** (`https://akademik.man4jombang.sch.id/login`).
+3. Masukkan **Email, NIP, atau NISN** serta **Kata Sandi (Password)** Anda.
+4. Klik tombol **"Masuk ke Sistem"** (gunakan ikon mata untuk memeriksa sandi bila diperlukan).
+5. Sistem akan secara otomatis mengarahkan Anda ke dashboard sesuai peran akun Anda. Pada layar ponsel (`<768px`), navigasi utama tersedia persisten pada **bilah navigasi bawah (Bottom Nav)**, sementara ikon lonceng kanan atas menampilkan agenda ujian mendatang.
 
 ---
 
@@ -36,10 +36,9 @@ Untuk menghemat waktu saat awal tahun ajaran baru:
 5. Klik tombol **"Mulai Proses Import"**.
 6. Sistem akan memeriksa data per baris. Jika seluruh baris valid, data akan otomatis tersimpan dan akun pengguna untuk siswa/guru baru akan langsung dibuatkan oleh sistem.
 
-### 2.3 Manajemen Pengguna & Reset Password
-1. Buka menu **Manajemen User**.
-2. Anda dapat melihat seluruh daftar akun pengguna madrasah.
-3. Untuk mengubah peran atau mereset password akun guru/siswa yang lupa kata sandi, klik tombol edit pada akun yang bersangkutan.
+### 2.3 Manajemen Pengguna, Reset Password & Event Ujian
+1. Buka menu **Manajemen User** untuk meninjau daftar akun pengguna, mengubah peran RBAC, atau mereset password akun yang lupa kata sandi.
+2. Buka menu **Event Ujian** untuk menambah jadwal asesmen (PTS/PAS/PAT/Asesmen Madrasah), klik tombol **Edit** pada baris agenda untuk memperbarui nama, ruang, estimasi peserta, atau status (`Terjadwal`/`Persiapan`), serta menghapus agenda jika dibatalkan.
 
 ---
 
@@ -47,21 +46,18 @@ Untuk menghemat waktu saat awal tahun ajaran baru:
 
 Waka Kurikulum bertanggung jawab atas penataan jadwal belajar mengajar dan pemantauan analitik akademik.
 
-### 3.1 Menyusun Jadwal Pelajaran & Deteksi Bentrok Otomatis
+### 3.1 Menyusun Jadwal Pelajaran & Tampilan Grid Mingguan
 1. Buka menu **Jadwal Pelajaran**.
-2. Klik tombol **"Tambah Jadwal Baru"**.
-3. Pilih Hari, Jam Ke-, Rentang Waktu KBM, Rombel Kelas, Mata Pelajaran, dan Guru Pengampu.
-4. Klik **"Simpan Jadwal"**.
-5. **Fitur Keamanan Anti-Bentrok:**
+2. Gunakan pengalih tampilan **Tabel** atau **Grid Mingguan** (*Senin–Sabtu x Jam Ke-*) untuk meninjau kepadatan jadwal lintas rombel secara visual.
+3. Klik tombol **"Tambah Jadwal Baru"**, pilih Hari, Jam Ke-, Rentang Waktu KBM, Rombel Kelas, Mata Pelajaran, dan Guru Pengampu, lalu klik **"Simpan Jadwal"**.
+4. **Fitur Keamanan Anti-Bentrok:**
    - Jika guru yang dipilih sudah terjadwal mengajar di kelas lain pada jam yang sama, sistem akan memunculkan peringatan merah: *"Bentrok Jadwal Guru! Guru ini sudah terjadwal di kelas..."*.
    - Jika kelas yang dipilih sudah memiliki jadwal mapel lain pada jam yang sama, sistem akan memunculkan peringatan: *"Bentrok Jadwal Kelas!..."*.
    - Jadwal yang bentrok tidak akan disimpan ke database sampai Anda memilih slot waktu yang benar.
 
-### 3.2 Memantau Analitik Akademik & Unduh Laporan (CSV)
-1. Buka menu **Laporan Analitik**.
-2. Anda dapat melihat ringkasan performa per rombel kelas: *Rata-rata Presensi (%), Rata-rata Nilai Formatif, dan Persentase Ketuntasan KKM*.
-3. Gunakan filter tingkat kelas (X, XI, XII) untuk menyaring data.
-4. Klik tombol **"Export CSV"** di pojok kanan atas untuk mengunduh laporan resmi siap cetak dan siap diolah di Microsoft Excel.
+### 3.2 Rekap Bulanan, Analitik Akademik & Unduh Laporan (CSV)
+1. Buka menu **Rekap Absensi** lalu pilih tab **Ringkasan** atau **Matriks Bulanan (`1–31`)** untuk memantau kehadiran harian setiap siswa per kelas dan bulan aktif.
+2. Buka menu **Laporan Analitik** untuk memantau **Grafik Tren Kehadiran 6 Minggu**, daftar **Perlu Perhatian** (`<75%`), **Capaian Ketuntasan per Mata Pelajaran**, serta ringkasan performa per rombel kelas; gunakan tombol **Cetak** atau **"Export CSV"** di pojok kanan atas untuk mencetak atau mengunduh laporan siap olah Microsoft Excel.
 
 ---
 
@@ -70,14 +66,14 @@ Waka Kurikulum bertanggung jawab atas penataan jadwal belajar mengajar dan peman
 Guru dapat mengakses sistem langsung dari smartphone di ruang kelas saat jam pelajaran berlangsung.
 
 ### 4.1 Mengisi Presensi Kelas Harian (Absensi Terkunci Hari Ini)
-1. Login dan buka menu **Input Presensi**.
-2. **Pilih Jadwal Mengajar:** Pilih rombel kelas dan jam mengajar aktif dari menu dropdown.
+1. Login dan buka menu **Dashboard Guru** (tersedia kartu sesi berjalan dengan status `BERLANGSUNG`, `AKAN DATANG`, atau `SELESAI` dan tautan cepat 1-tap langsung ke rombel terkait) atau buka langsung **Input Presensi**.
+2. **Pilih Jadwal Mengajar:** Pilih rombel kelas dan jam mengajar aktif dari bar pil/dropdown di bagian atas.
 3. **Tanggal Presensi:** Tanggal akan secara otomatis menampilkan **Hari Ini** (read-only). Sistem sengaja mengunci tanggal agar pencatatan presensi berlangsung objektif dan real-time.
 4. **Menandai Kehadiran Siswa:**
    - Pada baris tiap siswa, ketuk salah satu dari 4 tombol status: **Hadir** (Hijau), **Izin** (Kuning), **Sakit** (Biru), atau **Alfa** (Merah).
-   - Jika mayoritas siswa hadir, Anda dapat menekan tombol pintas **"Isi Sisa sebagai Hadir"** di bagian atas untuk mempercepat pengisian.
+   - Jika mayoritas siswa hadir, tekan tombol pintas **"Isi Sisa sebagai Hadir"** di bagian atas untuk menandai siswa yang belum dipilih saja.
 5. **Menambahkan Catatan Siswa (Opsional):** Ketuk ikon catatan di sebelah nama siswa untuk mengisi keterangan detail (contoh: *"Izin dispensasi lomba pramuka"*).
-6. **Menyimpan Presensi:** Pastikan seluruh siswa sudah memiliki status, lalu tekan tombol **"Simpan Presensi"**.
+6. **Menyimpan Presensi:** Ketuk tombol **"Simpan Presensi"** pada bilah aksi lengket (*sticky bottom bar*) di bagian bawah layar ponsel.
 
 ### 4.2 Melihat Jadwal Mengajar Pribadi
 1. Buka menu **Jadwal Mengajar**.
