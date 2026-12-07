@@ -24,8 +24,8 @@
             <div class="flex items-center justify-between h-16 sm:h-20">
                 <!-- Logo & School Brand -->
                 <a href="{{ url('/') }}" class="flex items-center gap-2.5 sm:gap-3.5 group min-w-0">
-                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-brand text-white flex items-center justify-center shadow-xs transition-transform duration-150 group-hover:scale-[1.03] shrink-0">
-                        <x-application-logo class="w-7 h-7 text-white" />
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-surface border border-border-default p-1 flex items-center justify-center shadow-xs transition-transform duration-150 group-hover:scale-[1.03] shrink-0 overflow-hidden">
+                        <img src="{{ asset('images/man4jombang/logo-man4-jombang.jpg') }}" alt="Logo Resmi MAN 4 Jombang" class="w-full h-full object-contain" />
                     </div>
                     <div class="flex flex-col min-w-0">
                         <span class="text-base sm:text-lg font-black tracking-tight text-text-primary leading-tight font-display group-hover:text-brand transition-colors sm:whitespace-nowrap">
@@ -121,23 +121,52 @@
     </main>
 
     <!-- Master Footer -->
-    <footer class="bg-text-main text-surface-container-low text-xs border-t border-border relative z-10 mt-16 sm:mt-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-brand text-white font-black text-base flex items-center justify-center shrink-0">
-                        <x-application-logo class="w-5 h-5 text-white" />
+    @php
+        $footerSetting = \App\Models\PengaturanAkademik::current();
+    @endphp
+    <footer class="bg-text-main text-surface-container-low text-xs border-t border-border relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-on-surface-variant/30">
+                <div class="md:col-span-5 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-surface p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                            <img src="{{ asset('images/man4jombang/logo-man4-jombang.jpg') }}" alt="Logo Resmi MAN 4 Jombang" class="w-full h-full object-contain" loading="lazy" />
+                        </div>
+                        <div>
+                            <span class="text-white font-extrabold text-sm font-display block">{{ $footerSetting->nama_madrasah ?: 'MAN 4 Jombang' }}</span>
+                            <span class="text-[11px] text-surface-container-low/75">SmartAkademik &bull; PP. Mamba'ul Ma'arif Denanyar</span>
+                        </div>
                     </div>
-                    <div>
-                        <span class="text-white font-bold text-sm">SmartAkademik MAN 4 Jombang</span>
-                        <p class="text-[11px] text-surface-container-low/80">Jl. KH. Bishri Syansuri No. 79, Denanyar, Jombang, Jawa Timur</p>
-                    </div>
+                    <p class="text-xs text-surface-container-low/75 leading-relaxed max-w-md">
+                        Platform operasional akademik, presensi kelas harian per jam pelajaran, penilaian formatif, dan rekapitulasi kurikulum resmi madrasah.
+                    </p>
                 </div>
-                <div class="flex items-center gap-4 text-xs">
-                    <a href="{{ route('portal') }}" class="hover:text-white transition-colors">Portal</a>
-                    <a href="{{ route('login') }}" class="hover:text-white transition-colors">Masuk</a>
-                    <span class="text-surface-container-low/70">&copy; {{ date('Y') }} MAN 4 Jombang PP. Mamba'ul Ma'arif</span>
+
+                <div class="md:col-span-3 space-y-2.5">
+                    <h4 class="text-white font-bold uppercase tracking-wider text-[11px]">Tautan Portal</h4>
+                    <ul class="space-y-2 text-surface-container-low/80">
+                        <li><a href="{{ route('portal') }}" class="hover:text-white transition-colors">Pilih Gerbang Portal</a></li>
+                        <li><a href="{{ route('login') }}" class="hover:text-white transition-colors">Masuk ke Sistem</a></li>
+                        @if(config('features.public_marketing'))
+                            <li><a href="{{ route('tentang') }}" class="hover:text-white transition-colors">Tentang Madrasah</a></li>
+                            <li><a href="{{ route('kalender') }}" class="hover:text-white transition-colors">Kalender Akademik</a></li>
+                        @endif
+                    </ul>
                 </div>
+
+                <div class="md:col-span-4 space-y-2.5">
+                    <h4 class="text-white font-bold uppercase tracking-wider text-[11px]">Alamat &amp; Kontak Resmi</h4>
+                    <ul class="space-y-2 text-surface-container-low/80">
+                        <li>{{ $footerSetting->alamat_lengkap ?: "Jl. KH. Bisri Syansuri No. 21, Denanyar, Jombang" }}</li>
+                        <li>Email: {{ $footerSetting->email_resmi ?: 'info@man4jombang.sch.id' }}</li>
+                        <li>Telepon: {{ $footerSetting->telepon ?: '(0321) 861234' }}</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-surface-container-low/70">
+                <span>&copy; {{ date('Y') }} <strong>SmartAkademik</strong> — {{ $footerSetting->nama_madrasah ?: 'MAN 4 Jombang' }} PP. Mamba'ul Ma'arif.</span>
+                <span>Semester Aktif: {{ $footerSetting->semester_aktif ?? 'Ganjil' }} {{ $footerSetting->tahun_ajaran ?? '' }}</span>
             </div>
         </div>
     </footer>

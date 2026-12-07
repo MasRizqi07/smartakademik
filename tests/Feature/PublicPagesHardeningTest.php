@@ -128,6 +128,13 @@ class PublicPagesHardeningTest extends TestCase
         $this->assertStringNotContainsString('glass-card', $welcomeHtml);
         $this->assertStringNotContainsString('animate-ping', $welcomeHtml);
         $this->assertStringNotContainsString('hover-lift', $welcomeHtml);
+        $this->assertStringContainsString('images/man4jombang/logo-man4-jombang.jpg', $welcomeHtml);
+        $this->assertStringContainsString('images/man4jombang/gerbang-man4-jombang.jpg', $welcomeHtml);
+        $this->assertStringContainsString('images/man4jombang/gedung-pembelajaran-terpadu.webp', $welcomeHtml);
+
+        $portalHtml = view('portal')->render();
+        $this->assertStringContainsString('images/man4jombang/logo-man4-jombang.jpg', $portalHtml);
+        $this->assertStringContainsString('images/man4jombang/gedung-pembelajaran-terpadu.webp', $portalHtml);
 
         $fiturHtml = view('fitur')->render();
         $this->assertStringNotContainsString('98.2%', $fiturHtml);

@@ -91,8 +91,8 @@ new #[Layout('layouts.guest')] class extends Component
 <div class="bg-surface-container-lowest rounded-2xl shadow-card p-6 sm:p-8 w-full border border-border-default relative overflow-hidden" x-data="{ showPassword: false }">
     <!-- Logo & Header -->
     <div class="text-center mb-6 flex flex-col items-center">
-        <div class="w-14 h-14 mb-3 rounded-2xl bg-brand flex items-center justify-center text-white shadow-md">
-            <x-application-logo class="w-9 h-9" />
+        <div class="w-16 h-16 mb-3 rounded-2xl bg-surface border border-border-default p-1.5 flex items-center justify-center shadow-card overflow-hidden">
+            <img src="{{ asset('images/man4jombang/logo-man4-jombang.jpg') }}" alt="Logo Resmi MAN 4 Jombang" class="w-full h-full object-contain" />
         </div>
         <h1 class="text-2xl font-extrabold text-brand tracking-tight font-display">MAN 4 Jombang</h1>
         <p class="text-xs text-text-secondary mt-1">Portal Akademik Terpadu — SmartAkademik</p>

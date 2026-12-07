@@ -5,16 +5,43 @@
     @endphp
 
     <!-- Header Section -->
-    <section class="relative pt-16 pb-20 bg-brand-surface border-b border-border-default">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-surface-container-lowest border border-border-default text-xs font-bold uppercase tracking-wider text-brand-dark mb-4">Profil &amp; Tata Kelola</span>
-            <h1 class="text-3xl sm:text-5xl font-extrabold text-text-main tracking-tight mb-6 font-display">
+    <section class="relative pt-14 pb-16 bg-brand-surface border-b border-border-default">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+            <div class="w-20 h-20 mx-auto rounded-2xl bg-surface border border-border-default p-1.5 shadow-card flex items-center justify-center overflow-hidden">
+                <img src="{{ asset('images/man4jombang/logo-man4-jombang.jpg') }}" alt="Logo Resmi MAN 4 Jombang" class="w-full h-full object-contain" />
+            </div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-surface-container-lowest border border-border-default text-xs font-bold uppercase tracking-wider text-brand-dark">Profil &amp; Tata Kelola</span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-text-main tracking-tight font-display">
                 Membangun Generasi Islami, <br class="hidden sm:block" />
                 <span class="text-brand">Berdaya Saing &amp; Berbasis Digital</span>
             </h1>
             <p class="text-base sm:text-lg text-on-surface-variant max-w-3xl mx-auto leading-relaxed">
-                {{ $aboutSetting?->nama_madrasah ?: 'Madrasah Aliyah Negeri 4 Jombang' }} menghadirkan tata kelola akademik berbasis data melalui pencatatan presensi real-time, penilaian formatif terstruktur, dan penjadwalan terpadu.
+                {{ $aboutSetting->nama_madrasah ?: 'Madrasah Aliyah Negeri 4 Jombang' }} menghadirkan tata kelola akademik berbasis data melalui pencatatan presensi real-time, penilaian formatif terstruktur, dan penjadwalan terpadu.
             </p>
+        </div>
+    </section>
+
+    <!-- Official Campus Architectural Photography -->
+    <section class="py-12 bg-surface-container-lowest border-b border-border-default">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <figure class="bg-surface-page rounded-2xl p-3 border border-border-default shadow-card">
+                <div class="aspect-[16/10] rounded-xl overflow-hidden bg-surface-container-low">
+                    <img src="{{ asset('images/man4jombang/gerbang-man4-jombang.jpg') }}" alt="Gerbang Utama MAN 4 Jombang Komplek PP. Mamba'ul Ma'arif Denanyar" class="w-full h-full object-cover" loading="lazy" />
+                </div>
+                <figcaption class="pt-3 px-1">
+                    <h2 class="text-sm font-bold text-text-main font-display">Gerbang Utama MAN 4 Jombang</h2>
+                    <p class="text-xs text-on-surface-variant">{{ $aboutSetting->alamat_lengkap ?: "Jl. KH. Bisri Syansuri No. 21, Denanyar, Jombang" }}</p>
+                </figcaption>
+            </figure>
+            <figure class="bg-surface-page rounded-2xl p-3 border border-border-default shadow-card">
+                <div class="aspect-[16/10] rounded-xl overflow-hidden bg-surface-container-low">
+                    <img src="{{ asset('images/man4jombang/gedung-pembelajaran-terpadu.webp') }}" alt="Gedung Pusat Pembelajaran Terpadu MAN 4 Jombang" class="w-full h-full object-cover" loading="lazy" />
+                </div>
+                <figcaption class="pt-3 px-1">
+                    <h2 class="text-sm font-bold text-text-main font-display">Gedung Pusat Pembelajaran Terpadu</h2>
+                    <p class="text-xs text-on-surface-variant">Pusat aktivitas pembelajaran tatap muka &amp; operasional akademik digital.</p>
+                </figcaption>
+            </figure>
         </div>
     </section>
 

@@ -1,22 +1,49 @@
 <x-public-layout title="Pilih Gerbang Portal Masuk">
-    <div class="bg-brand-surface min-h-[calc(100vh-5rem)] py-12 sm:py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Title Header -->
-            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest text-brand-dark text-[10px] font-bold uppercase tracking-wider border border-border-default shadow-2xs">
-                    <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
-                    <span>Gerbang Akses Multi-Peran</span>
+    @php
+        $portalSetting = \App\Models\PengaturanAkademik::current();
+    @endphp
+    <div class="bg-brand-surface min-h-[calc(100vh-5rem)] py-10 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <!-- Official Institutional Portal Hero Header -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left space-y-4">
+                    <div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-surface-container-lowest border border-border-default shadow-card mx-auto lg:mx-0">
+                        <div class="w-11 h-11 rounded-xl bg-surface border border-border-default p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                            <img src="{{ asset('images/man4jombang/logo-man4-jombang.jpg') }}" alt="Logo Resmi MAN 4 Jombang" class="w-full h-full object-contain" />
+                        </div>
+                        <div class="text-left">
+                            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-brand">Gerbang Akses Multi-Peran</span>
+                            <span class="block text-xs font-extrabold text-text-primary font-display">{{ $portalSetting->nama_madrasah ?: 'MAN 4 Jombang' }} &bull; Denanyar</span>
+                        </div>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-text-primary tracking-tight font-display">
+                        Pilih Ruang Kerja Akademik Anda
+                    </h1>
+                    <p class="text-sm sm:text-base text-text-secondary leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Silakan pilih jenis akun yang sesuai untuk dialihkan langsung ke formulir autentikasi resmi {{ $portalSetting->nama_madrasah ?: 'MAN 4 Jombang' }}.
+                    </p>
                 </div>
-                <h1 class="text-3xl sm:text-4xl font-extrabold text-text-primary tracking-tight font-display">
-                    Pilih Ruang Kerja Anda
-                </h1>
-                <p class="text-sm text-text-secondary leading-relaxed">
-                    Silakan pilih jenis akun yang sesuai untuk dialihkan langsung ke formulir autentikasi madrasah.
-                </p>
+
+                <!-- Twin Official Campus Architectural Frames -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+                    <div class="bg-surface-container-lowest rounded-2xl p-2 border border-border-default shadow-card">
+                        <div class="aspect-[16/10] rounded-xl overflow-hidden bg-surface-container-low">
+                            <img src="{{ asset('images/man4jombang/gedung-pembelajaran-terpadu.webp') }}" alt="Gedung Pusat Pembelajaran Terpadu MAN 4 Jombang" class="w-full h-full object-cover" />
+                        </div>
+                        <p class="text-[11px] font-bold text-text-primary mt-2 px-1 truncate">Gedung<span class="hidden sm:inline"> Pembelajaran</span> Terpadu</p>
+                    </div>
+                    <div class="bg-surface-container-lowest rounded-2xl p-2 border border-border-default shadow-card">
+                        <div class="aspect-[16/10] rounded-xl overflow-hidden bg-surface-container-low">
+                            <img src="{{ asset('images/man4jombang/gerbang-man4-jombang.jpg') }}" alt="Gerbang Utama MAN 4 Jombang Denanyar" class="w-full h-full object-cover" />
+                        </div>
+                        <p class="text-[11px] font-bold text-text-primary mt-2 px-1 truncate">Gerbang Utama<span class="hidden sm:inline"> Madrasah</span></p>
+                    </div>
+                </div>
             </div>
 
             <!-- 3 Role Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
                 <!-- Guru Card -->
                 <div class="bg-surface-container-lowest border border-border-default hover:border-brand/40 shadow-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-150 hover:shadow-md group relative">
                     <div class="space-y-5">
