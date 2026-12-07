@@ -100,7 +100,7 @@
         <div class="flex flex-wrap items-center gap-3">
             <div class="flex items-center gap-2">
                 <label for="laporan-kelas" class="text-xs font-semibold text-on-surface-variant">Kelas:</label>
-                <select id="laporan-kelas" wire:model.live="selectedKelasId" class="min-h-[44px] text-xs font-medium py-1.5 px-3 rounded-xl border border-border-default bg-surface-page focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none">
+                <select id="laporan-kelas" wire:model.live="selectedKelasId" class="min-h-[44px] text-xs font-medium py-1.5 pl-3 pr-9 rounded-xl border border-border-default bg-surface-page focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none">
                     <option value="Semua">Semua Kelas</option>
                     @foreach($allKelasOptions as $klsOpt)
                         <option value="{{ $klsOpt->id }}">{{ $klsOpt->nama_kelas }}</option>
@@ -110,7 +110,7 @@
 
             <div class="flex items-center gap-2">
                 <label for="laporan-mapel" class="text-xs font-semibold text-on-surface-variant">Mapel:</label>
-                <select id="laporan-mapel" wire:model.live="selectedMapelId" class="min-h-[44px] text-xs font-medium py-1.5 px-3 rounded-xl border border-border-default bg-surface-page focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none">
+                <select id="laporan-mapel" wire:model.live="selectedMapelId" class="min-h-[44px] text-xs font-medium py-1.5 pl-3 pr-9 rounded-xl border border-border-default bg-surface-page focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none">
                     <option value="Semua">Semua Mapel</option>
                     @foreach($mapels as $mpl)
                         <option value="{{ $mpl->id }}">{{ $mpl->nama_mapel }}</option>
@@ -120,7 +120,7 @@
 
             <div class="flex items-center gap-2">
                 <label for="laporan-semester" class="text-xs font-semibold text-on-surface-variant">Semester:</label>
-                <select id="laporan-semester" wire:model.live="selectedSemester" class="min-h-[44px] text-xs font-medium py-1.5 px-3 rounded-xl border border-border-default bg-surface-page focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none">
+                <select id="laporan-semester" wire:model.live="selectedSemester" class="min-h-[44px] text-xs font-medium py-1.5 pl-3 pr-9 rounded-xl border border-border-default bg-surface-page focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none">
                     <option value="Ganjil">Semester Ganjil</option>
                     <option value="Genap">Semester Genap</option>
                 </select>
