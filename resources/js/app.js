@@ -1,51 +1,68 @@
+/* global window, document, localStorage, CustomEvent */
+
 // SmartAkademik Theme Management System (Light / Dark mode)
 
-window.applyTheme = function () {
-    const savedTheme = localStorage.getItem('theme');
-    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-    if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
-        document.documentElement.classList.add('dark');
-    } else {
-        document.documentElement.classList.remove('dark');
+function readSavedTheme() {
+    try {
+        return localStorage.getItem('theme');
+    } catch {
+        return null;
     }
+}
+
+function writeSavedTheme(theme) {
+    try {
+        localStorage.setItem('theme', theme);
+    } catch {
+        // Ignore storage errors in privacy-restricted browser contexts
+    }
+}
+
+function getSystemPrefersDark() {
+    return typeof window.matchMedia === 'function'
+        && window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+
+function setDocumentDarkMode(isDark) {
+    document.documentElement.classList.toggle('dark', isDark);
+}
+
+function dispatchThemeChanged(isDark) {
+    window.dispatchEvent(new CustomEvent('theme-changed', {
+        detail: { isDark, theme: isDark ? 'dark' : 'light' },
+    }));
+}
+
+window.applyTheme = function () {
+    const savedTheme = readSavedTheme();
+    const isDark = savedTheme === 'dark' || (!savedTheme && getSystemPrefersDark());
+    setDocumentDarkMode(isDark);
 };
 
 window.toggleTheme = function () {
-    const isCurrentlyDark = document.documentElement.classList.contains('dark');
-    const newTheme = isCurrentlyDark ? 'light' : 'dark';
-
-    if (newTheme === 'dark') {
-        document.documentElement.classList.add('dark');
-    } else {
-        document.documentElement.classList.remove('dark');
-    }
-
-    localStorage.setItem('theme', newTheme);
-
-    // Dispatch global custom event for components & charts
-    window.dispatchEvent(new CustomEvent('theme-changed', {
-        detail: { isDark: newTheme === 'dark', theme: newTheme }
-    }));
+    const nextIsDark = !document.documentElement.classList.contains('dark');
+    setDocumentDarkMode(nextIsDark);
+    writeSavedTheme(nextIsDark ? 'dark' : 'light');
+    dispatchThemeChanged(nextIsDark);
 };
 
 // Initial sync
 window.applyTheme();
 
-// Livewire 3 wire:navigate persistence
-document.addEventListener('livewire:navigated', window.applyTheme);
-document.addEventListener('DOMContentLoaded', window.applyTheme);
+if (!window.__smartAkademikThemeBound) {
+    window.__smartAkademikThemeBound = true;
 
-// Listen to OS system color scheme changes if user hasn't explicitly set a preference
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-    if (!localStorage.getItem('theme')) {
-        if (e.matches) {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
-        window.dispatchEvent(new CustomEvent('theme-changed', {
-            detail: { isDark: e.matches, theme: e.matches ? 'dark' : 'light' }
-        }));
+    // Livewire 3 wire:navigate persistence
+    document.addEventListener('livewire:navigated', window.applyTheme);
+    document.addEventListener('DOMContentLoaded', window.applyTheme);
+
+    // Listen to OS system color scheme changes if user hasn't explicitly set a preference
+    if (typeof window.matchMedia === 'function') {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+            if (!readSavedTheme()) {
+                setDocumentDarkMode(e.matches);
+                dispatchThemeChanged(e.matches);
+            }
+        });
     }
-});
+}

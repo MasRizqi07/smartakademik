@@ -2,125 +2,105 @@
     <x-slot:title>Fitur & Keunggulan Platform - SmartAkademik MAN 4 Jombang</x-slot:title>
 
     <!-- Header Section -->
-    <section class="relative pt-16 pb-20 bg-gradient-to-b from-brand-surface/60 to-surface-page border-b border-border">
+    <section class="relative pt-16 pb-20 bg-brand-surface border-b border-border-default">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-brand/10 text-xs font-bold uppercase tracking-wider text-brand mb-4">Fitur Lengkap</span>
-            <h1 class="text-3xl sm:text-5xl font-extrabold text-text-primary tracking-tight mb-6">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-surface-container-lowest border border-border-default text-xs font-bold uppercase tracking-wider text-brand-dark mb-4">Fitur Operasional</span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-text-main tracking-tight mb-6 font-display">
                 Ekosistem Digital Terintegrasi <br class="hidden sm:block" />
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand to-emerald-600">Untuk Seluruh Kebutuhan Madrasah</span>
+                <span class="text-brand">Untuk Operasional Madrasah</span>
             </h1>
-            <p class="text-base sm:text-lg text-text-secondary max-w-3xl mx-auto leading-relaxed">
-                Setiap modul dirancang spesifik untuk menyederhanakan alur kerja administrasi guru, waka kurikulum, staf tata usaha, dan siswa.
+            <p class="text-base sm:text-lg text-on-surface-variant max-w-3xl mx-auto leading-relaxed">
+                Setiap modul dirancang untuk menyederhanakan alur kerja harian guru, waka kurikulum, staf tata usaha, dan siswa.
             </p>
         </div>
     </section>
 
     <!-- Detailed Modules Breakdown -->
-    <section class="py-20 bg-surface">
+    <section class="py-16 sm:py-20 bg-surface-container-lowest">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
             <!-- Module 1: Presensi Real-Time -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div class="space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">
-                        <span>Modul 01</span> • <span>Operasional Kelas</span>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-brand-surface text-brand-dark text-xs font-bold">
+                        <span>Modul 01</span> &bull; <span>Operasional Kelas</span>
                     </div>
-                    <h2 class="text-3xl font-extrabold text-text-primary">Presensi Harian 1-Klik Tanpa Kertas</h2>
-                    <p class="text-base text-text-secondary leading-relaxed">
-                        Sistem absensi berbasis Livewire 3 dengan pembaruan instan. Guru dapat menandai kehadiran siswa dengan tombol cepat Hadir/Izin/Sakit/Alfa, menambahkan catatan surat dokter, dan status langsung tersinkronisasi ke server.
+                    <h2 class="text-3xl font-extrabold text-text-main font-display">Presensi Harian Per Jam Pelajaran</h2>
+                    <p class="text-base text-on-surface-variant leading-relaxed">
+                        Sistem presensi berbasis Livewire 3 dengan aksi cepat di perangkat seluler. Guru dapat menandai status Hadir/Izin/Sakit/Alfa, mengisi sisa hadir dalam satu ketukan, dan menyimpan catatan alasan ketidakhadiran.
                     </p>
-                    <ul class="space-y-3 text-sm text-text-secondary">
+                    <ul class="space-y-3 text-sm text-on-surface-variant">
                         <li class="flex items-center gap-2">
-                            <svg class="w-5 h-5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-                            <span>Tombol cepat <strong>Tandai Semua Hadir</strong> untuk efisiensi waktu guru.</span>
+                            <svg class="w-5 h-5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            <span>Tombol cepat <strong>Isi Sisa Hadir</strong> lalu konfirmasi via <strong>Simpan Presensi</strong>.</span>
                         </li>
                         <li class="flex items-center gap-2">
-                            <svg class="w-5 h-5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-                            <span>Indikator tersimpan otomatis (<em>Tersimpan ✓</em>) per baris siswa.</span>
+                            <svg class="w-5 h-5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            <span>Terhubung langsung ke laporan matriks harian 1–31 di panel Waka.</span>
                         </li>
                         <li class="flex items-center gap-2">
-                            <svg class="w-5 h-5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-                            <span>Optimasi layar sentuh (touch target 44px+) nyaman digunakan di HP.</span>
+                            <svg class="w-5 h-5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            <span>Tombol status sentuh minimal 44px agar nyaman dipakai di ponsel.</span>
                         </li>
                     </ul>
                 </div>
-                <div class="bg-surface-page p-6 sm:p-8 rounded-3xl border border-border shadow-sm">
-                    <div class="bg-surface rounded-2xl p-4 border border-border space-y-3">
-                        <div class="flex items-center justify-between pb-3 border-b border-border">
-                            <span class="text-xs font-bold text-text-primary">Daftar Kehadiran Siswa</span>
-                            <span class="text-xs text-brand font-semibold">Senin, Jam ke-1</span>
+                <div class="bg-surface-page p-6 sm:p-8 rounded-3xl border border-border-default shadow-card">
+                    <div class="bg-surface-container-lowest rounded-2xl p-4 border border-border-default space-y-3">
+                        <div class="flex items-center justify-between pb-3 border-b border-border-default">
+                            <span class="text-xs font-bold text-text-main">Pratinjau Alur Status Presensi</span>
+                            <span class="text-xs text-brand font-semibold">Per Jam Mengajar</span>
                         </div>
-                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-surface-page border border-border">
-                            <div class="flex items-center gap-3">
-                                <div class="w-8 h-8 rounded-full bg-brand/10 text-brand font-bold text-xs flex items-center justify-center">AF</div>
-                                <div>
-                                    <div class="text-xs font-bold text-text-primary">Ahmad Fauzi</div>
-                                    <div class="text-[10px] text-text-secondary">NISN: 0012345678</div>
-                                </div>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-lg bg-status-hadir/15 text-status-hadir text-xs font-bold">Hadir ✓</span>
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-surface-page border border-border-default">
+                            <span class="text-xs font-bold text-text-main">Hadir / Izin / Sakit / Alfa</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-status-hadir/15 text-status-hadir text-xs font-bold">Terkendali</span>
                         </div>
-                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-surface-page border border-border">
-                            <div class="flex items-center gap-3">
-                                <div class="w-8 h-8 rounded-full bg-brand/10 text-brand font-bold text-xs flex items-center justify-center">SA</div>
-                                <div>
-                                    <div class="text-xs font-bold text-text-primary">Siti Aminah</div>
-                                    <div class="text-[10px] text-text-secondary">NISN: 0012345679</div>
-                                </div>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-lg bg-status-izin/15 text-status-izin text-xs font-bold">Izin</span>
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-surface-page border border-border-default">
+                            <span class="text-xs font-bold text-text-main">Catatan Izin / Sakit</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-status-izin/15 text-status-izin text-xs font-bold">Opsional</span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Module 2: Penilaian Formatif TP -->
+            <!-- Module 2: Penilaian Formatif -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div class="order-2 lg:order-1 bg-surface-page p-6 sm:p-8 rounded-3xl border border-border shadow-sm">
-                    <div class="bg-surface rounded-2xl p-4 border border-border space-y-3">
-                        <div class="flex items-center justify-between pb-3 border-b border-border">
-                            <span class="text-xs font-bold text-text-primary">Rekap Nilai Formatif TP (KKM: 75)</span>
-                            <span class="text-xs text-text-secondary">Kelas X-A • MTK</span>
+                <div class="order-2 lg:order-1 bg-surface-page p-6 sm:p-8 rounded-3xl border border-border-default shadow-card">
+                    <div class="bg-surface-container-lowest rounded-2xl p-5 border border-border-default space-y-4">
+                        <div class="flex items-center justify-between pb-3 border-b border-border-default">
+                            <span class="text-xs font-bold text-text-main">Kategori Formatif &amp; Skala KKM</span>
+                            <span class="text-xs text-on-surface-variant">0 – 100</span>
                         </div>
-                        <div class="grid grid-cols-5 gap-2 text-center text-xs font-semibold text-text-secondary pb-1">
-                            <span class="col-span-2 text-left">Nama Siswa</span>
-                            <span>TP 1</span>
-                            <span>TP 2</span>
-                            <span>Rata-rata</span>
-                        </div>
-                        <div class="grid grid-cols-5 gap-2 items-center text-xs p-2 rounded-xl bg-surface-page border border-border">
-                            <span class="col-span-2 font-bold text-text-primary text-left">Ahmad Fauzi</span>
-                            <span class="p-1 rounded bg-emerald-50 text-emerald-700 font-bold">88</span>
-                            <span class="p-1 rounded bg-emerald-50 text-emerald-700 font-bold">92</span>
-                            <span class="font-bold text-brand">90.0</span>
-                        </div>
-                        <div class="grid grid-cols-5 gap-2 items-center text-xs p-2 rounded-xl bg-surface-page border border-border">
-                            <span class="col-span-2 font-bold text-text-primary text-left">Budi Pratama</span>
-                            <span class="p-1 rounded bg-amber-50 text-amber-700 font-bold">72</span>
-                            <span class="p-1 rounded bg-emerald-50 text-emerald-700 font-bold">78</span>
-                            <span class="font-bold text-amber-700">75.0</span>
+                        <div class="grid grid-cols-2 gap-3 text-xs">
+                            <div class="p-3 rounded-xl bg-surface-page border border-border-default">
+                                <span class="font-bold text-text-main block">Tugas Formatif</span>
+                                <span class="text-on-surface-variant">Tersimpan per mapel &amp; tanggal</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-surface-page border border-border-default">
+                                <span class="font-bold text-text-main block">Ulangan Harian</span>
+                                <span class="text-on-surface-variant">Indikator Tuntas / Remedial</span>
+                            </div>
                         </div>
                     </div>
                 </div>
                 <div class="order-1 lg:order-2 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-blue-100 text-blue-800 text-xs font-bold">
-                        <span>Modul 02</span> • <span>Kurikulum Merdeka</span>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-status-sakit/15 text-status-sakit text-xs font-bold">
+                        <span>Modul 02</span> &bull; <span>Asesmen Formatif</span>
                     </div>
-                    <h2 class="text-3xl font-extrabold text-text-primary">Penilaian Formatif Tujuan Pembelajaran (TP)</h2>
-                    <p class="text-base text-text-secondary leading-relaxed">
-                        Mendukung asesmen berkelanjutan sesuai panduan Kurikulum Merdeka. Guru dapat mendefinisikan TP 1 sampai TP 6, menginput nilai dengan keyboard numerik otomatis di HP, serta melihat status ketuntasan siswa seketika.
+                    <h2 class="text-3xl font-extrabold text-text-main font-display">Penilaian Formatif Tugas &amp; Ulangan Harian</h2>
+                    <p class="text-base text-on-surface-variant leading-relaxed">
+                        Guru dapat menginput nilai Tugas maupun Ulangan Harian dengan keypad numerik/desimal di HP, disertai penghitungan rata-rata kelas langsung dan deteksi ketuntasan terhadap standar KKM madrasah.
                     </p>
-                    <ul class="space-y-3 text-sm text-text-secondary">
+                    <ul class="space-y-3 text-sm text-on-surface-variant">
                         <li class="flex items-center gap-2">
-                            <svg class="w-5 h-5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-                            <span>Input numerik instan dengan validasi batas nilai 0 – 100.</span>
+                            <svg class="w-5 h-5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            <span>Validasi batas nilai ketat pada rentang 0 – 100 dan semester aktif.</span>
                         </li>
                         <li class="flex items-center gap-2">
-                            <svg class="w-5 h-5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-                            <span>Kalkulasi nilai akhir & ketuntasan belajar otomatis.</span>
+                            <svg class="w-5 h-5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            <span>Kalkulasi ketuntasan klasikal otomatis sesuai Pengaturan KKM.</span>
                         </li>
                         <li class="flex items-center gap-2">
-                            <svg class="w-5 h-5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-                            <span>Export rekap nilai formatif ke format Excel untuk wali kelas.</span>
+                            <svg class="w-5 h-5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            <span>Transparansi langsung pada dashboard portofolio masing-masing siswa.</span>
                         </li>
                     </ul>
                 </div>
@@ -129,45 +109,45 @@
             <!-- Module 3: Jadwal & Analitik Waka -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div class="space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">
-                        <span>Modul 03</span> • <span>Manajemen & Supervisi</span>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-status-izin/15 text-status-izin text-xs font-bold">
+                        <span>Modul 03</span> &bull; <span>Manajemen &amp; Supervisi</span>
                     </div>
-                    <h2 class="text-3xl font-extrabold text-text-primary">Jadwal Anti-Bentrok & Laporan Analitik Waka</h2>
-                    <p class="text-base text-text-secondary leading-relaxed">
-                        Waka Kurikulum memiliki kendali penuh untuk memetakan jadwal mengajar seluruh guru tanpa risiko tabrakan ruang/jam, serta memonitor dashboard rekapitulasi kehadiran sekolah secara holistik.
+                    <h2 class="text-3xl font-extrabold text-text-main font-display">Jadwal Anti-Bentrok &amp; Analitik Waka</h2>
+                    <p class="text-base text-on-surface-variant leading-relaxed">
+                        Waka Kurikulum dan Admin TU memetakan jadwal mengajar lintas rombel tanpa bentrok guru maupun kelas, serta memantau tren kehadiran 6 minggu dan mengekspor laporan CSV bersih (CSV injection safe).
                     </p>
-                    <ul class="space-y-3 text-sm text-text-secondary">
+                    <ul class="space-y-3 text-sm text-on-surface-variant">
                         <li class="flex items-center gap-2">
-                            <svg class="w-5 h-5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-                            <span>Deteksi bentrok jadwal otomatis pada saat penyusunan jam.</span>
+                            <svg class="w-5 h-5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            <span>Deteksi bentrok jadwal otomatis dan tampilan Grid Mingguan Senin–Sabtu.</span>
                         </li>
                         <li class="flex items-center gap-2">
-                            <svg class="w-5 h-5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-                            <span>Rekapitulasi presensi bulanan per jenjang kelas (X, XI, XII).</span>
+                            <svg class="w-5 h-5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            <span>Import data massal Excel/CSV untuk Siswa, Guru, Kelas, dan Mapel.</span>
                         </li>
                         <li class="flex items-center gap-2">
-                            <svg class="w-5 h-5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-                            <span>Export CSV dan Excel untuk laporan berkala ke Kemenag.</span>
+                            <svg class="w-5 h-5 text-brand shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            <span>Export CSV laporan akademik dan rekap presensi bulanan siap cetak.</span>
                         </li>
                     </ul>
                 </div>
-                <div class="bg-surface-page p-6 sm:p-8 rounded-3xl border border-border shadow-sm">
+                <div class="bg-surface-page p-6 sm:p-8 rounded-3xl border border-border-default shadow-card">
                     <div class="grid grid-cols-2 gap-4 text-center">
-                        <div class="p-4 rounded-2xl bg-surface border border-border">
-                            <div class="text-2xl font-extrabold text-brand mb-1">98.2%</div>
-                            <div class="text-xs text-text-secondary font-medium">Tingkat Kehadiran Guru</div>
+                        <div class="p-4 rounded-2xl bg-surface-container-lowest border border-border-default">
+                            <div class="text-xl sm:text-2xl font-extrabold text-brand mb-1 font-display">&lt; 60 Detik</div>
+                            <div class="text-xs text-on-surface-variant font-medium">Target Presensi Kelas</div>
                         </div>
-                        <div class="p-4 rounded-2xl bg-surface border border-border">
-                            <div class="text-2xl font-extrabold text-brand mb-1">36 Kelas</div>
-                            <div class="text-xs text-text-secondary font-medium">Jadwal Terjadwal Penuh</div>
+                        <div class="p-4 rounded-2xl bg-surface-container-lowest border border-border-default">
+                            <div class="text-xl sm:text-2xl font-extrabold text-brand mb-1 font-display">4 Peran</div>
+                            <div class="text-xs text-on-surface-variant font-medium">Admin, Waka, Guru, Siswa</div>
                         </div>
-                        <div class="p-4 rounded-2xl bg-surface border border-border">
-                            <div class="text-2xl font-extrabold text-brand mb-1">0 Konflik</div>
-                            <div class="text-xs text-text-secondary font-medium">Jadwal Bebas Tabrakan</div>
+                        <div class="p-4 rounded-2xl bg-surface-container-lowest border border-border-default">
+                            <div class="text-xl sm:text-2xl font-extrabold text-brand mb-1 font-display">0 Konflik</div>
+                            <div class="text-xs text-on-surface-variant font-medium">Validasi Bentrok Jadwal</div>
                         </div>
-                        <div class="p-4 rounded-2xl bg-surface border border-border">
-                            <div class="text-2xl font-extrabold text-brand mb-1">Real-Time</div>
-                            <div class="text-xs text-text-secondary font-medium">Sinkronisasi Database</div>
+                        <div class="p-4 rounded-2xl bg-surface-container-lowest border border-border-default">
+                            <div class="text-xl sm:text-2xl font-extrabold text-brand mb-1 font-display">CSV &amp; Cetak</div>
+                            <div class="text-xs text-on-surface-variant font-medium">Laporan Terstruktur</div>
                         </div>
                     </div>
                 </div>

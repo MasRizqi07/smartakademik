@@ -9,47 +9,61 @@ use Livewire\Component;
 class ProfilGuru extends Component
 {
     public $guru;
+
     public $nama;
+
     public $nip;
+
     public $email;
-    public $phone = '+62 812-3456-7890';
-    public $golongan = 'PNS Gol. IV/a';
+
+    public $phone = '-';
+
+    public $golongan = 'Tenaga Pendidik';
+
     public $isEditOpen = false;
 
     public function mount()
     {
+        $this->ensureGuru();
+
         $user = auth()->user();
-        $this->guru = Guru::where('user_id', $user->id)->first() ?? Guru::first();
-        
+        $this->guru = Guru::where('user_id', $user->id)->first();
+
         if ($this->guru) {
             $this->nama = $this->guru->nama;
             $this->nip = $this->guru->nip_nuptk;
             $this->email = $user->email;
         } else {
             $this->nama = $user->name;
-            $this->nip = '198501012010011001';
+            $this->nip = '';
             $this->email = $user->email;
         }
     }
 
     public function openEdit()
     {
+        $this->ensureGuru();
         $this->isEditOpen = true;
     }
 
     public function updateProfile()
     {
+        $this->ensureGuru();
+
+        $guru = Guru::where('user_id', auth()->id())->first();
+
         $this->validate([
             'nama' => 'required|string|max:255',
-            'nip' => 'required|string|max:30',
-            'phone' => 'required|string|max:20',
+            'nip' => ($guru ? 'required' : 'nullable').'|string|max:30',
+            'phone' => 'nullable|string|max:20',
         ]);
 
-        if ($this->guru) {
-            $this->guru->update([
+        if ($guru) {
+            $guru->update([
                 'nama' => $this->nama,
                 'nip_nuptk' => $this->nip,
             ]);
+            $this->guru = $guru;
         }
 
         auth()->user()->update(['name' => $this->nama]);
@@ -58,10 +72,16 @@ class ProfilGuru extends Component
         session()->flash('message', 'Profil tenaga pendidik berhasil diperbarui.');
     }
 
+    private function ensureGuru(): void
+    {
+        abort_unless(auth()->user()?->hasRole('guru') ?? false, 403);
+    }
+
     public function render()
     {
-        $jadwals = $this->guru 
-            ? JadwalPelajaran::with(['kelas', 'mapel'])->where('guru_id', $this->guru->id)->get()
+        $guru = Guru::where('user_id', auth()->id())->first();
+        $jadwals = $guru
+            ? JadwalPelajaran::with(['kelas', 'mapel'])->where('guru_id', $guru->id)->get()
             : collect([]);
 
         return view('livewire.guru.profil-guru', [

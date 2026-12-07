@@ -5,7 +5,7 @@
             <h1 class="text-2xl font-extrabold text-text-primary tracking-tight">Manajemen Pengguna & Peran (RBAC)</h1>
             <p class="text-sm text-text-secondary mt-1">Kelola akun pengguna portal madrasah, penetapan hak akses peran, dan reset kata sandi.</p>
         </div>
-        <button wire:click="openCreateModal" class="inline-flex items-center gap-2 px-4 py-2.5 bg-brand text-white font-semibold text-xs rounded-lg shadow-sm hover:bg-brand-hover transition-all active:scale-95">
+        <button wire:click="openCreateModal" class="inline-flex items-center gap-2 px-4 min-h-[44px] py-2.5 bg-brand text-white font-semibold text-xs rounded-lg shadow-sm hover:bg-brand-hover transition-all active:scale-95">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
             </svg>
@@ -15,39 +15,39 @@
 
     <!-- Alert Notifications -->
     @if (session()->has('message'))
-        <div class="p-4 bg-status-hadir/10 border border-status-hadir/30 text-status-hadir text-xs font-semibold rounded-xl flex items-center gap-2 shadow-xs">
-            <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+        <div role="status" aria-live="polite" class="p-4 bg-status-hadir/10 border border-status-hadir/30 text-status-hadir text-xs font-semibold rounded-xl flex items-center gap-2 shadow-xs">
+            <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
             <span>{{ session('message') }}</span>
         </div>
     @endif
     @if (session()->has('error'))
-        <div class="p-4 bg-status-alfa/10 border border-status-alfa/30 text-status-alfa text-xs font-semibold rounded-xl flex items-center gap-2 shadow-xs">
-            <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" /></svg>
+        <div role="alert" aria-live="assertive" class="p-4 bg-status-alfa/10 border border-status-alfa/30 text-status-alfa text-xs font-semibold rounded-xl flex items-center gap-2 shadow-xs">
+            <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" /></svg>
             <span>{{ session('error') }}</span>
         </div>
     @endif
 
     <!-- 4 KPI Role Cards -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-surface rounded-2xl p-4 border border-border shadow-card">
-            <div class="text-[11px] font-bold text-text-secondary uppercase">Total Pengguna</div>
-            <div class="text-2xl font-extrabold text-text-primary mt-1">{{ $totalUsers }}</div>
-            <div class="text-[10px] text-text-secondary mt-0.5">Akun Aktif Terdaftar</div>
+        <div class="bg-surface-container-lowest rounded-2xl p-4 border border-border-default shadow-card">
+            <div class="text-[11px] font-bold text-on-surface-variant uppercase">Total Pengguna</div>
+            <div class="text-2xl font-extrabold text-text-main mt-1 font-display tabular-nums">{{ $totalUsers }}</div>
+            <div class="text-[11px] text-on-surface-variant mt-0.5">Akun Aktif Terdaftar</div>
         </div>
-        <div class="bg-surface rounded-2xl p-4 border border-border shadow-card">
+        <div class="bg-surface-container-lowest rounded-2xl p-4 border border-border-default shadow-card">
             <div class="text-[11px] font-bold text-brand uppercase">Guru Pengampu</div>
-            <div class="text-2xl font-extrabold text-brand mt-1">{{ $guruCount }}</div>
-            <div class="text-[10px] text-text-secondary mt-0.5">Hak Akses Presensi & Nilai</div>
+            <div class="text-2xl font-extrabold text-brand mt-1 font-display tabular-nums">{{ $guruCount }}</div>
+            <div class="text-[11px] text-on-surface-variant mt-0.5">Presensi &amp; Nilai</div>
         </div>
-        <div class="bg-surface rounded-2xl p-4 border border-border shadow-card">
-            <div class="text-[11px] font-bold text-info uppercase">Siswa Terdata</div>
-            <div class="text-2xl font-extrabold text-info mt-1">{{ $siswaCount }}</div>
-            <div class="text-[10px] text-text-secondary mt-0.5">Portal Rapor & Jadwal</div>
+        <div class="bg-surface-container-lowest rounded-2xl p-4 border border-border-default shadow-card">
+            <div class="text-[11px] font-bold text-status-sakit uppercase">Siswa Terdata</div>
+            <div class="text-2xl font-extrabold text-status-sakit mt-1 font-display tabular-nums">{{ $siswaCount }}</div>
+            <div class="text-[11px] text-on-surface-variant mt-0.5">Portal Jadwal &amp; Nilai</div>
         </div>
-        <div class="bg-surface rounded-2xl p-4 border border-border shadow-card">
-            <div class="text-[11px] font-bold text-status-izin uppercase">Admin TU & Waka</div>
-            <div class="text-2xl font-extrabold text-status-izin mt-1">{{ $adminCount + $wakaCount }}</div>
-            <div class="text-[10px] text-text-secondary mt-0.5">Akses Penuh Manajemen</div>
+        <div class="bg-surface-container-lowest rounded-2xl p-4 border border-border-default shadow-card">
+            <div class="text-[11px] font-bold text-status-izin uppercase">Admin TU &amp; Waka</div>
+            <div class="text-2xl font-extrabold text-status-izin mt-1 font-display tabular-nums">{{ $adminCount + $wakaCount }}</div>
+            <div class="text-[11px] text-on-surface-variant mt-0.5 tabular-nums">Admin: {{ $adminCount }} &bull; Waka: {{ $wakaCount }}</div>
         </div>
     </div>
 
@@ -89,7 +89,7 @@
                         @php
                             $roleName = $u->roles->first()?->name ?? 'Belum ada peran';
                         @endphp
-                        <tr class="hover:bg-slate-50 transition-colors">
+                        <tr class="hover:bg-surface-container-low transition-colors">
                             <td class="py-3.5 px-5 font-bold text-text-primary">
                                 <div class="flex items-center gap-3">
                                     <div class="w-8 h-8 rounded-full bg-brand/10 text-brand font-bold text-xs flex items-center justify-center">
@@ -119,21 +119,21 @@
                                         Siswa
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-surface-container text-on-surface-variant">
                                         {{ $roleName }}
                                     </span>
                                 @endif
                             </td>
                             <td class="py-3.5 px-5 text-right">
-                                <div class="inline-flex items-center gap-2">
-                                    <button wire:click="openEditModal({{ $u->id }})" class="p-1.5 text-text-secondary hover:text-brand hover:bg-brand-surface rounded-lg transition-colors" title="Edit Akun & Peran">
-                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <div class="inline-flex items-center gap-1">
+                                    <button wire:click="openEditModal({{ $u->id }})" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-2 text-text-secondary hover:text-brand hover:bg-brand-surface rounded-lg transition-colors" title="Edit Akun &amp; Peran" aria-label="Edit akun {{ $u->name }}">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
                                         </svg>
                                     </button>
                                     @if($u->id !== auth()->id())
-                                        <button wire:click="deleteUser({{ $u->id }})" wire:confirm="Yakin ingin menghapus akun {{ $u->name }}?" class="p-1.5 text-text-secondary hover:text-status-alfa hover:bg-status-alfa/10 rounded-lg transition-colors" title="Hapus Akun">
-                                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                        <button wire:click="deleteUser({{ $u->id }})" wire:confirm="Yakin ingin menghapus akun {{ $u->name }}?" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-2 text-text-secondary hover:text-status-alfa hover:bg-status-alfa/10 rounded-lg transition-colors" title="Hapus Akun" aria-label="Hapus akun {{ $u->name }}">
+                                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
                                             </svg>
                                         </button>
@@ -143,8 +143,8 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="py-8 text-center text-xs text-text-secondary">
-                                Tidak ada data pengguna yang sesuai dengan kriteria.
+                            <td colspan="4" class="p-6">
+                                <x-empty-state title="Tidak ada data pengguna" description="Tidak ada akun pengguna yang sesuai dengan kriteria pencarian." />
                             </td>
                         </tr>
                     @endforelse
@@ -152,9 +152,14 @@
             </table>
         </div>
 
-        <div class="p-4 border-t border-border">
-            {{ $users->links() }}
-        </div>
+        @if($users->hasPages() || $users->total() > 0)
+            <div class="p-4 border-t border-border-default bg-surface flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <x-pagination-summary :paginator="$users" />
+                @if($users->hasPages())
+                    <div>{{ $users->links() }}</div>
+                @endif
+            </div>
+        @endif
     </div>
 
     <!-- Create / Edit User Modal -->
@@ -165,27 +170,27 @@
                     <h3 class="font-bold text-sm text-text-primary">
                         {{ $userId ? 'Edit Akun Pengguna' : 'Tambah Pengguna Baru' }}
                     </h3>
-                    <button wire:click="$set('isModalOpen', false)" class="text-text-secondary hover:text-text-primary">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
+                    <button wire:click="$set('isModalOpen', false)" type="button" aria-label="Tutup" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-text-secondary hover:text-text-primary">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
                     </button>
                 </div>
 
                 <form wire:submit="save" class="space-y-4 text-xs">
                     <div>
-                        <label class="block font-semibold text-text-primary mb-1">Nama Lengkap</label>
-                        <input wire:model="name" type="text" class="w-full py-2 px-3 rounded-lg border border-border bg-surface-page focus:ring-1 focus:ring-brand outline-none" placeholder="Contoh: Muhammad Rizqi, S.Pd." required />
+                        <label for="urm-name" class="block font-semibold text-text-primary mb-1">Nama Lengkap</label>
+                        <input id="urm-name" wire:model="name" type="text" class="w-full min-h-[44px] py-2 px-3 rounded-lg border border-border bg-surface-page focus:ring-1 focus:ring-brand outline-none" placeholder="Contoh: Muhammad Rizqi, S.Pd." required />
                         @error('name') <span class="text-status-alfa text-[10px]">{{ $message }}</span> @enderror
                     </div>
 
                     <div>
-                        <label class="block font-semibold text-text-primary mb-1">Email / Username Login</label>
-                        <input wire:model="email" type="email" class="w-full py-2 px-3 rounded-lg border border-border bg-surface-page focus:ring-1 focus:ring-brand outline-none" placeholder="email@man4jombang.sch.id" required />
+                        <label for="urm-email" class="block font-semibold text-text-primary mb-1">Email / Username Login</label>
+                        <input id="urm-email" wire:model="email" type="email" class="w-full min-h-[44px] py-2 px-3 rounded-lg border border-border bg-surface-page focus:ring-1 focus:ring-brand outline-none" placeholder="email@man4jombang.sch.id" required />
                         @error('email') <span class="text-status-alfa text-[10px]">{{ $message }}</span> @enderror
                     </div>
 
                     <div>
-                        <label class="block font-semibold text-text-primary mb-1">Peran Akun (Role)</label>
-                        <select wire:model="role" class="w-full py-2 px-3 rounded-lg border border-border bg-surface-page focus:ring-1 focus:ring-brand outline-none">
+                        <label for="urm-role" class="block font-semibold text-text-primary mb-1">Peran Akun (Role)</label>
+                        <select id="urm-role" wire:model="role" class="w-full min-h-[44px] py-2 px-3 rounded-lg border border-border bg-surface-page focus:ring-1 focus:ring-brand outline-none">
                             <option value="guru">Guru Pengampu</option>
                             <option value="siswa">Siswa</option>
                             <option value="waka_kurikulum">Waka Kurikulum</option>
@@ -195,16 +200,16 @@
                     </div>
 
                     <div>
-                        <label class="block font-semibold text-text-primary mb-1">
+                        <label for="urm-password" class="block font-semibold text-text-primary mb-1">
                             {{ $userId ? 'Kata Sandi Baru (Kosongkan jika tidak diubah)' : 'Kata Sandi' }}
                         </label>
-                        <input wire:model="password" type="password" class="w-full py-2 px-3 rounded-lg border border-border bg-surface-page focus:ring-1 focus:ring-brand outline-none" placeholder="Minimal 6 karakter" {{ $userId ? '' : 'required' }} />
+                        <input id="urm-password" wire:model="password" type="password" class="w-full min-h-[44px] py-2 px-3 rounded-lg border border-border bg-surface-page focus:ring-1 focus:ring-brand outline-none" placeholder="Minimal 8 karakter, huruf dan angka" {{ $userId ? '' : 'required' }} />
                         @error('password') <span class="text-status-alfa text-[10px]">{{ $message }}</span> @enderror
                     </div>
 
                     <div class="flex justify-end gap-2 pt-3 border-t border-border">
-                        <button wire:click="$set('isModalOpen', false)" type="button" class="px-4 py-2 text-xs font-semibold rounded-lg border border-border text-text-secondary hover:bg-slate-50">Batal</button>
-                        <button type="submit" class="px-5 py-2 text-xs font-bold rounded-lg bg-brand text-white hover:bg-brand-hover shadow-xs">Simpan Pengguna</button>
+                        <button wire:click="$set('isModalOpen', false)" type="button" class="min-h-[44px] px-4 py-2 text-xs font-semibold rounded-lg border border-border text-text-secondary hover:bg-surface-container">Batal</button>
+                        <button type="submit" wire:loading.attr="disabled" wire:target="save" class="min-h-[44px] px-5 py-2 text-xs font-bold rounded-lg bg-brand text-white hover:bg-brand-hover shadow-xs disabled:opacity-60">Simpan Pengguna</button>
                     </div>
                 </form>
             </div>

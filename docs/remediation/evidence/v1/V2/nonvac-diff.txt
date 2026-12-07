@@ -1,0 +1,13 @@
+diff --git a/app/Livewire/Admin/UserRoleManager.php b/app/Livewire/Admin/UserRoleManager.php
+index b6cba69..096696b 100644
+--- a/app/Livewire/Admin/UserRoleManager.php
++++ b/app/Livewire/Admin/UserRoleManager.php
+@@ -36,7 +36,7 @@ class UserRoleManager extends Component
+ 
+     private function ensureAdmin(): void
+     {
+-        abort_unless(auth()->user()?->hasRole('admin_tu') ?? false, 403);
++        // Temporarily disabled to prove AccessMatrixTest non-vacuity
+     }
+ 
+     public function rules(): array

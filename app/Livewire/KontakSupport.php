@@ -2,91 +2,113 @@
 
 namespace App\Livewire;
 
+use App\Models\PengaturanAkademik;
+use App\Models\SupportTicket;
+use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Component;
 
 class KontakSupport extends Component
 {
-    public $nama = '';
-    public $emailOrId = '';
-    public $kategori = 'login';
-    public $pesan = '';
+    public string $nama = '';
 
-    public $ticketSearch = '';
-    public $searchResult = null;
-    public $submittedTicketId = null;
+    public string $emailOrId = '';
 
-    public $chatMessages = [
-        ['sender' => 'agent', 'time' => '10:00', 'text' => 'Halo! Ada kendala operasional portal yang bisa kami bantu?'],
-    ];
-    public $chatInput = '';
+    public string $kategori = 'login';
 
-    public function submitTicket()
+    public string $pesan = '';
+
+    public string $ticketSearch = '';
+
+    /** @var array{ticket_code: string, kategori: string, status: string, status_label: string, created_at: string}|null */
+    public ?array $searchResult = null;
+
+    public bool $ticketNotFound = false;
+
+    public ?string $submittedTicketId = null;
+
+    public function submitTicket(): void
     {
-        $this->validate([
-            'nama' => 'required|string|max:255',
-            'emailOrId' => 'required|string|max:255',
-            'kategori' => 'required',
-            'pesan' => 'required|string|min:5',
-        ]);
+        $rateKey = 'support-ticket:'.request()->ip();
+        if (RateLimiter::tooManyAttempts($rateKey, 5)) {
+            $seconds = RateLimiter::availableIn($rateKey);
+            $this->addError('rateLimit', "Terlalu banyak pengiriman tiket. Silakan coba lagi dalam {$seconds} detik.");
 
-        $this->submittedTicketId = 'TK-' . rand(1000, 9999);
-        session()->flash('ticket_success', "Tiket bantuan berhasil dibuat dengan nomor referensi #{$this->submittedTicketId}. Tim IT akan merespons dalam 15-30 menit.");
-
-        $this->nama = '';
-        $this->emailOrId = '';
-        $this->pesan = '';
-    }
-
-    public function checkTicket()
-    {
-        if (empty($this->ticketSearch)) {
-            $this->searchResult = null;
             return;
         }
 
-        $query = strtoupper(trim($this->ticketSearch));
-        $this->searchResult = [
-            'ticket_id' => $query,
-            'status' => 'Sedang Diproses (In Progress)',
-            'priority' => 'Tinggi (High)',
-            'updated_at' => '10 Menit yang lalu',
-            'technician' => 'Rizki - IT Support Unit',
-            'note' => 'Permintaan perbaikan hak akses kelas sedang diverifikasi oleh Tim Kurikulum.'
-        ];
+        $this->validate([
+            'nama' => 'required|string|max:255',
+            'emailOrId' => 'required|string|max:255',
+            'kategori' => 'required|in:login,attendance,grades,schedule,other',
+            'pesan' => 'required|string|min:10|max:2000',
+        ]);
+
+        RateLimiter::hit($rateKey, 600);
+
+        $ticket = SupportTicket::create([
+            'ticket_code' => SupportTicket::generateCode(),
+            'nama' => $this->nama,
+            'email_or_id' => $this->emailOrId,
+            'kategori' => $this->kategori,
+            'pesan' => $this->pesan,
+            'status' => 'open',
+            'user_id' => auth()->id(),
+        ]);
+
+        $this->submittedTicketId = $ticket->ticket_code;
+        session()->flash(
+            'ticket_success',
+            "Tiket bantuan berhasil dikirim dengan kode #{$ticket->ticket_code}. Simpan kode ini untuk memantau status tiket Anda."
+        );
+
+        $this->reset(['nama', 'emailOrId', 'pesan']);
+        $this->kategori = 'login';
     }
 
-    public function sendChat()
+    public function checkTicket(): void
     {
-        if (trim($this->chatInput) === '') return;
+        $this->ticketNotFound = false;
+        $code = strtoupper(trim($this->ticketSearch));
 
-        $this->chatMessages[] = [
-            'sender' => 'user',
-            'time' => date('H:i'),
-            'text' => $this->chatInput,
-        ];
+        if ($code === '') {
+            $this->searchResult = null;
 
-        $userQuery = strtolower($this->chatInput);
-        $this->chatInput = '';
-
-        // Simulated AI / IT Auto Response
-        $reply = 'Terima kasih telah menghubungi kami. Pesan Anda telah dicatat oleh sistem.';
-        if (str_contains($userQuery, 'password') || str_contains($userQuery, 'login')) {
-            $reply = 'Untuk reset password, Anda dapat menggunakan tombol "Lupa Password" atau mendatangi ruang Tata Usaha dengan membawa NIP/NISN.';
-        } elseif (str_contains($userQuery, 'absen') || str_contains($userQuery, 'presensi')) {
-            $reply = 'Pastikan koneksi internet stabil saat input presensi. Tombol "Tandai Semua Hadir" dapat mempercepat pengisian.';
-        } elseif (str_contains($userQuery, 'nilai') || str_contains($userQuery, 'tp')) {
-            $reply = 'Nilai formatif TP 1-5 diisi rentang 0-100 dan sistem akan otomatis mengalkulasi rata-ratanya.';
+            return;
         }
 
-        $this->chatMessages[] = [
-            'sender' => 'agent',
-            'time' => date('H:i'),
-            'text' => $reply,
+        $ticket = SupportTicket::where('ticket_code', $code)
+            ->first(['ticket_code', 'kategori', 'status', 'created_at']);
+
+        if (! $ticket) {
+            $this->searchResult = null;
+            $this->ticketNotFound = true;
+
+            return;
+        }
+
+        $statusLabel = match ($ticket->status) {
+            'in_progress' => 'Sedang Diproses',
+            'resolved' => 'Selesai Ditangani',
+            default => 'Menunggu Tindak Lanjut',
+        };
+
+        $this->searchResult = [
+            'ticket_code' => $ticket->ticket_code,
+            'kategori' => $ticket->kategori,
+            'status' => $ticket->status,
+            'status_label' => $statusLabel,
+            'created_at' => $ticket->created_at ? $ticket->created_at->diffForHumans() : '-',
         ];
     }
 
     public function render()
     {
-        return view('livewire.kontak-support');
+        $setting = PengaturanAkademik::current();
+
+        return view('livewire.kontak-support', [
+            'emailMadrasah' => $setting?->email_madrasah ?: '-',
+            'teleponMadrasah' => $setting?->telepon_madrasah ?: '-',
+            'alamatMadrasah' => $setting?->alamat_madrasah ?: 'PP. Mamba\'ul Ma\'arif Denanyar, Jombang',
+        ]);
     }
 }

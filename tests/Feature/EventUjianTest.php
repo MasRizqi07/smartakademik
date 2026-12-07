@@ -109,4 +109,43 @@ class EventUjianTest extends TestCase
             ->assertSee('Matematika Peminatan')
             ->assertDontSee('Fisika Terapan');
     }
+
+    public function test_edit_event_ujian_updates_fields_and_records_audit_log(): void
+    {
+        $event = EventUjian::create([
+            'nama' => 'Ujian Awal',
+            'jenis' => 'PTS Ganjil',
+            'tanggal' => '2026-09-20',
+            'waktu' => '07:30 - 09:30',
+            'ruangan' => 'Ruang 01',
+            'pengawas_nama' => 'Guru Awal',
+            'peserta' => 24,
+            'status' => 'Persiapan',
+        ]);
+
+        Livewire::actingAs($this->adminUser)
+            ->test(EventUjianManager::class)
+            ->call('openEditModal', $event->id)
+            ->assertSet('eventId', $event->id)
+            ->assertSet('namaUjian', 'Ujian Awal')
+            ->assertSet('peserta', 24)
+            ->assertSet('status', 'Persiapan')
+            ->set('namaUjian', 'Ujian Revisi Final')
+            ->set('peserta', 32)
+            ->set('status', 'Terjadwal')
+            ->call('saveEvent')
+            ->assertSet('isAddOpen', false);
+
+        $this->assertDatabaseHas('event_ujian', [
+            'id' => $event->id,
+            'nama' => 'Ujian Revisi Final',
+            'peserta' => 32,
+            'status' => 'Terjadwal',
+        ]);
+
+        $this->assertDatabaseHas('audit_logs', [
+            'action' => 'event_ujian.updated',
+            'user_id' => $this->adminUser->id,
+        ]);
+    }
 }

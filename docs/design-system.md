@@ -1,6 +1,6 @@
 # Design System — Platform Operasional Akademik MAN 4 Jombang
 
-**Stack:** Tailwind CSS (Laravel 13 default) + Blade + Livewire 3
+**Stack:** Tailwind CSS 3 (`Vite 8`) + Blade + Livewire 3.8 + Laravel 13.24
 **Prinsip:** mobile-first, data-density tinggi tapi tetap scannable, dipakai guru buru-buru di sela jam mengajar — bukan dashboard kontemplatif.
 
 ---
@@ -12,70 +12,26 @@
 3. **Status visual instan.** Warna dan ikon untuk status kehadiran (hadir/izin/sakit/alfa) harus bisa dibaca sekilas tanpa membaca teks.
 4. **Netral secara institusional.** Bukan web pemasaran sekolah — hindari ornamen islami/dekoratif berat yang sudah ada di website utama. Ini alat kerja, tampilan tenang dan fungsional.
 
-## 2. Token Architecture (Material Design 3 Semantic Tokens)
+## 2. Token Architecture (3-Tier Semantic Tokens)
 
-Sistem token diimplementasikan langsung melalui theme extension di `tailwind.config.js` menggunakan penamaan semantik berbasis Material Design 3 (M3). Komponen menggunakan nama kelas semantik Tailwind (bukan arbitrary hex values inline).
+Sistem token memakai arsitektur CSS variables **3-tier** di [`resources/css/app.css`](../resources/css/app.css) yang diekspos ke Tailwind melalui [`tailwind.config.js`](../tailwind.config.js). Komponen dilarang memakai warna Tailwind mentah (seperti `bg-emerald-600`, `text-slate-700`) maupun arbitrary hex inline.
 
-```javascript
-// tailwind.config.js theme.extend.colors
-colors: {
-    // Surface & Background
-    'surface': '#f7f9fb',
-    'surface-dim': '#d8dadc',
-    'surface-bright': '#f7f9fb',
-    'surface-container-lowest': '#ffffff',
-    'surface-container-low': '#f2f4f6',
-    'surface-container': '#eceef0',
-    'surface-container-high': '#e6e8ea',
-    'surface-container-highest': '#e0e3e5',
-    'on-surface': '#191c1e',
-    'on-surface-variant': '#3d4a42',
-    
-    // Brand & Primary
-    'primary': '#006948',
-    'on-primary': '#ffffff',
-    'primary-container': '#00855d',
-    'on-primary-container': '#f5fff7',
-    
-    // Secondary & Neutral
-    'secondary': '#515f74',
-    'on-secondary': '#ffffff',
-    'secondary-container': '#d5e3fc',
-    'on-secondary-container': '#57657a',
-    
-    // Status Absensi
-    'status-hadir': '#22c55e',
-    'status-izin':  '#f59e0b',
-    'status-sakit': '#0ea5e9',
-    'status-alfa':  '#f43f5e',
-    
-    // Borders & Text
-    'border-default': '#e2e8f0',
-    'text-main': '#0f172a',
-    
-    // Brand Palette
-    brand: {
-        50: '#ecfdf5',
-        100: '#d1fae5',
-        500: '#006948',
-        600: '#006948',
-        900: '#002114',
-    }
-}
-```
-
-> **Catatan Arsitektur Token & Dark Mode:**
-> 3-tier CSS variable migration deferred until dark mode is actually scoped — tracked as a future phase, not MVP debt. Implementasi flat theme extension dengan semantic tokens yang aktif saat ini sudah stabil, teruji, dan mencukupi kebutuhan operasional MVP.
+1. **Tier 1 — Primitives (`:root` CSS internal):** skema warna mentah (`--color-slate-*`, `--color-emerald-*`, `--color-amber-*`, `--color-sky-500`, `--color-rose-500`, `--color-green-500`). Tidak direferensikan langsung di Blade.
+2. **Tier 2 — Canonical Semantic Tokens + RGB Channels (`resources/css/app.css`):**
+   - **Brand:** `brand` (`#059669`), `brand-hover` (`#047857`), `brand-dark` (`#064e3b`), `brand-surface` (`#ecfdf5`) beserta `--color-brand*-rgb` untuk dukungan alpha modifier (`/10`, `/15`, `/20`, `/40`).
+   - **Surface & Text:** `surface-page` (`#f8fafc`), `surface` (`#ffffff`), `border` (`#e2e8f0`), `text-primary` (`#0f172a`), `text-secondary` (`#475569`).
+   - **Status & Feedback:** `status-hadir` (`#22c55e`), `status-izin` (`#f59e0b`), `status-sakit` (`#0ea5e9`), `status-alfa` (`#f43f5e`), `danger` (`#e11d48`), `info` (`#2563eb`).
+3. **Tier 3 — M3 Compatibility Aliases:** `--color-surface-container-*`, `--color-on-surface*`, `--color-outline*`, `--color-primary*` yang tetap terpetakan di `:root` dan `tailwind.config.js` agar seluruh modul lama maupun baru seragam.
 
 ## 3. Tipografi
 
-- **Font:** `Inter` (sudah default di starter kit Laravel 13, no extra load) — legibility tinggi di layar kecil.
+- **Font:** `Inter` (`font-sans`, fallback `Plus Jakarta Sans`) untuk keterbacaan tabel/formulir kecil, dan `Outfit` (`font-display`) untuk judul KPI & display portal, dengan `tabular-nums` untuk seluruh angka statistik dan matrik.
 - **Skala:**
   - `text-xs` (12px) — label sekunder, timestamp
   - `text-sm` (14px) — body default, isi tabel
   - `text-base` (16px) — form input (mencegah auto-zoom iOS saat fokus input)
   - `text-lg` / `text-xl` — judul halaman, angka ringkasan
-- **Weight:** `font-medium` untuk label & nama siswa/mapel, `font-normal` untuk body, `font-semibold` hanya untuk judul & CTA.
+- **Weight:** `font-medium` untuk label & nama siswa/mapel, `font-normal` untuk body, `font-semibold` / `font-bold` untuk judul & CTA.
 
 ## 4. Spacing & Layout
 
@@ -109,22 +65,28 @@ Jangan pakai warna sama untuk dua status berbeda — ini satu-satunya sinyal vis
 - Untuk CRUD master data & rekap: tabel standar dengan sort/filter, boleh lebih dense karena role ini dominan akses dari desktop TU.
 - Pagination, bukan infinite scroll — data akademik butuh referensi baris yang stabil (mis. saat cross-check dengan dokumen fisik).
 
-## 6. Aksesibilitas Minimum
+### 5.5 Identitas Brand, Navigasi Mobile & Cetak
+- **Brand Monogram (`M4J`):** Komponen [`<x-application-logo>`](../resources/views/components/application-logo.blade.php) dan [`public/favicon.svg`](../public/favicon.svg) menampilkan logo resmi buku terbuka & topi wisuda madrasah dengan monogram `M4J`.
+- **Sticky Mobile Bottom Nav:** Pada `< md` (`<768px`), `<nav data-mobile-bottom-nav>` memetakan hingga 4–5 rute primer per peran dengan target sentuh $\ge 44\text{px}$. Sticky action bar (`Simpan Presensi`, `Simpan Nilai`) diposisikan di `bottom-16 md:bottom-4` agar tidak tertutup bottom bar.
+- **Lonceng Agenda (`upcomingEvents`):** Lazy computed property di `navigation.blade.php` yang hanya menjalankan kueri saat popover dibuka (`$bellOpen`), menjaga 0 overhead SQL pada render normal.
 
-- Kontras teks minimum AA (4.5:1 body, 3:1 elemen UI besar) — dicek terhadap token di atas, bukan diasumsikan.
+## 6. Aksesibilitas & Motion Terarah
+
+- Kontras teks minimum AA (4.5:1 body, 3:1 elemen UI besar).
 - Semua badge status punya teks/label, tidak hanya warna (untuk guru/siswa dengan buta warna).
-- Focus state terlihat jelas (`ring-2 ring-emerald-500`) — banyak interaksi lewat keyboard/tab di sisi Admin/TU.
+- Focus state terlihat jelas (`ring-2 ring-brand/40` / `focus:border-brand` `focus:ring-brand/20`) — mendukung navigasi keyboard/tab di sisi Admin/TU.
+- **Purposeful Motion & Print Isolation:** Hanya primitif berbasis data dan loading yang digunakan: `.progress-ring-circle` (SVG radial ring siswa), `.chart-bar-fill` (`@keyframes chartBarGrow`), dan `.skeleton-shimmer`, dengan dukungan penuh `@media (prefers-reduced-motion: reduce)` serta `@media print` yang menyembunyikan sidebar, topbar, dan bottom navigation.
 
 ## 7. Yang Sengaja Tidak Dibangun (MVP)
 
 - Dark mode toggle
-- Animasi/transisi kompleks (Livewire loading state cukup pakai `wire:loading` sederhana)
-- Custom illustration/ikon set — pakai Heroicons (built-in ekosistem Tailwind/Laravel), jangan generate icon custom untuk MVP.
+- Animasi dekoratif tak bermakna (`backdrop-blur`, `animate-ping`, `animate-float`, `hover-lift`, `glass-card`, `shadow-glow`, `text-gradient`, shader WebGL)
+- Custom illustration berlebih — ikon UI operasional menggunakan Heroicons konsisten plus `<x-application-logo>`.
 
-## 8. Post-audit Decisions (Remediation)
+## 8. Post-audit & Hardening Decisions
 
 1. **Feature Flagging:** Marketing public pages are gated behind `config('features.public_marketing')` (`FEATURE_PUBLIC_MARKETING=false`). Toggle via `.env` + `php artisan route:clear`.
-2. **Token Discipline:** Brand & status colors must use canonical tokens (`brand`, `status-{hadir,izin,sakit,alfa}`, `danger`). Alpha modifiers (`/10`, `/15`) require RGB channel variables (`--color-*-rgb`) in `app.css`.
+2. **Token Discipline:** Brand & status colors must use canonical tokens (`brand`, `status-{hadir,izin,sakit,alfa}`, `danger`, `info`). Alpha modifiers (`/10`, `/15`) require RGB channel variables (`--color-*-rgb`) in `app.css` and CSS output verified by `scripts/check-discipline.sh`.
 3. **Absensi "Isi Sisa sebagai Hadir":** Mutasi lokal murni pada component state untuk siswa belum ditandai, tidak menimpa status yang ada, tanpa direct DB write, wajib `wire:confirm`, persistensi hanya via `save()`.
-4. **Deferred Public Pages Policy:** Mengaktifkan flag public marketing di luar local development membutuhkan test suite untuk 3 komponen terkait, audit keamanan form Kontak, dan persetujuan eksplisit owner.
+4. **Hardened Public Pages Policy:** Modul publik (`/`, `/tentang`, `/fitur`, `/prestasi`, `/kalender`, `/bantuan`, `/kontak`) telah diperkeras dengan data riil (`PrestasiSiswa`, `EventUjian`, `PengaturanAkademik`, `SupportTicket` + rate limit 5 tiket / 10 menit), penghapusan mutasi anonim & angka palsu, serta rute aman `Route::has()` sambil tetap mempertahankan `FEATURE_PUBLIC_MARKETING=false` secara default di produksi.
 

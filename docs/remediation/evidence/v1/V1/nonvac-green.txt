@@ -1,0 +1,15 @@
+PHPUnit 12.5.47 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.9
+Configuration: D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\phpunit.xml
+
+Time: 00:00.542, Memory: 58.00 MB
+
+[4mQuality Gates (Tests\Feature\QualityGates)[0m
+[32m ✔ [0mPrevent lazy loading is enabled outside production
+[32m ✔ [0mEager loaded collection does not violate lazy loading
+[32m ✔ [0mPassword defaults enforce min 8 letters and numbers
+
+[30;42mOK (3 tests, 5 assertions)[0m
+{"tool":"phpunit","result":"passed","tests":3,"passed":3,"assertions":5,"duration_ms":540}
+EXIT_CODE:0

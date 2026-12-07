@@ -1,0 +1,7 @@
+﻿PHP 8.5.9 (cli) (built: Jul 28 2026 13:21:24) (ZTS Visual C++ 2022 x64)
+Copyright (c) The PHP Group
+Built by The PHP Group
+Zend Engine v4.5.9, Copyright (c) Zend Technologies
+    with Zend OPcache v8.5.9, Copyright (c), by Zend Technologies
+0540e68c51ef8c1de0e45abe3e072a06ab6b8a8a
+2026-12-06 18:32:29 +07:00

@@ -2,8 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\NilaiFormatif;
 use App\Models\JadwalPelajaran;
+use App\Models\NilaiFormatif;
 use App\Models\User;
 
 class NilaiFormatifPolicy

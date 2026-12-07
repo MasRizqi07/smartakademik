@@ -7,14 +7,14 @@ use App\Imports\KelasImport;
 use App\Imports\MapelImport;
 use App\Imports\SiswaImport;
 use App\Livewire\Admin\ImportExcel;
-use App\Models\Guru;
+use App\Livewire\Admin\SiswaManager;
 use App\Models\Kelas;
-use App\Models\Mapel;
 use App\Models\Siswa;
 use App\Models\User;
 use Database\Seeders\RoleAndUserSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Hash;
 use Livewire\Livewire;
 use Maatwebsite\Excel\Facades\Excel;
 use Tests\TestCase;
@@ -62,7 +62,7 @@ class ImportExcelTest extends TestCase
     public function test_siswa_import_logic()
     {
         $file = UploadedFile::fake()->createWithContent('siswa.csv', "nisn,nama,tingkat,nama_kelas\n0099887766,Budi Import,X,X-A");
-        
+
         Excel::import(new SiswaImport, $file);
 
         $this->assertDatabaseHas('siswa', [
@@ -76,7 +76,7 @@ class ImportExcelTest extends TestCase
         $user = User::find($siswa->user_id);
         $this->assertNotNull($user);
         $this->assertEquals('0099887766@siswa.smartakademik.local', $user->email);
-        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('0099887766', $user->password));
+        $this->assertTrue(Hash::check('0099887766', $user->password));
         $this->assertTrue((bool) $user->must_change_password);
         $this->assertTrue($user->hasRole('siswa'));
     }
@@ -95,7 +95,7 @@ class ImportExcelTest extends TestCase
 
         // Retroactive single creation via SiswaManager
         Livewire::actingAs($this->adminUser)
-            ->test(\App\Livewire\Admin\SiswaManager::class)
+            ->test(SiswaManager::class)
             ->call('createUserAccount', $unprovisionedSiswa->id)
             ->assertHasNoErrors();
 
@@ -104,7 +104,7 @@ class ImportExcelTest extends TestCase
 
         $user = User::find($unprovisionedSiswa->user_id);
         $this->assertEquals('1122334455@siswa.smartakademik.local', $user->email);
-        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('1122334455', $user->password));
+        $this->assertTrue(Hash::check('1122334455', $user->password));
         $this->assertTrue((bool) $user->must_change_password);
         $this->assertTrue($user->hasRole('siswa'));
 
@@ -117,7 +117,7 @@ class ImportExcelTest extends TestCase
         ]);
 
         Livewire::actingAs($this->adminUser)
-            ->test(\App\Livewire\Admin\SiswaManager::class)
+            ->test(SiswaManager::class)
             ->call('generateMissingAccounts')
             ->assertHasNoErrors();
 
@@ -131,7 +131,7 @@ class ImportExcelTest extends TestCase
     public function test_guru_import_logic()
     {
         $file = UploadedFile::fake()->createWithContent('guru.csv', "nip_nuptk,nama,email\n199988776655,Guru Import,guruimport@smartakademik.test");
-        
+
         Excel::import(new GuruImport, $file);
 
         $this->assertDatabaseHas('guru', [
@@ -146,7 +146,7 @@ class ImportExcelTest extends TestCase
     public function test_kelas_import_logic()
     {
         $file = UploadedFile::fake()->createWithContent('kelas.csv', "nama_kelas,tingkat\nXI-IPA-1,XI");
-        
+
         Excel::import(new KelasImport, $file);
 
         $this->assertDatabaseHas('kelas', [
@@ -158,7 +158,7 @@ class ImportExcelTest extends TestCase
     public function test_mapel_import_logic()
     {
         $file = UploadedFile::fake()->createWithContent('mapel.csv', "kode_mapel,nama_mapel\nFIS,Fisika");
-        
+
         Excel::import(new MapelImport, $file);
 
         $this->assertDatabaseHas('mapel', [

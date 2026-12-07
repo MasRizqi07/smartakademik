@@ -1,0 +1,13 @@
+diff --git a/app/Livewire/Guru/AbsensiGuru.php b/app/Livewire/Guru/AbsensiGuru.php
+index c5f4649..2c891aa 100644
+--- a/app/Livewire/Guru/AbsensiGuru.php
++++ b/app/Livewire/Guru/AbsensiGuru.php
+@@ -44,7 +44,7 @@ private function jadwalOrFail(): JadwalPelajaran
+         abort_unless($this->tanggal === today()->toDateString(), 422, 'Tanggal presensi hanya boleh hari ini. Muat ulang halaman.');
+         $jadwal = JadwalPelajaran::findOrFail($this->selectedJadwalId);
+         $this->authorize('create', [Absensi::class, $jadwal]);   // unconditional
+-        abort_unless($jadwal->hari === JadwalPelajaran::hariSekarang(), 422, 'Jadwal ini tidak berlangsung hari ini.');
++        // Temporarily disabled to prove PrdFlowsTest weekday non-vacuity
+ 
+         return $jadwal;
+     }

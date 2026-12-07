@@ -105,7 +105,6 @@ export default {
                 'status-izin': 'rgb(var(--color-status-izin-rgb) / <alpha-value>)',
                 'status-sakit': 'rgb(var(--color-status-sakit-rgb) / <alpha-value>)',
                 'status-alfa': 'rgb(var(--color-status-alfa-rgb) / <alpha-value>)',
-                'danger': 'rgb(var(--color-danger-rgb) / <alpha-value>)',
                 'border-default': 'rgb(var(--color-border-default-rgb) / <alpha-value>)',
                 'text-main': 'rgb(var(--color-text-main) / <alpha-value>)',
             },

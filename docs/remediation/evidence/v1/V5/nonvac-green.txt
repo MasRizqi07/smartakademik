@@ -1,0 +1,17 @@
+PHPUnit 12.5.47 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.9
+Configuration: D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\phpunit.xml
+
+Time: 00:00.702, Memory: 64.00 MB
+
+[4mPerformance And Reliability (Tests\Feature\PerformanceAndReliability)[0m
+[32m ✔ [0mDashboard redirect controller routes each role and handles no role
+[32m ✔ [0mDashboards execute within strict query budgets
+[32m ✔ [0mManagers and reports have constant query counts as data scales
+[32m ✔ [0mAll listing components paginate large datasets
+[32m ✔ [0mPrevent lazy loading guard is enabled outside production
+
+[30;42mOK (5 tests, 35 assertions)[0m
+{"tool":"phpunit","result":"passed","tests":5,"passed":5,"assertions":35,"duration_ms":702}
+EXIT_CODE:0

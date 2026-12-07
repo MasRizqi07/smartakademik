@@ -1,17 +1,17 @@
 @props(['headers' => []])
 
-<div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-soft">
-    <table class="w-full text-sm text-left text-slate-600">
-        <thead class="text-xs text-slate-700 uppercase bg-slate-50 border-b border-border sticky top-0 z-10">
+<div class="overflow-x-auto rounded-xl border border-border-default bg-surface-container-lowest shadow-card">
+    <table class="w-full text-sm text-left text-text-secondary">
+        <thead class="text-xs text-on-surface-variant uppercase bg-surface-container-low border-b border-border-default">
             <tr>
                 @foreach($headers as $header)
-                    <th scope="col" class="px-6 py-4 font-semibold tracking-wider">
+                    <th scope="col" class="px-5 py-3.5 font-semibold tracking-wider whitespace-nowrap">
                         {{ $header }}
                     </th>
                 @endforeach
             </tr>
         </thead>
-        <tbody class="divide-y divide-slate-100">
+        <tbody class="divide-y divide-border-default/60 text-text-primary">
             {{ $slot }}
         </tbody>
     </table>

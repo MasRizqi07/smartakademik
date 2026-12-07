@@ -1,0 +1,161 @@
+{
+    "total_count":  1,
+    "jobs":  [
+                 {
+                     "id":  146069159158,
+                     "run_id":  47645429288,
+                     "workflow_name":  "CI",
+                     "head_branch":  "feat/v1-completion",
+                     "run_url":  "https://api.github.com/repos/MasRizqi07/smartakademik/actions/runs/47645429288",
+                     "run_attempt":  1,
+                     "node_id":  "CR_kwDOT00Ulc8AAAAiAmZ89g",
+                     "head_sha":  "264fc91b524432e41b413cd3416f9a61e0d9f3a0",
+                     "url":  "https://api.github.com/repos/MasRizqi07/smartakademik/actions/jobs/146069159158",
+                     "html_url":  "https://github.com/MasRizqi07/smartakademik/actions/runs/47645429288/job/146069159158",
+                     "status":  "completed",
+                     "conclusion":  "success",
+                     "created_at":  "2026-12-06T11:44:43Z",
+                     "started_at":  "2026-12-06T11:44:45Z",
+                     "completed_at":  "2026-12-06T11:45:26Z",
+                     "name":  "ci",
+                     "steps":  [
+                                   {
+                                       "name":  "Set up job",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  1,
+                                       "started_at":  "2026-12-06T11:44:46Z",
+                                       "completed_at":  "2026-12-06T11:44:47Z"
+                                   },
+                                   {
+                                       "name":  "Checkout repository",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  2,
+                                       "started_at":  "2026-12-06T11:44:47Z",
+                                       "completed_at":  "2026-12-06T11:44:49Z"
+                                   },
+                                   {
+                                       "name":  "Setup PHP 8.3",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  3,
+                                       "started_at":  "2026-12-06T11:44:49Z",
+                                       "completed_at":  "2026-12-06T11:44:52Z"
+                                   },
+                                   {
+                                       "name":  "Setup Node.js",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  4,
+                                       "started_at":  "2026-12-06T11:44:52Z",
+                                       "completed_at":  "2026-12-06T11:44:54Z"
+                                   },
+                                   {
+                                       "name":  "Validate composer.json",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  5,
+                                       "started_at":  "2026-12-06T11:44:54Z",
+                                       "completed_at":  "2026-12-06T11:44:54Z"
+                                   },
+                                   {
+                                       "name":  "Install PHP dependencies",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  6,
+                                       "started_at":  "2026-12-06T11:44:54Z",
+                                       "completed_at":  "2026-12-06T11:45:01Z"
+                                   },
+                                   {
+                                       "name":  "Prepare environment",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  7,
+                                       "started_at":  "2026-12-06T11:45:01Z",
+                                       "completed_at":  "2026-12-06T11:45:01Z"
+                                   },
+                                   {
+                                       "name":  "Install JS dependencies and build assets",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  8,
+                                       "started_at":  "2026-12-06T11:45:01Z",
+                                       "completed_at":  "2026-12-06T11:45:05Z"
+                                   },
+                                   {
+                                       "name":  "Check formatting with Pint",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  9,
+                                       "started_at":  "2026-12-06T11:45:05Z",
+                                       "completed_at":  "2026-12-06T11:45:08Z"
+                                   },
+                                   {
+                                       "name":  "Static analysis with Larastan",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  10,
+                                       "started_at":  "2026-12-06T11:45:08Z",
+                                       "completed_at":  "2026-12-06T11:45:13Z"
+                                   },
+                                   {
+                                       "name":  "Run test suite",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  11,
+                                       "started_at":  "2026-12-06T11:45:13Z",
+                                       "completed_at":  "2026-12-06T11:45:22Z"
+                                   },
+                                   {
+                                       "name":  "Check UI design discipline",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  12,
+                                       "started_at":  "2026-12-06T11:45:22Z",
+                                       "completed_at":  "2026-12-06T11:45:22Z"
+                                   },
+                                   {
+                                       "name":  "Composer security audit",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  13,
+                                       "started_at":  "2026-12-06T11:45:22Z",
+                                       "completed_at":  "2026-12-06T11:45:22Z"
+                                   },
+                                   {
+                                       "name":  "Post Setup Node.js",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  25,
+                                       "started_at":  "2026-12-06T11:45:22Z",
+                                       "completed_at":  "2026-12-06T11:45:23Z"
+                                   },
+                                   {
+                                       "name":  "Post Checkout repository",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  26,
+                                       "started_at":  "2026-12-06T11:45:23Z",
+                                       "completed_at":  "2026-12-06T11:45:23Z"
+                                   },
+                                   {
+                                       "name":  "Complete job",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  27,
+                                       "started_at":  "2026-12-06T11:45:23Z",
+                                       "completed_at":  "2026-12-06T11:45:23Z"
+                                   }
+                               ],
+                     "check_run_url":  "https://api.github.com/repos/MasRizqi07/smartakademik/check-runs/146069159158",
+                     "labels":  [
+                                    "ubuntu-latest"
+                                ],
+                     "runner_id":  1000001015,
+                     "runner_name":  "GitHub Actions 1000001015",
+                     "runner_group_id":  0,
+                     "runner_group_name":  "GitHub Actions"
+                 }
+             ]
+}

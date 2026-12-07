@@ -1,0 +1,14 @@
+﻿docs/remediation/evidence/v1/V5/build.txt
+docs/remediation/evidence/v1/V5/cache.txt
+docs/remediation/evidence/v1/V5/check-discipline.txt
+docs/remediation/evidence/v1/V5/LEARN.md
+docs/remediation/evidence/v1/V5/meta.txt
+docs/remediation/evidence/v1/V5/metrics.md
+docs/remediation/evidence/v1/V5/nonvac-diff.txt
+docs/remediation/evidence/v1/V5/nonvac-green.txt
+docs/remediation/evidence/v1/V5/nonvac-red.txt
+docs/remediation/evidence/v1/V5/nonvac-restored-diff.txt
+docs/remediation/evidence/v1/V5/phpstan.txt
+docs/remediation/evidence/v1/V5/pint.txt
+docs/remediation/evidence/v1/V5/review.md
+docs/remediation/evidence/v1/V5/tests.txt

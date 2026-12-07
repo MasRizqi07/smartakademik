@@ -1,0 +1,133 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Parameter \#1 \$user of class Illuminate\\Auth\\Events\\Verified constructor expects Illuminate\\Contracts\\Auth\\MustVerifyEmail, App\\Models\\User\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Auth/VerifyEmailController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>nama" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Livewire/Admin/EventUjianManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Admin/UserRoleManager.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Livewire/Admin/UserRoleManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Livewire/Forms/LoginForm.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$guru\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Guru/AbsensiGuru.php
+
+		-
+			message: '#^Parameter \#1 \$boolean of function abort_unless expects bool, App\\Models\\Siswa\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Livewire/Guru/AbsensiGuru.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Absensi\:\:\$hadir\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Siswa/SiswaDashboard.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Absensi\:\:\$total\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Siswa/SiswaDashboard.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\NilaiFormatif\:\:\$avg_nilai\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Siswa/SiswaDashboard.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\NilaiFormatif\:\:\$total\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Siswa/SiswaDashboard.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$siswa\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Siswa/SiswaDashboard.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$guru\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Waka/JadwalManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$nama_kelas\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Waka/JadwalManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$nama_mapel\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Waka/JadwalManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Waka/RekapAbsensi.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$nama\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Waka/RekapAbsensi.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$nisn\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Waka/RekapAbsensi.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>nama_kelas" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Livewire/Waka/RekapAbsensi.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$guru\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Policies/AbsensiPolicy.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$user_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Policies/AbsensiPolicy.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$user_id\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Policies/NilaiFormatifPolicy.php

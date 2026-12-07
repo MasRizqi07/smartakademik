@@ -6,6 +6,7 @@ use App\Models\Guru;
 use App\Models\JadwalPelajaran;
 use App\Models\Kelas;
 use App\Models\Mapel;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -14,18 +15,31 @@ class JadwalManager extends Component
     use WithPagination;
 
     public $search = '';
+
     public $selectedHari = '';
+
     public $selectedKelas = '';
+
+    public string $viewMode = 'table'; // table | grid
 
     // CRUD State
     public $isFormOpen = false;
+
+    #[Locked]
     public $jadwalId = null;
+
     public $hari = 'Senin';
+
     public $jam_ke = 1;
+
     public $waktu_mulai = '07:00';
+
     public $waktu_selesai = '08:30';
+
     public $kelas_id = '';
+
     public $mapel_id = '';
+
     public $guru_id = '';
 
     protected $rules = [
@@ -90,12 +104,13 @@ class JadwalManager extends Component
         $conflictGuru = JadwalPelajaran::where('hari', $this->hari)
             ->where('jam_ke', $this->jam_ke)
             ->where('guru_id', $this->guru_id)
-            ->when($this->jadwalId, fn($q) => $q->where('id', '!=', $this->jadwalId))
+            ->when($this->jadwalId, fn ($q) => $q->where('id', '!=', $this->jadwalId))
             ->with('kelas')
             ->first();
 
         if ($conflictGuru) {
             $this->addError('guru_id', "Bentrok Jadwal Guru! Guru ini sudah terjadwal mengajar di kelas {$conflictGuru->kelas->nama_kelas} pada {$this->hari} jam ke-{$this->jam_ke}.");
+
             return;
         }
 
@@ -103,16 +118,18 @@ class JadwalManager extends Component
         $conflictKelas = JadwalPelajaran::where('hari', $this->hari)
             ->where('jam_ke', $this->jam_ke)
             ->where('kelas_id', $this->kelas_id)
-            ->when($this->jadwalId, fn($q) => $q->where('id', '!=', $this->jadwalId))
+            ->when($this->jadwalId, fn ($q) => $q->where('id', '!=', $this->jadwalId))
             ->with('mapel')
             ->first();
 
         if ($conflictKelas) {
             $this->addError('kelas_id', "Bentrok Jadwal Kelas! Kelas ini sudah memiliki jadwal mata pelajaran {$conflictKelas->mapel->nama_mapel} pada {$this->hari} jam ke-{$this->jam_ke}.");
+
             return;
         }
 
-        JadwalPelajaran::updateOrCreate(
+        $isUpdate = (bool) $this->jadwalId;
+        $jadwal = JadwalPelajaran::updateOrCreate(
             ['id' => $this->jadwalId],
             [
                 'hari' => $this->hari,
@@ -125,14 +142,27 @@ class JadwalManager extends Component
             ]
         );
 
+        audit($isUpdate ? 'jadwal.updated' : 'jadwal.created', $jadwal, [
+            'hari' => $jadwal->hari,
+            'jam_ke' => $jadwal->jam_ke,
+            'kelas_id' => $jadwal->kelas_id,
+            'mapel_id' => $jadwal->mapel_id,
+            'guru_id' => $jadwal->guru_id,
+        ]);
+
         $this->resetForm();
-        session()->flash('message', $this->jadwalId ? 'Jadwal pelajaran berhasil diperbarui.' : 'Jadwal pelajaran baru berhasil ditambahkan tanpa konflik.');
+        session()->flash('message', $isUpdate ? 'Jadwal pelajaran berhasil diperbarui.' : 'Jadwal pelajaran baru berhasil ditambahkan tanpa konflik.');
     }
 
     public function delete($id)
     {
         $this->ensureCanManage();
-        JadwalPelajaran::findOrFail($id)->delete();
+        $jadwal = JadwalPelajaran::findOrFail($id);
+        audit('jadwal.deleted', $jadwal, [
+            'hari' => $jadwal->hari,
+            'jam_ke' => $jadwal->jam_ke,
+        ]);
+        $jadwal->delete();
         session()->flash('message', 'Jadwal pelajaran berhasil dihapus.');
     }
 
@@ -153,6 +183,7 @@ class JadwalManager extends Component
     private function isOwnScheduleOnly(): bool
     {
         $user = auth()->user();
+
         return $user && $user->hasRole('guru') && ! $user->hasAnyRole(['admin_tu', 'waka_kurikulum']);
     }
 
@@ -169,27 +200,39 @@ class JadwalManager extends Component
             $query->where('guru_id', $ownGuruId);
         }
 
-        if (!empty($this->search)) {
-            $query->where(function($q) {
-                $q->whereHas('guru', function($g) {
-                    $g->where('nama', 'like', '%' . $this->search . '%');
-                })->orWhereHas('mapel', function($m) {
-                    $m->where('nama_mapel', 'like', '%' . $this->search . '%');
-                })->orWhereHas('kelas', function($k) {
-                    $k->where('nama_kelas', 'like', '%' . $this->search . '%');
+        if (! empty($this->search)) {
+            $query->where(function ($q) {
+                $q->whereHas('guru', function ($g) {
+                    $g->where('nama', 'like', '%'.$this->search.'%');
+                })->orWhereHas('mapel', function ($m) {
+                    $m->where('nama_mapel', 'like', '%'.$this->search.'%');
+                })->orWhereHas('kelas', function ($k) {
+                    $k->where('nama_kelas', 'like', '%'.$this->search.'%');
                 });
             });
         }
 
-        if (!empty($this->selectedHari)) {
+        if (! empty($this->selectedHari) && $this->viewMode === 'table') {
             $query->where('hari', $this->selectedHari);
         }
 
-        if (!empty($this->selectedKelas)) {
+        if (! empty($this->selectedKelas)) {
             $query->where('kelas_id', $this->selectedKelas);
         }
 
-        $jadwals = $query->orderBy('hari')->orderBy('jam_ke')->paginate(10);
+        $jadwals = (clone $query)->orderBy('hari')->orderBy('jam_ke')->paginate(10);
+
+        $gridDays = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        $gridCells = [];
+        $gridMaxJam = 0;
+
+        if ($this->viewMode === 'grid') {
+            $gridItems = (clone $query)->orderBy('jam_ke')->get();
+            $gridMaxJam = (int) ($gridItems->max('jam_ke') ?? 0);
+            foreach ($gridItems as $item) {
+                $gridCells[$item->jam_ke][$item->hari][] = $item;
+            }
+        }
 
         if ($isOwn) {
             $kelasIds = JadwalPelajaran::where('guru_id', $ownGuruId)->pluck('kelas_id')->unique();
@@ -213,6 +256,9 @@ class JadwalManager extends Component
             'gurus' => $gurus,
             'totalJadwal' => $totalJadwal,
             'totalGuruMengajar' => $totalGuruMengajar,
+            'gridDays' => $gridDays,
+            'gridCells' => $gridCells,
+            'gridMaxJam' => $gridMaxJam,
         ])->layout('layouts.app', ['header' => 'Manajemen Jadwal Pelajaran']);
     }
 }

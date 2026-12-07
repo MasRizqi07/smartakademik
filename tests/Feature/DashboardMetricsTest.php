@@ -20,6 +20,7 @@ class DashboardMetricsTest extends TestCase
     use RefreshDatabase;
 
     protected $adminUser;
+
     protected $guruUser;
 
     protected function setUp(): void
@@ -46,7 +47,7 @@ class DashboardMetricsTest extends TestCase
             Absensi::create([
                 'siswa_id' => $siswa->id,
                 'jadwal_id' => 1,
-                'tanggal' => "2026-08-" . sprintf('%02d', $i),
+                'tanggal' => '2026-08-'.sprintf('%02d', $i),
                 'status' => 'hadir',
                 'dicatat_oleh' => $this->adminUser->id,
             ]);
@@ -203,7 +204,3 @@ class DashboardMetricsTest extends TestCase
         $response->assertDontSee('Guru Asing');
     }
 }
-
-
-
-

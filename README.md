@@ -14,7 +14,7 @@
 ### Posisi & Batasan Sistem (System Positioning)
 > **PENTING:** SmartAkademik merupakan **layer operasional harian sekolah**, BUKAN pengganti sistem resmi Kementerian Agama (EMIS / SIMPATIKA / eRapor).
 
-- **Fokus Utama:** Pencatatan kehadiran siswa per jam pelajaran (JP), pencatatan nilai formatif harian (tugas, kuis, ulangan harian), pemantauan jadwal pelajaran interaktif, dan rekap analitik waka kurikulum.
+- **Fokus Utama:** Pencatatan kehadiran siswa per jam pelajaran (JP), pencatatan nilai formatif harian (`tugas` dan `ulangan_harian`), pemantauan jadwal pelajaran interaktif, dan rekap analitik waka kurikulum.
 - **Nilai Formatif vs. eRapor:** Nilai yang terekam pada sistem ini adalah nilai formatif harian pendukung proses pembelajaran. Nilai akhir semester tetap diinput manual ke eRapor resmi Kemenag.
 - **Ekosistem Digital Sekolah:** Tidak menduplikasi sistem lain yang sudah aktif di MAN 4 Jombang (CBT, Perpustakaan Digital, dan Website Profil Madrasah).
 
@@ -36,25 +36,25 @@ graph TD
 ### 1. Administrator Tata Usaha (`admin_tu`)
 - **Master Data Management:** Pengelolaan data Siswa, Guru, Rombongan Belajar (Kelas), dan Mata Pelajaran (Mapel).
 - **Import Massal Excel:** Import terstruktur data siswa, guru, kelas, dan mapel dengan validasi per baris, isolasi transaksi, dan pembuatan akun pengguna otomatis.
-- **User & Role Management:** Manajemen akun pengguna madrasah, penetapan role, dan reset kredensial.
-- **Pengaturan Akademik:** Konfigurasi semester aktif, tahun ajaran, dan durasi KBM.
+- **User, Role & Event Management:** Manajemen akun pengguna madrasah, penetapan role, reset kredensial, serta CRUD (buat, edit, filter, hapus) jadwal *Event Ujian* berjejak `AuditLog`.
+- **Pengaturan Akademik:** Konfigurasi semester aktif, tahun ajaran, tanggal rentang semester, KKM bawaan, dan durasi KBM.
 
 ### 2. Waka Kurikulum (`waka_kurikulum`)
-- **Manajemen Jadwal Pelajaran Terpadu:** Pengaturan jadwal KBM lintas rombel dan guru.
+- **Manajemen Jadwal Pelajaran Terpadu (`Tabel` & `Grid Mingguan`):** Pengaturan jadwal KBM lintas rombel dan guru lengkap dengan tampilan tabel dan grid mingguan *Senin–Sabtu x Jam Ke-*.
 - **Deteksi Bentrok Otomatis (Automated Conflict Detection):** Validasi real-time untuk mencegah jadwal guru bentrok pada slot waktu bersamaan dan jadwal kelas bentrok pada slot yang sama.
-- **Laporan Analitik Akademik ($O(1)$ Optimized):** Agregasi performa presensi dan ketuntasan nilai formatif per rombel tanpa $N+1$ query.
-- **Export Rekap Presensi & Nilai (CSV):** Unduh rekapitulasi kehadiran dan nilai siswa siap cetak/olah.
+- **Rekap & Laporan Analitik Akademik ($O(1)$ Optimized):** Rekap presensi dengan mode **Matriks Bulanan (`1–31`)**, tren kehadiran **6 minggu**, daftar *Perlu Perhatian*, rincian ketuntasan per mata pelajaran, serta cetak/ekspor CSV tanpa $N+1$ query.
+- **Export Rekap Presensi & Nilai (CSV):** Unduh rekapitulasi kehadiran dan nilai siswa siap cetak/olah dengan perlindungan injeksi formula.
 
 ### 3. Guru Pengampu (`guru`)
-- **Presensi Kelas Hari Ini (Locked to Today):** Pencatatan absensi siswa (Hadir, Izin, Sakit, Alfa) yang terkunci strictly pada hari KBM aktif untuk menjamin integritas data (anti back-dating).
+- **Presensi Kelas Hari Ini (Locked to Today):** Pencatatan absensi siswa (`H/I/S/A`) yang terkunci strictly pada hari KBM aktif, disertai kartu status sesi real-time (`BERLANGSUNG`, `AKAN DATANG`, `SELESAI`) dan tautan 1-tap ke kelas.
 - **Batas Jadwal Mengajar Pribadi:** Guru hanya dapat mengakses dan mengabsen siswa pada jadwal kelas yang diampunya sendiri (`guru/jadwal` terisolasi).
-- **Penilaian Formatif Terstruktur:** Input nilai tugas dan ulangan harian per tujuan pembelajaran.
-- **Mobile-First UX:** Tata letak dan tombol sentuh (touch target $\ge 44\text{px}$) optimal untuk penggunaan langsung di ruang kelas via smartphone.
+- **Penilaian Formatif Terstruktur:** Input nilai tugas dan ulangan harian lengkap dengan kalkulasi rata-rata kelas & status KKM langsung.
+- **Mobile-First UX:** Navigasi bawah persisten (*Bottom Nav*), bilah simpan lengket (*sticky*), dan tombol sentuh ($\ge 44\text{px}$) optimal untuk penggunaan langsung di ruang kelas via smartphone.
 
 ### 4. Siswa (`siswa`)
-- **Dashboard Ringkasan Pribadi:** Pantau persentase kehadiran riil, total ketidakhadiran, dan rata-rata nilai formatif.
-- **Riwayat Presensi Transparan:** Detail status kehadiran per tanggal dan jam pelajaran.
-- **Kartu Nilai Formatif:** Akses transparan terhadap hasil evaluasi harian mata pelajaran.
+- **Dashboard Ringkasan Pribadi:** Grafik progres kehadiran radial SVG riil, kartu 4 status kehadiran, serta rata-rata nilai formatif.
+- **Jadwal & Riwayat Presensi Transparan:** Penanda jadwal **Hari Ini** serta detail status kehadiran per tanggal dan jam pelajaran.
+- **Kartu Nilai Formatif:** Akses transparan terhadap hasil evaluasi harian mata pelajaran terhadap KKM.
 
 ---
 
@@ -62,6 +62,12 @@ graph TD
 
 | Lapisan | Teknologi | Deskripsi |
 |---|---|---|
+| **Runtime & Backend** | PHP `^8.3` & Laravel `13.x` | Monolit web reaktif dengan middleware keamanan, otorisasi Policy, & perintah preflight CLI |
+| **UI & Reaktivitas** | Livewire `3.x`, Volt, & Alpine.js | Interaksi real-time tanpa SPA API terpisah |
+| **Desain & CSS** | Tailwind CSS `3.x` (Token Semantik) | Tata letak *mobile-first* dengan build Vite `8.x` |
+| **RBAC & Keamanan** | Spatie Permission `8.x`, `AuditLog`, `SecurityHeaders` | Isolasi peran (`admin_tu`, `waka_kurikulum`, `guru`, `siswa`), sanitasi CSV, dan jejak audit |
+| **Import / Export** | Maatwebsite Excel `3.x` & CSV UTF-8 BOM | Import massal Excel idempoten dengan batas 2 MB & ekspor stream berpelindung formula |
+| **Database** | MySQL `>= 8.0` / MariaDB / SQLite | Constraint unik komposit & index performa lintas relasi akademik |
 
 
 ---
@@ -70,8 +76,9 @@ graph TD
 
 Sebelum menjalankan aplikasi di lingkungan lokal atau server produksi, pastikan komponen berikut telah terpasang:
 
+- **PHP** `^8.3` dengan ekstensi yang tercantum di [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
 - **Composer** $\ge$ 2.6
-- **Node.js** $\ge$ 18.x dan **NPM** $\ge$ 9.x
+- **Node.js** $\ge$ 20.19 atau $\ge$ 22.12 (diperlukan oleh Vite `^8.0.0`) dan **NPM** $\ge$ 10.x
 - **Git**
 
 ---
@@ -107,6 +114,9 @@ APP_KEY=base64:...
 APP_DEBUG=true
 APP_URL=http://localhost:8000
 APP_TIMEZONE=Asia/Jakarta
+APP_LOCALE=id
+APP_FALLBACK_LOCALE=id
+APP_FAKER_LOCALE=id_ID
 
 DB_CONNECTION=sqlite
 # Jika menggunakan MySQL di production:
@@ -119,7 +129,7 @@ DB_CONNECTION=sqlite
 ```
 
 ### 4. Migrasi Database dan Seeding Data Uji
-Jalankan migrasi tabel dan seeder data awal (termasuk role, akun pengujian, rombel, guru, dan mata pelajaran):
+Di lingkungan `local`/`testing`, `DatabaseSeeder` otomatis memanggil `RoleSeeder` dan `DemoSeeder`. Pada lingkungan `production`, `DatabaseSeeder` **hanya** menjalankan `RoleSeeder` tanpa membuat akun demo; gunakan `php artisan app:create-admin` (lihat [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)):
 ```bash
 # Untuk SQLite pastikan file database tersedia jika belum ada:
 # Windows PowerShell:
@@ -165,12 +175,20 @@ Proyek ini dilengkapi dengan suite pengujian otomatis yang komprehensif untuk me
 
 ### Menjalankan Seluruh Test Suite (PHPUnit)
 ```bash
-# Menjalankan seluruh pengujian unit & fitur (95 tests, 376 assertions)
+# Menjalankan seluruh pengujian unit & fitur (137 tests, 973 assertions)
 php artisan test
+
+# Pemeriksaan gaya kode, lint JS, & analisis statis
+composer lint
+composer analyse
+npx eslint --max-warnings=0 resources/js
+
+# Verifikasi kesiapan pra-produksi
+php artisan app:preflight
 ```
 
 ### Menjalankan Audit Disiplin Desain UI
-Script audit mendeteksi pelanggaran warna arbitrer, dekorasi non-standar, dan hardcoded metrics:
+Script audit mendeteksi pelanggaran warna arbitrer, dekorasi non-standar, hardcoded metrics, dan dokumentasi usang:
 ```bash
 # Git Bash / Linux:
 bash scripts/check-discipline.sh
@@ -178,13 +196,14 @@ bash scripts/check-discipline.sh
 # Windows PowerShell:
 & "C:\Program Files\Git\bin\bash.exe" scripts/check-discipline.sh
 ```
-*Hasil yang diharapkan: `raw_hues_live=0`, `decoration_live=0`, `static_numeric_literals_live=0`, `exit_code=0`.*
+*Hasil yang diharapkan: `raw_hues_live=0`, `decoration_live=0`, `static_numeric_literals_live=0`, `stale_version_claims_docs=0`, `exit_code=0`.*
 
 ### Dokumentasi Terkait
-- [Arsitektur Sistem (ARCHITECTURE.md)](file:///d:/MY%20CODE/ANTIGRAVITY/PHP/smartakademik/docs/ARCHITECTURE.md)
-- [Pedoman Sistem Desain UI/UX (DESIGN.md)](file:///d:/MY%20CODE/ANTIGRAVITY/PHP/smartakademik/docs/DESIGN.md)
-- [Panduan Pengujian untuk Tim QA (QA_REVIEW_GUIDE.md)](file:///d:/MY%20CODE/ANTIGRAVITY/PHP/smartakademik/docs/QA_REVIEW_GUIDE.md)
-- [Buku Panduan Pengguna (USER_MANUAL.md)](file:///d:/MY%20CODE/ANTIGRAVITY/PHP/smartakademik/docs/USER_MANUAL.md)
+- [Panduan Deployment Produksi (DEPLOYMENT.md)](docs/DEPLOYMENT.md)
+- [Arsitektur Sistem (ARCHITECTURE.md)](docs/ARCHITECTURE.md)
+- [Pedoman Sistem Desain UI/UX (DESIGN.md)](docs/DESIGN.md)
+- [Panduan Pengujian untuk Tim QA (QA_REVIEW_GUIDE.md)](docs/QA_REVIEW_GUIDE.md)
+- [Buku Panduan Pengguna (USER_MANUAL.md)](docs/USER_MANUAL.md)
 
 ---
 

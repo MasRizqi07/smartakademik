@@ -1,0 +1,26 @@
+﻿
+Algorithm Hash                                                             Path                                                                                                           
+--------- ----                                                             ----                                                                                                           
+SHA256    4182CF5F9A1754A18EC1415708EB5C681E891610F6E0929E5B5F6309DAD1EA4C D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V1\build.txt                      
+SHA256    17CD3870C3E678B2135EC8967332D8D1023ACC893891A1BA3AF50B34C524D4BD D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V1\check-discipline.txt           
+SHA256    5FC40C991AE8F131C339E440C9A105E1BA294091255EA000211D2600526E2F91 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V1\ci-jobs.json                   
+SHA256    87A0EE257169A58C7802C492443FAF66C2A23E60C7D17A95B7A497675BE4CBD2 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V1\ci-run.json                    
+SHA256    9E62C3A15B71CF62C84EB6AE47E49278897DE2D05C0460C6745F03B843EEDA77 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V1\composer-audit.txt             
+SHA256    9E62C3A15B71CF62C84EB6AE47E49278897DE2D05C0460C6745F03B843EEDA77 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V1\composer-audit-after-update.txt
+SHA256    7D292C94500D727059D09812E3581797C9D970E7807EAA1F9D6A5DE0002EE647 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V1\composer-validate.txt          
+SHA256    2903D610F365C03B35EAD7FE42C041FF2BCC2DF178E946B78579F7469DC8D904 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V1\lazy-loading-exposed.txt       
+SHA256    B296E4AF6310F95D9562451B8D0399BCA57FB063E186018B55141DFA392BDB62 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V1\LEARN.md                       
+SHA256    C462C66E2160A4AD09A1E0399B9B477841BF617F16ECF2AE2C76FC2BCB3327D0 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V1\meta.txt                       
+SHA256    0CBC7606058D4C3FE9A266CFBC824A8CD998641E889E7A508F8FCAA5009B1149 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V1\nonvac-diff.txt                
+SHA256    3030A78AB579044078179C632692C0D5A4A70F6653B51F8CCB160A7FE2C4C87E D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V1\nonvac-green.txt               
+SHA256    551AFECBBD075F223A87192D689D0503A421F198D4786489ADF10F250EE454B0 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V1\nonvac-red.txt                 
+SHA256    E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V1\nonvac-restored-diff.txt       
+SHA256    2647C891A347D7FFFCD69AB5FE530645F51943D97040ACD7B2F7D71EB1776310 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V1\phpstan.txt                    
+SHA256    559AED475E08801413E849FE0E6F1D1BCF057A9E6BAEB2C37B79FE23CAAEA7F1 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V1\phpstan-baseline-gen.txt       
+SHA256    E9D6F79DE157B815C74D2CA1A40C52BD72E82A3E9F84C4562B4A1CA835C84A8F D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V1\pint-fix.txt                   
+SHA256    2492526D9AE6579D811B39C312640799FABED374D34165CC92789DD93CE5616F D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V1\pint-test.txt                  
+SHA256    7718D29A35E2F28299C1799E1C224527EAC9A498C3900C20A696E255D33D3020 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V1\review.md                      
+SHA256    494DBF0BEC2699156B7CDC40AB06AAE33F8600B0E93F91D58973D0EA79C19BD0 D:\MY CODE\ANTIGRAVITY\05-archive\smartakademik\docs\remediation\evidence\v1\V1\tests.txt                      
+
+
+

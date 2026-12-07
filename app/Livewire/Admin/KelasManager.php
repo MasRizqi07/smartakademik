@@ -4,6 +4,7 @@ namespace App\Livewire\Admin;
 
 use App\Models\Guru;
 use App\Models\Kelas;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -12,12 +13,16 @@ class KelasManager extends Component
     use WithPagination;
 
     public $search = '';
-    
+
     public $isFormOpen = false;
+
+    #[Locked]
     public $kelasId = null;
-    
+
     public $nama_kelas = '';
+
     public $tingkat = '';
+
     public $wali_kelas_id = '';
 
     protected $rules = [
@@ -26,6 +31,11 @@ class KelasManager extends Component
         'wali_kelas_id' => 'nullable|exists:guru,id',
     ];
 
+    private function ensureAdmin(): void
+    {
+        abort_unless(auth()->user()?->hasRole('admin_tu') ?? false, 403);
+    }
+
     public function updatingSearch()
     {
         $this->resetPage();
@@ -33,12 +43,14 @@ class KelasManager extends Component
 
     public function create()
     {
+        $this->ensureAdmin();
         $this->resetForm();
         $this->isFormOpen = true;
     }
 
     public function edit($id)
     {
+        $this->ensureAdmin();
         $this->resetForm();
         $kelas = Kelas::findOrFail($id);
         $this->kelasId = $kelas->id;
@@ -50,9 +62,11 @@ class KelasManager extends Component
 
     public function store()
     {
+        $this->ensureAdmin();
         $this->validate();
 
-        Kelas::updateOrCreate(
+        $wasEditing = (bool) $this->kelasId;
+        $kelas = Kelas::updateOrCreate(
             ['id' => $this->kelasId],
             [
                 'nama_kelas' => $this->nama_kelas,
@@ -61,13 +75,21 @@ class KelasManager extends Component
             ]
         );
 
+        audit($wasEditing ? 'kelas.updated' : 'kelas.created', $kelas, [
+            'nama_kelas' => $kelas->nama_kelas,
+            'tingkat' => $kelas->tingkat,
+        ]);
+
         $this->resetForm();
-        session()->flash('message', $this->kelasId ? 'Kelas updated successfully.' : 'Kelas created successfully.');
+        session()->flash('message', $wasEditing ? 'Kelas updated successfully.' : 'Kelas created successfully.');
     }
 
     public function delete($id)
     {
-        Kelas::findOrFail($id)->delete();
+        $this->ensureAdmin();
+        $kelas = Kelas::findOrFail($id);
+        audit('kelas.deleted', $kelas, ['nama_kelas' => $kelas->nama_kelas]);
+        $kelas->delete();
         session()->flash('message', 'Kelas deleted successfully.');
     }
 
@@ -84,10 +106,10 @@ class KelasManager extends Component
     public function render()
     {
         $query = Kelas::with('waliKelas');
-        
+
         if ($this->search) {
-            $query->where('nama_kelas', 'like', '%' . $this->search . '%')
-                  ->orWhere('tingkat', 'like', '%' . $this->search . '%');
+            $query->where('nama_kelas', 'like', '%'.$this->search.'%')
+                ->orWhere('tingkat', 'like', '%'.$this->search.'%');
         }
 
         return view('livewire.admin.kelas-manager', [

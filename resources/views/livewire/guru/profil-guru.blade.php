@@ -1,15 +1,15 @@
 <div class="space-y-6">
     <!-- Breadcrumb -->
     <div class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
-        <a href="{{ route('guru.dashboard') }}" wire:navigate class="hover:text-primary transition-colors">Portal Guru</a>
-        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+        <a href="{{ route('guru.dashboard') }}" wire:navigate class="hover:text-primary transition-colors">Dashboard Guru</a>
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" /></svg>
         <span class="text-text-main font-semibold">Profil Tenaga Pendidik</span>
     </div>
 
     <!-- Alert Flash -->
     @if (session()->has('message'))
-        <div class="bg-status-hadir/10 border border-status-hadir/30 text-status-hadir rounded-xl p-4 flex items-center gap-3 animate-fade-in shadow-xs">
-            <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+        <div role="status" aria-live="polite" class="bg-status-hadir/10 border border-status-hadir/30 text-status-hadir rounded-xl p-4 flex items-center gap-3 animate-fade-in shadow-xs">
+            <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
             <span class="font-label-md text-sm font-semibold">{{ session('message') }}</span>
         </div>
     @endif
@@ -38,20 +38,34 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-border-default text-xs">
                         <div class="flex items-center gap-2">
-                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+                            <svg class="w-5 h-5 text-on-surface-variant shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" /></svg>
                             <div>
                                 <p class="text-on-surface-variant text-[11px]">Email Resmi</p>
                                 <p class="font-semibold text-text-main">{{ $email }}</p>
                             </div>
                         </div>
                         <div class="flex items-center gap-2">
-                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+                            <svg class="w-5 h-5 text-on-surface-variant shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" /></svg>
                             <div>
                                 <p class="text-on-surface-variant text-[11px]">Telepon / WhatsApp</p>
-                                <p class="font-semibold text-text-main">{{ $phone }}</p>
+                                <p class="font-semibold text-text-main">{{ $phone ?: '-' }}</p>
                             </div>
                         </div>
                     </div>
+
+                    @php
+                        $uniqueMapels = $jadwals->pluck('mapel.nama_mapel')->filter()->unique()->values();
+                        $todayHari = \App\Models\JadwalPelajaran::hariSekarang();
+                        $todayScheds = $todayHari ? $jadwals->where('hari', $todayHari)->sortBy('jam_ke') : collect();
+                    @endphp
+                    @if($uniqueMapels->isNotEmpty())
+                        <div class="pt-3 border-t border-border-default flex flex-wrap items-center gap-1.5">
+                            <span class="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider mr-1">Bidang Ajar:</span>
+                            @foreach($uniqueMapels as $mNama)
+                                <span class="px-2.5 py-1 rounded-lg bg-brand-surface text-brand-dark text-xs font-semibold border border-brand/20">{{ $mNama }}</span>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>
@@ -74,7 +88,7 @@
                     <p class="font-headline-md text-2xl font-bold text-text-main">- <span class="text-xs font-normal text-outline">Jam / Minggu</span></p>
                 </div>
                 <div class="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
                 </div>
             </div>
 
@@ -87,31 +101,58 @@
         <!-- Subjects Taught List (12 Cols) -->
         <div class="lg:col-span-12 bg-surface-container-lowest rounded-2xl shadow-card p-6 md:p-8 border border-border-default space-y-4">
             <h3 class="font-headline-md text-base font-bold text-text-main flex items-center gap-2">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+                <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
                 <span>Mata Pelajaran &amp; Jadwal Mengajar Aktif</span>
             </h3>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 @forelse($jadwals as $j)
-                    <div class="p-4 rounded-xl bg-surface border border-border-default/80 flex justify-between items-center transition-shadow hover:shadow-md">
+                    <div class="p-4 rounded-xl bg-surface border border-border-default flex justify-between items-center transition-shadow hover:shadow-md">
                         <div>
                             <h4 class="font-label-md text-sm font-bold text-text-main">{{ $j->mapel->nama_mapel ?? 'Mapel' }}</h4>
                             <p class="text-xs text-on-surface-variant mt-0.5">Kelas {{ $j->kelas->tingkat ?? '' }} {{ $j->kelas->nama_kelas ?? '' }} &bull; Hari {{ $j->hari }}</p>
                         </div>
-                        <span class="bg-surface-container-high px-2.5 py-1 rounded-md text-xs font-bold text-on-surface-variant">Jam {{ $j->jam_ke }}</span>
+                        <span class="bg-surface-container-high px-2.5 py-1 rounded-md text-xs font-bold text-on-surface-variant tabular-nums">Jam {{ $j->jam_ke }}</span>
                     </div>
                 @empty
-                    <div class="col-span-full py-8 text-center text-xs text-on-surface-variant">
-                        Belum ada data jadwal mengajar aktif terhubung ke akun Anda.
+                    <div class="col-span-full">
+                        <x-empty-state title="Belum ada jadwal mengajar" description="Belum ada data jadwal mengajar aktif terhubung ke akun Anda." />
                     </div>
                 @endforelse
             </div>
         </div>
+
+        @if($todayScheds->isNotEmpty())
+            <div class="lg:col-span-12 bg-surface-container-lowest rounded-2xl shadow-card p-6 md:p-8 border border-border-default space-y-4">
+                <h3 class="font-headline-md text-base font-bold text-text-main flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand"></span>
+                    <span>Timeline Mengajar Hari Ini ({{ $todayHari }})</span>
+                </h3>
+                <div class="space-y-3">
+                    @foreach($todayScheds as $ts)
+                        @php $sess = $ts->sessionStatus(); @endphp
+                        <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-surface border border-border-default">
+                            <div class="flex items-center gap-3">
+                                <span class="font-mono text-xs font-bold text-brand tabular-nums">{{ substr((string) $ts->waktu_mulai, 0, 5) }}–{{ substr((string) $ts->waktu_selesai, 0, 5) }}</span>
+                                <div>
+                                    <p class="text-sm font-bold text-text-main">{{ $ts->mapel->nama_mapel ?? '-' }}</p>
+                                    <p class="text-xs text-on-surface-variant">Kelas {{ $ts->kelas->nama_kelas ?? '-' }} &bull; Jam ke-{{ $ts->jam_ke }}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase {{ $sess['key'] === 'berlangsung' ? 'bg-status-hadir/15 text-status-hadir' : 'bg-surface-container text-on-surface-variant' }}">{{ $sess['label'] }}</span>
+                                <a href="{{ route('guru.absensi', ['jadwal' => $ts->id]) }}" wire:navigate class="min-h-[36px] px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-bold hover:bg-brand-hover transition-colors">Presensi</a>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        @endif
     </div>
 
     <!-- Edit Profile Modal -->
     @if($isEditOpen)
-        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 animate-fade-in">
+        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fade-in" role="dialog" aria-modal="true">
             <div class="bg-surface-container-lowest rounded-2xl max-w-md w-full p-6 shadow-2xl border border-border-default flex flex-col gap-4">
                 <div class="flex justify-between items-center border-b border-border-default pb-3">
                     <h3 class="font-headline-md text-lg font-bold text-text-main">Edit Profil Guru</h3>
@@ -135,10 +176,10 @@
                     </div>
 
                     <div class="flex justify-end gap-2 pt-3 border-t border-border-default">
-                        <button type="button" wire:click="$set('isEditOpen', false)" class="px-4 py-2 bg-surface text-on-surface-variant rounded-lg font-label-md hover:bg-surface-container">
+                        <button type="button" wire:click="$set('isEditOpen', false)" class="min-h-[44px] px-4 py-2 bg-surface text-on-surface-variant rounded-lg font-label-md hover:bg-surface-container">
                             Batal
                         </button>
-                        <button type="submit" class="px-5 py-2 bg-primary text-on-primary rounded-lg font-label-md hover:bg-primary-container">
+                        <button type="submit" wire:loading.attr="disabled" class="min-h-[44px] px-5 py-2 bg-primary text-on-primary rounded-lg font-label-md hover:bg-primary-container disabled:opacity-60">
                             Simpan Perubahan
                         </button>
                     </div>

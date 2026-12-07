@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - feat/v1-completion
+  pull_request:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, mbstring, xml, curl, zip, fileinfo, gd
+          coverage: none
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Validate composer.json
+        run: composer validate --strict
+
+      - name: Install PHP dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Prepare environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Install JS dependencies and build assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Check formatting with Pint
+        run: vendor/bin/pint --test
+
+      - name: Static analysis with Larastan
+        run: vendor/bin/phpstan analyse --memory-limit=1G
+
+      - name: Run test suite
+        run: php artisan test
+
+      - name: Check UI design discipline
+        run: bash scripts/check-discipline.sh
+
+      - name: Composer security audit
+        run: |
+          composer audit || true
+          php -r '
+            $out = shell_exec("composer audit --no-dev --format=json");
+            $data = json_decode((string) $out, true);
+            if (! is_array($data)) {
+                fwrite(STDERR, "Failed to parse composer audit JSON output.\n");
+                exit(1);
+            }
+            $advisories = $data["advisories"] ?? [];
+            $blocked = [];
+            foreach ($advisories as $pkg => $items) {
+                foreach ($items as $item) {
+                    $sev = strtolower((string) ($item["severity"] ?? ""));
+                    if (in_array($sev, ["high", "critical"], true)) {
+                        $id = $item["advisoryId"] ?? "unknown";
+                        $blocked[] = "{$pkg}: {$id} ({$sev})";
+                    }
+                }
+            }
+            if ($blocked !== []) {
+                fwrite(STDERR, "Blocked runtime high/critical advisories:\n" . implode("\n", $blocked) . "\n");
+                exit(1);
+            }
+          '

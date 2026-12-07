@@ -7,12 +7,12 @@ use App\Models\Absensi;
 use App\Models\Guru;
 use App\Models\JadwalPelajaran;
 use App\Models\Kelas;
-use App\Models\Mapel;
 use App\Models\Siswa;
 use App\Models\User;
 use Carbon\Carbon;
 use Database\Seeders\RoleAndUserSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Features\SupportLockedProperties\CannotUpdateLockedPropertyException;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -21,12 +21,19 @@ class AbsensiGuruTest extends TestCase
     use RefreshDatabase;
 
     protected $guruUser;
+
     protected $guru2User;
+
     protected $guru;
+
     protected $guru2;
+
     protected $kelas;
+
     protected $siswa1;
+
     protected $siswa2;
+
     protected $jadwal;
 
     protected function setUp(): void
@@ -34,15 +41,15 @@ class AbsensiGuruTest extends TestCase
         parent::setUp();
         Carbon::setTestNow('2023-10-09 08:00:00');
         $this->seed(RoleAndUserSeeder::class);
-        
+
         $this->guruUser = User::where('email', 'guru@smartakademik.test')->first();
         $this->guru = Guru::where('user_id', $this->guruUser->id)->first();
-        
+
         $this->guru2User = User::where('email', 'guru2@smartakademik.test')->first();
         $this->guru2 = Guru::where('user_id', $this->guru2User->id)->first();
 
         $this->kelas = Kelas::where('nama_kelas', 'X-A')->first();
-        
+
         $this->siswa1 = Siswa::where('nisn', '0012345678')->first();
         $this->siswa2 = Siswa::create(['user_id' => null, 'nisn' => '999888', 'nama' => 'Siswa Dua', 'kelas_id' => $this->kelas->id]);
 
@@ -58,7 +65,7 @@ class AbsensiGuruTest extends TestCase
     public function test_guru_can_see_their_own_jadwal_and_siswa()
     {
         $testDate = '2023-10-09';
-        
+
         Livewire::actingAs($this->guruUser)
             ->test(AbsensiGuru::class)
             ->set('selectedJadwalId', $this->jadwal->id)
@@ -82,15 +89,15 @@ class AbsensiGuruTest extends TestCase
         $this->assertDatabaseHas('absensi', [
             'siswa_id' => $this->siswa1->id,
             'jadwal_id' => $this->jadwal->id,
-            'tanggal' => $testDate . ' 00:00:00',
-            'status' => 'hadir'
+            'tanggal' => $testDate.' 00:00:00',
+            'status' => 'hadir',
         ]);
 
         $this->assertDatabaseHas('absensi', [
             'siswa_id' => $this->siswa2->id,
             'jadwal_id' => $this->jadwal->id,
-            'tanggal' => $testDate . ' 00:00:00',
-            'status' => 'sakit'
+            'tanggal' => $testDate.' 00:00:00',
+            'status' => 'sakit',
         ]);
     }
 
@@ -300,7 +307,7 @@ class AbsensiGuruTest extends TestCase
 
     public function test_tanggal_cannot_be_modified_from_client()
     {
-        $this->expectException(\Livewire\Features\SupportLockedProperties\CannotUpdateLockedPropertyException::class);
+        $this->expectException(CannotUpdateLockedPropertyException::class);
 
         Livewire::actingAs($this->guruUser)
             ->test(AbsensiGuru::class)
@@ -317,6 +324,7 @@ class AbsensiGuruTest extends TestCase
                 ]);
             $comp->assertSet('tanggal', '2023-10-09');
             Carbon::setTestNow(Carbon::parse('2023-10-10 00:05:00', 'Asia/Jakarta'));
+
             return $comp;
         };
 

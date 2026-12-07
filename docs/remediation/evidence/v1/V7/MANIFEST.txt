@@ -1,0 +1,3 @@
+﻿docs/remediation/evidence/v1/V7/LEARN.md
+docs/remediation/evidence/v1/V7/meta.txt
+docs/remediation/evidence/v1/V7/review.md

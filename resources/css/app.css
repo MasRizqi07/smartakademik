@@ -249,31 +249,104 @@
 
 /* Attendance button transitions and active states */
 .status-btn {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 input[type="radio"]:checked + .btn-hadir {
-  background-color: #22c55e !important;
-  color: white !important;
-  border-color: #22c55e !important;
+  background-color: var(--color-status-hadir) !important;
+  color: rgb(var(--color-on-primary)) !important;
+  border-color: var(--color-status-hadir) !important;
 }
 
 input[type="radio"]:checked + .btn-izin {
-  background-color: #f59e0b !important;
-  color: white !important;
-  border-color: #f59e0b !important;
+  background-color: var(--color-status-izin) !important;
+  color: rgb(var(--color-on-primary)) !important;
+  border-color: var(--color-status-izin) !important;
 }
 
 input[type="radio"]:checked + .btn-sakit {
-  background-color: #0ea5e9 !important;
-  color: white !important;
-  border-color: #0ea5e9 !important;
+  background-color: var(--color-status-sakit) !important;
+  color: rgb(var(--color-on-primary)) !important;
+  border-color: var(--color-status-sakit) !important;
 }
 
 input[type="radio"]:checked + .btn-alfa {
-  background-color: #f43f5e !important;
-  color: white !important;
-  border-color: #f43f5e !important;
+  background-color: var(--color-status-alfa) !important;
+  color: rgb(var(--color-on-primary)) !important;
+  border-color: var(--color-status-alfa) !important;
+}
+
+/* Purposeful data & loading micro-interactions (no infinite decorative loops) */
+.progress-ring-circle {
+  transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+@keyframes chartBarGrow {
+  from {
+    transform: scaleY(0);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.chart-bar-fill {
+  transform-origin: bottom;
+  animation: chartBarGrow 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes skeletonSweep {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--color-surface-container-low)) 25%,
+    rgb(var(--color-surface-container)) 50%,
+    rgb(var(--color-surface-container-low)) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonSweep 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  aside,
+  header,
+  nav[data-mobile-bottom-nav],
+  [data-no-print],
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .md\:ml-64 {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  main {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
 }
 
 html {
