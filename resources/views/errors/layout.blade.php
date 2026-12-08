@@ -3,8 +3,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title') — SmartAkademik MAN 4 Jombang</title>
+    <title>@yield('title') | SmartAkademik MAN 4 Jombang</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <script>
+        try {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+        } catch (e) {}
+    </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-surface-page text-text-primary antialiased min-h-screen flex items-center justify-center p-4 font-sans">
@@ -24,7 +31,7 @@
                 Kembali ke Beranda
             </a>
         </div>
-        <p class="text-xs text-on-surface-variant">SmartAkademik &mdash; MAN 4 Jombang</p>
+        <p class="text-xs text-on-surface-variant">SmartAkademik, MAN 4 Jombang</p>
     </main>
 </body>
 </html>

@@ -2,7 +2,7 @@
     <!-- Header Title & Action Bar -->
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-            <h2 class="font-headline-lg text-2xl md:text-3xl font-bold text-primary">Laporan Akademik &amp; Rekapitulasi Nilai</h2>
+            <h1 class="font-headline-lg text-2xl md:text-3xl font-bold text-primary">Laporan Akademik &amp; Rekapitulasi Nilai</h1>
             <p class="font-body-default text-body-default text-on-surface-variant mt-1">Evaluasi capaian hasil belajar siswa madrasah lintas rombel, mapel, dan analisis KKM.</p>
         </div>
         <div class="flex items-center gap-3">
@@ -104,7 +104,13 @@
     </div>
 
     <!-- Data Table Container -->
-    <div class="bg-surface-container-lowest rounded-xl border border-border-default shadow-card flex flex-col overflow-hidden">
+    <div class="bg-surface-container-lowest rounded-xl border border-border-default shadow-card flex flex-col overflow-hidden relative">
+        <div wire:loading wire:target="search, selectedKelas, selectedMapel, startDate, endDate, previousPage, nextPage, gotoPage" role="status" aria-live="polite" class="absolute inset-0 z-20 bg-surface-container-lowest/85 flex items-center justify-center">
+            <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-surface-container-lowest border border-border-default shadow-card text-xs font-semibold text-text-main">
+                <svg class="w-5 h-5 animate-spin text-brand" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
+                <span>Memuat rekap nilai...</span>
+            </div>
+        </div>
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
                 <thead>
@@ -121,7 +127,7 @@
                 <tbody class="divide-y divide-border-default/60 font-body-default text-text-main">
                     @forelse($siswas as $s)
                         @php $n = $rekapNilai[$s->id] ?? ['tugas'=>'-','uh'=>'-','pts'=>'-','pas'=>'-','rata_rata'=>'-']; @endphp
-                        <tr class="hover:bg-surface-container-low transition-colors">
+                        <tr wire:key="rekap-nilai-{{ $s->id }}" class="hover:bg-surface-container-low transition-colors">
                             <td class="py-3.5 px-5">
                                 <div class="flex items-center gap-3">
                                     <div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-xs shrink-0">

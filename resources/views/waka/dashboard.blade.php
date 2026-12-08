@@ -29,18 +29,15 @@
         </div>
     </x-slot>
 
-    <!-- Welcome Hero Banner -->
+    <!-- Welcome Header Card -->
     <div class="bg-surface-container-lowest border border-border-default shadow-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
         <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="space-y-2">
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-surface text-brand-dark text-[10px] font-bold uppercase tracking-wider">
-                    <span>Panel Pengawasan Kurikulum</span>
-                </div>
                 <h1 class="text-2xl sm:text-3xl font-extrabold text-text-main tracking-tight font-display">
                     Selamat Datang, {{ auth()->user()->name }}
                 </h1>
                 <p class="text-xs sm:text-sm text-on-surface-variant max-w-2xl leading-relaxed">
-                    Pantau efektivitas pembelajaran madrasah, presensi harian seluruh rombel kelas, dan rekapitulasi capaian formatif secara komprehensif.
+                    Pantau efektivitas pembelajaran madrasah, presensi harian seluruh rombel kelas, dan rekapitulasi capaian formatif pada semester aktif.
                 </p>
             </div>
             <div class="flex items-center gap-2.5 shrink-0">
@@ -90,10 +87,10 @@
     <!-- Today's Live KBM Snapshot -->
     <section class="bg-surface-container-lowest border border-border-default rounded-2xl shadow-card overflow-hidden">
         <div class="p-5 border-b border-border-default bg-surface flex items-center justify-between gap-3">
-            <h3 class="text-base font-bold text-text-main font-display flex items-center gap-2">
+            <h2 class="text-base font-bold text-text-main font-display flex items-center gap-2">
                 <svg class="w-5 h-5 text-brand" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
                 <span>Pantauan KBM Hari Ini</span>
-            </h3>
+            </h2>
             <a href="{{ route('waka.jadwal') }}" wire:navigate class="text-xs font-bold text-brand hover:underline inline-flex items-center gap-1 min-h-[44px]">
                 <span>Kelola Jadwal</span>
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" /></svg>
@@ -150,74 +147,62 @@
 
     <!-- Quick Action Cards Grid -->
     <div class="space-y-4">
-        <h3 class="text-base font-bold text-text-main font-display flex items-center gap-2">
+        <h2 class="text-base font-bold text-text-main font-display flex items-center gap-2">
             <svg class="w-5 h-5 text-brand" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" /></svg>
             <span>Modul Operasional Kurikulum</span>
-        </h3>
+        </h2>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <a href="{{ route('waka.jadwal') }}" wire:navigate class="bg-surface-container-lowest border border-border-default hover:border-brand/40 shadow-card rounded-2xl p-6 transition-all duration-150 hover:shadow-md flex flex-col justify-between group active:scale-[0.99]">
+            <a href="{{ route('waka.jadwal') }}" wire:navigate class="bg-surface-container-lowest border border-border-default hover:border-brand/40 shadow-card rounded-2xl p-6 transition-colors flex flex-col justify-between group">
                 <div class="space-y-3">
                     <div class="w-12 h-12 rounded-xl bg-brand-surface text-brand flex items-center justify-center">
                         <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
                     </div>
-                    <h4 class="text-base font-bold text-text-main group-hover:text-brand transition-colors font-display">Manajemen Jadwal</h4>
+                    <h3 class="text-base font-bold text-text-main group-hover:text-brand transition-colors font-display">Manajemen Jadwal</h3>
                     <p class="text-xs text-on-surface-variant leading-relaxed">
                         Pengaturan jadwal KBM harian dengan deteksi bentrok jadwal otomatis.
                     </p>
                 </div>
-                <div class="pt-4 flex items-center gap-1 text-xs font-bold text-brand">
-                    <span>Buka Modul</span>
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
-                </div>
+                <span class="pt-4 text-xs font-bold text-brand">Buka Modul</span>
             </a>
 
-            <a href="{{ route('waka.rekap-absensi') }}" wire:navigate class="bg-surface-container-lowest border border-border-default hover:border-brand/40 shadow-card rounded-2xl p-6 transition-all duration-150 hover:shadow-md flex flex-col justify-between group active:scale-[0.99]">
+            <a href="{{ route('waka.rekap-absensi') }}" wire:navigate class="bg-surface-container-lowest border border-border-default hover:border-brand/40 shadow-card rounded-2xl p-6 transition-colors flex flex-col justify-between group">
                 <div class="space-y-3">
                     <div class="w-12 h-12 rounded-xl bg-status-sakit/15 text-status-sakit flex items-center justify-center">
                         <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
                     </div>
-                    <h4 class="text-base font-bold text-text-main group-hover:text-brand transition-colors font-display">Rekap Presensi</h4>
+                    <h3 class="text-base font-bold text-text-main group-hover:text-brand transition-colors font-display">Rekap Presensi</h3>
                     <p class="text-xs text-on-surface-variant leading-relaxed">
                         Laporan persentase kehadiran bulanan siswa per rombel kelas &amp; ekspor CSV.
                     </p>
                 </div>
-                <div class="pt-4 flex items-center gap-1 text-xs font-bold text-brand">
-                    <span>Buka Modul</span>
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
-                </div>
+                <span class="pt-4 text-xs font-bold text-brand">Buka Modul</span>
             </a>
 
-            <a href="{{ route('waka.rekap-nilai') }}" wire:navigate class="bg-surface-container-lowest border border-border-default hover:border-brand/40 shadow-card rounded-2xl p-6 transition-all duration-150 hover:shadow-md flex flex-col justify-between group active:scale-[0.99]">
+            <a href="{{ route('waka.rekap-nilai') }}" wire:navigate class="bg-surface-container-lowest border border-border-default hover:border-brand/40 shadow-card rounded-2xl p-6 transition-colors flex flex-col justify-between group">
                 <div class="space-y-3">
                     <div class="w-12 h-12 rounded-xl bg-status-izin/15 text-status-izin flex items-center justify-center">
                         <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" /></svg>
                     </div>
-                    <h4 class="text-base font-bold text-text-main group-hover:text-brand transition-colors font-display">Rekap Nilai Formatif</h4>
+                    <h3 class="text-base font-bold text-text-main group-hover:text-brand transition-colors font-display">Rekap Nilai Formatif</h3>
                     <p class="text-xs text-on-surface-variant leading-relaxed">
                         Rekapitulasi nilai tugas, ulangan harian, dan ketuntasan KKM siswa.
                     </p>
                 </div>
-                <div class="pt-4 flex items-center gap-1 text-xs font-bold text-brand">
-                    <span>Buka Modul</span>
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
-                </div>
+                <span class="pt-4 text-xs font-bold text-brand">Buka Modul</span>
             </a>
 
-            <a href="{{ route('waka.laporan') }}" wire:navigate class="bg-surface-container-lowest border border-border-default hover:border-brand/40 shadow-card rounded-2xl p-6 transition-all duration-150 hover:shadow-md flex flex-col justify-between group active:scale-[0.99]">
+            <a href="{{ route('waka.laporan') }}" wire:navigate class="bg-surface-container-lowest border border-border-default hover:border-brand/40 shadow-card rounded-2xl p-6 transition-colors flex flex-col justify-between group">
                 <div class="space-y-3">
                     <div class="w-12 h-12 rounded-xl bg-brand-surface text-brand-dark flex items-center justify-center">
                         <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" /></svg>
                     </div>
-                    <h4 class="text-base font-bold text-text-main group-hover:text-brand transition-colors font-display">Analitik Sekolah</h4>
+                    <h3 class="text-base font-bold text-text-main group-hover:text-brand transition-colors font-display">Analitik Sekolah</h3>
                     <p class="text-xs text-on-surface-variant leading-relaxed">
                         Visualisasi metrik kehadiran sekolah dan matriks performa kelas.
                     </p>
                 </div>
-                <div class="pt-4 flex items-center gap-1 text-xs font-bold text-brand">
-                    <span>Buka Modul</span>
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
-                </div>
+                <span class="pt-4 text-xs font-bold text-brand">Buka Modul</span>
             </a>
         </div>
     </div>

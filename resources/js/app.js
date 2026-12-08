@@ -1,6 +1,6 @@
 /* global window, document, localStorage, CustomEvent */
 
-// SmartAkademik Theme Management System (Light / Dark mode)
+// Persist user theme preference; default to Academic Core light mode when unset.
 
 function readSavedTheme() {
     try {
@@ -14,17 +14,13 @@ function writeSavedTheme(theme) {
     try {
         localStorage.setItem('theme', theme);
     } catch {
-        // Ignore storage errors in privacy-restricted browser contexts
+        // Storage can throw in privacy-restricted browser contexts.
     }
-}
-
-function getSystemPrefersDark() {
-    return typeof window.matchMedia === 'function'
-        && window.matchMedia('(prefers-color-scheme: dark)').matches;
 }
 
 function setDocumentDarkMode(isDark) {
     document.documentElement.classList.toggle('dark', isDark);
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
 }
 
 function dispatchThemeChanged(isDark) {
@@ -35,7 +31,7 @@ function dispatchThemeChanged(isDark) {
 
 window.applyTheme = function () {
     const savedTheme = readSavedTheme();
-    const isDark = savedTheme === 'dark' || (!savedTheme && getSystemPrefersDark());
+    const isDark = savedTheme === 'dark';
     setDocumentDarkMode(isDark);
 };
 
@@ -46,23 +42,12 @@ window.toggleTheme = function () {
     dispatchThemeChanged(nextIsDark);
 };
 
-// Initial sync
 window.applyTheme();
 
 if (!window.__smartAkademikThemeBound) {
     window.__smartAkademikThemeBound = true;
 
-    // Livewire 3 wire:navigate persistence
+    // Re-apply theme class after Livewire wire:navigate swaps the document body.
     document.addEventListener('livewire:navigated', window.applyTheme);
     document.addEventListener('DOMContentLoaded', window.applyTheme);
-
-    // Listen to OS system color scheme changes if user hasn't explicitly set a preference
-    if (typeof window.matchMedia === 'function') {
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-            if (!readSavedTheme()) {
-                setDocumentDarkMode(e.matches);
-                dispatchThemeChanged(e.matches);
-            }
-        });
-    }
 }

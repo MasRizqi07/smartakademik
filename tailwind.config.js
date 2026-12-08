@@ -3,6 +3,7 @@ import forms from '@tailwindcss/forms';
 
 /** @type {import('tailwindcss').Config} */
 export default {
+    darkMode: 'class',
     content: [
         './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
         './storage/framework/views/*.php',
@@ -34,7 +35,7 @@ export default {
                 'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
             },
             colors: {
-                /* ===== 3-TIER CANONICAL TOKENS ===== */
+                // 3-tier canonical tokens
                 brand: {
                     DEFAULT: 'rgb(var(--color-brand-rgb) / <alpha-value>)',
                     hover: 'rgb(var(--color-brand-hover-rgb) / <alpha-value>)',
@@ -68,7 +69,7 @@ export default {
                     secondary: 'var(--color-text-secondary)',
                 },
 
-                /* ===== BACKWARD-COMPAT ALIASES ===== */
+                // Backward-compatible semantic aliases
                 'surface-container-lowest': 'rgb(var(--color-surface-container-lowest) / <alpha-value>)',
                 'surface-container-low': 'rgb(var(--color-surface-container-low) / <alpha-value>)',
                 'surface-container': 'rgb(var(--color-surface-container) / <alpha-value>)',
@@ -95,7 +96,7 @@ export default {
                 'tertiary-container': 'rgb(var(--color-tertiary-container) / <alpha-value>)',
                 'on-tertiary-container': 'rgb(var(--color-on-tertiary-container) / <alpha-value>)',
                 'surface-tint': 'rgb(var(--color-surface-tint) / <alpha-value>)',
-                'error': '#ba1a1a',
+                'error': 'rgb(var(--color-danger-rgb) / <alpha-value>)',
                 'on-error': '#ffffff',
                 'error-container': '#ffdad6',
                 'on-error-container': '#93000a',
@@ -111,9 +112,7 @@ export default {
             boxShadow: {
                 'card': 'var(--shadow-card)',
                 'card-hover': 'var(--shadow-card-hover)',
-                'soft': '0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01)',
-                'glow': '0 0 25px -5px rgba(5, 150, 105, 0.3)',
-                'glow-amber': '0 0 25px -5px rgba(245, 158, 11, 0.3)',
+                'soft': '0 8px 20px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04)',
             },
             spacing: {
                 'touch-target': '44px',
@@ -126,27 +125,17 @@ export default {
                 'DEFAULT': '0.5rem',
             },
             animation: {
-                'fade-in': 'fadeIn 0.4s ease-out',
-                'slide-up': 'slideUp 0.4s ease-out',
-                'float': 'floatSlow 6s ease-in-out infinite',
-                'pulse-glow': 'pulseGlow 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                'fade-in': 'fadeIn 0.25s ease-out',
+                'slide-up': 'slideUp 0.25s ease-out',
             },
             keyframes: {
                 fadeIn: {
-                    '0%': { opacity: '0', transform: 'translateY(6px)' },
+                    '0%': { opacity: '0', transform: 'translateY(4px)' },
                     '100%': { opacity: '1', transform: 'translateY(0)' },
                 },
                 slideUp: {
-                    '0%': { opacity: '0', transform: 'translateY(16px)' },
+                    '0%': { opacity: '0', transform: 'translateY(10px)' },
                     '100%': { opacity: '1', transform: 'translateY(0)' },
-                },
-                floatSlow: {
-                    '0%, 100%': { transform: 'translateY(0px)' },
-                    '50%': { transform: 'translateY(-8px)' },
-                },
-                pulseGlow: {
-                    '0%, 100%': { opacity: '1', transform: 'scale(1)' },
-                    '50%': { opacity: '0.8', transform: 'scale(1.03)' },
                 },
             },
         },

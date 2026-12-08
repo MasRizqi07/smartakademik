@@ -2,18 +2,19 @@
     <!-- Header Title & Action Bar -->
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-            <h2 class="font-headline-lg text-headline-lg font-bold text-text-main">Import Data Massal</h2>
+            <h1 class="font-headline-lg text-headline-lg font-bold text-text-main">Import Data Massal</h1>
             <p class="font-body-default text-body-default text-on-surface-variant">Unggah berkas Excel / CSV untuk memasukkan data siswa, guru, kelas, atau mapel sekaligus.</p>
         </div>
         <div class="flex items-center gap-3 w-full sm:w-auto">
-            <select wire:model.live="type" class="h-touch-target rounded-DEFAULT border border-border-default bg-surface-bright font-input-text text-input-text focus-ring">
+            <label for="import-type" class="sr-only">Jenis Data Impor</label>
+            <select id="import-type" wire:model.live="type" class="h-touch-target rounded-DEFAULT border border-border-default bg-surface-bright font-input-text text-input-text focus-ring">
                 <option value="siswa">Siswa</option>
                 <option value="guru">Guru</option>
                 <option value="kelas">Kelas</option>
                 <option value="mapel">Mata Pelajaran</option>
             </select>
-            <button wire:click="downloadTemplate" class="h-touch-target px-4 bg-secondary-container text-on-secondary-container hover:bg-surface-container font-label-md rounded-DEFAULT transition-all flex items-center gap-2 shrink-0">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
+            <button type="button" wire:click="downloadTemplate" class="h-touch-target px-4 bg-secondary-container text-on-secondary-container hover:bg-surface-container font-label-md rounded-DEFAULT transition-all flex items-center gap-2 shrink-0">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
                 <span>Template CSV</span>
             </button>
         </div>
@@ -21,22 +22,22 @@
 
     <!-- Flash Alerts -->
     @if (session()->has('message'))
-        <div class="bg-status-hadir/10 border border-status-hadir/30 text-status-hadir rounded-lg p-4 flex items-center gap-3 animate-fade-in">
-            <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+        <div role="status" aria-live="polite" class="bg-status-hadir/10 border border-status-hadir/30 text-status-hadir rounded-lg p-4 flex items-center gap-3 animate-fade-in">
+            <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
             <span class="font-label-md">{{ session('message') }}</span>
         </div>
     @endif
 
     @if (session()->has('warning'))
-        <div class="bg-status-izin/10 border border-status-izin/30 text-status-izin rounded-lg p-4 flex items-center gap-3 animate-fade-in">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" /></svg>
+        <div role="status" aria-live="polite" class="bg-status-izin/10 border border-status-izin/30 text-status-izin rounded-lg p-4 flex items-center gap-3 animate-fade-in">
+            <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" /></svg>
             <span class="font-label-md">{{ session('warning') }}</span>
         </div>
     @endif
 
     @if (session()->has('error'))
-        <div class="bg-error/10 border border-error/30 text-error rounded-lg p-4 flex items-center gap-3 animate-fade-in">
-            <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" /></svg>
+        <div role="alert" aria-live="assertive" class="bg-error/10 border border-error/30 text-error rounded-lg p-4 flex items-center gap-3 animate-fade-in">
+            <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" /></svg>
             <span class="font-label-md">{{ session('error') }}</span>
         </div>
     @endif
@@ -47,7 +48,7 @@
             <form wire:submit="import" class="flex flex-col items-center justify-center gap-6">
                 <label class="w-full flex flex-col items-center px-6 py-12 bg-surface-container-low text-on-surface-variant rounded-xl border-2 border-dashed border-outline-variant cursor-pointer hover:border-primary hover:bg-primary-container/5 transition-all group">
                     <div class="w-16 h-16 rounded-full bg-surface-container-lowest shadow-sm flex items-center justify-center mb-4 group-hover:scale-110 transition-transform text-primary">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" /></svg>
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" /></svg>
                     </div>
                     <span class="font-headline-md text-headline-md font-bold text-text-main">Pilih Berkas Excel / CSV</span>
                     <span class="font-body-default text-body-default text-on-surface-variant mt-1 text-center">Format .xlsx, .xls, atau .csv (Maksimal 2MB)</span>
@@ -79,10 +80,10 @@
         
         <!-- Sidebar Guide -->
         <div class="bg-surface-container-lowest p-6 rounded-xl border border-border-default shadow-card flex flex-col gap-4">
-            <h3 class="font-headline-md text-headline-md font-bold text-text-main flex items-center gap-2">
+            <h2 class="font-headline-md text-headline-md font-bold text-text-main flex items-center gap-2">
                 <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" /></svg>
                 <span>Panduan Impor</span>
-            </h3>
+            </h2>
             
             <ul class="flex flex-col gap-3 font-body-default text-body-default text-on-surface-variant">
                 <li class="flex items-start gap-3">
@@ -109,9 +110,9 @@
     @if(count($failures) > 0)
         <div class="bg-surface-container-lowest rounded-xl border border-error/30 shadow-card flex flex-col overflow-hidden animate-fade-in">
             <div class="p-4 bg-error/10 border-b border-error/20 flex items-center gap-3">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" /></svg>
+                <svg class="w-5 h-5 shrink-0 text-error" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" /></svg>
                 <div>
-                    <h4 class="font-headline-md text-headline-md font-bold text-error">Laporan Kegagalan Impor</h4>
+                    <h3 class="font-headline-md text-headline-md font-bold text-error">Laporan Kegagalan Impor</h3>
                     <p class="font-body-default text-body-default text-on-surface-variant">Beberapa baris data gagal diproses. Detail baris dan kesalahan tertera di bawah.</p>
                 </div>
             </div>

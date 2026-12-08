@@ -34,14 +34,14 @@ if (config('features.public_marketing')) {
     Route::redirect('/', '/portal')->name('home');
 }
 
-// Authenticated Routes
+// Authenticated routes
 Route::middleware(['auth', 'verified'])->group(function () {
-    // Dashboard — redirects based on role
+    // Redirects to the dashboard matching the authenticated role.
     Route::get('dashboard', DashboardRedirectController::class)->name('dashboard');
 
     Route::view('profile', 'profile')->name('profile');
 
-    // ===== ADMIN/TU ROUTES =====
+    // Admin TU routes
     Route::middleware('role:admin_tu')->prefix('admin')->name('admin.')->group(function () {
         Route::view('dashboard', 'admin.dashboard')->name('dashboard');
         Route::get('siswa', SiswaManager::class)->name('siswa');
@@ -56,7 +56,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('laporan', LaporanAkademik::class)->name('laporan');
     });
 
-    // ===== WAKA KURIKULUM ROUTES =====
+    // Waka Kurikulum routes
     Route::middleware('role:waka_kurikulum')->prefix('waka')->name('waka.')->group(function () {
         Route::view('dashboard', 'waka.dashboard')->name('dashboard');
         Route::get('jadwal', JadwalManager::class)->name('jadwal');
@@ -66,7 +66,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('laporan', LaporanAkademik::class)->name('laporan');
     });
 
-    // ===== GURU ROUTES =====
+    // Guru routes
     Route::middleware('role:guru')->prefix('guru')->name('guru.')->group(function () {
         Route::view('dashboard', 'guru.dashboard')->name('dashboard');
         Route::get('absensi', AbsensiGuru::class)->name('absensi');
@@ -75,7 +75,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('jadwal', JadwalManager::class)->name('jadwal');
     });
 
-    // ===== SISWA ROUTES =====
+    // Siswa routes
     Route::middleware('role:siswa')->prefix('siswa')->name('siswa.')->group(function () {
         Route::get('dashboard', SiswaDashboard::class)->name('dashboard');
     });

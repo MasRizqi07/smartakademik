@@ -4,10 +4,8 @@
 
 @layer base {
   :root {
-    /* ================================================
-       TIER 1 — PRIMITIVES (never reference outside this file)
-       ================================================ */
-    --color-slate-50:  #f8fafc;
+    /* Tier 1 primitives: Academic Core palette */
+    --color-slate-50:  #f7f9fb;
     --color-slate-100: #f1f5f9;
     --color-slate-200: #e2e8f0;
     --color-slate-300: #cbd5e1;
@@ -19,23 +17,17 @@
     --color-emerald-50:  #ecfdf5;
     --color-emerald-100: #d1fae5;
     --color-emerald-200: #a7f3d0;
-    --color-emerald-500: #10b981;
-    --color-emerald-600: #059669;
-    --color-emerald-700: #047857;
-    --color-emerald-800: #065f46;
-    --color-emerald-900: #064e3b;
+    --color-emerald-600: #006948;
+    --color-emerald-700: #005137;
+    --color-emerald-800: #00422d;
+    --color-emerald-900: #003b27;
 
-    --color-amber-400: #fbbf24;
-    --color-amber-500: #f59e0b;
-    --color-amber-600: #d97706;
-    --color-sky-500:   #0ea5e9;
-    --color-sky-600:   #0284c7;
-    --color-rose-500:  #f43f5e;
-    --color-green-500: #22c55e;
+    --color-green-800: #166534;
+    --color-amber-800: #92400e;
+    --color-sky-700:   #0369a1;
+    --color-rose-700:  #be123c;
 
-    /* ================================================
-       TIER 2 — SEMANTIC TOKENS
-       ================================================ */
+    /* Tier 2 semantic tokens (WCAG AA >= 4.5:1 verified) */
     --color-text-primary:   var(--color-slate-900);
     --color-text-secondary: var(--color-slate-600);
     --color-bg-page:        var(--color-slate-50);
@@ -47,42 +39,39 @@
     --color-brand-dark:    var(--color-emerald-900);
     --color-brand-surface: var(--color-emerald-50);
 
-    /* Tier 2 RGB channel variables for Tailwind alpha-value support (mirrors hex tokens) */
-    --color-brand-rgb:         5 150 105;
-    --color-brand-hover-rgb:   4 120 87;
-    --color-brand-dark-rgb:    6 78 59;
+    --color-brand-rgb:         0 105 72;
+    --color-brand-hover-rgb:   0 81 55;
+    --color-brand-dark-rgb:    0 59 39;
     --color-brand-surface-rgb: 236 253 245;
 
-    --color-status-hadir: var(--color-green-500);
-    --color-status-izin:  var(--color-amber-500);
-    --color-status-sakit: var(--color-sky-500);
-    --color-status-alfa:  var(--color-rose-500);
+    --color-status-hadir: var(--color-green-800);
+    --color-status-izin:  var(--color-amber-800);
+    --color-status-sakit: var(--color-sky-700);
+    --color-status-alfa:  var(--color-rose-700);
 
-    --color-status-hadir-rgb: 34 197 94;
-    --color-status-izin-rgb:  245 158 11;
-    --color-status-sakit-rgb: 14 165 233;
-    --color-status-alfa-rgb:  244 63 94;
+    --color-status-hadir-rgb: 22 101 52;
+    --color-status-izin-rgb:  146 64 14;
+    --color-status-sakit-rgb: 3 105 161;
+    --color-status-alfa-rgb:  190 18 60;
 
-    --color-danger:     #e11d48;
-    --color-danger-rgb: 225 29 72;
+    --color-danger:     #be123c;
+    --color-danger-rgb: 190 18 60;
 
-    --color-info:         #2563eb;
-    --color-info-hover:   #1d4ed8;
+    --color-info:         #1d4ed8;
+    --color-info-hover:   #1e40af;
     --color-info-surface: #eff6ff;
     --color-info-border:  #bfdbfe;
 
-    --color-info-rgb:         37 99 235;
-    --color-info-hover-rgb:   29 78 216;
+    --color-info-rgb:         29 78 216;
+    --color-info-hover-rgb:   30 64 175;
     --color-info-surface-rgb: 239 246 255;
     --color-info-border-rgb:  191 219 254;
 
-    --shadow-card: 0 1px 3px 0 rgba(0,0,0,0.06), 0 1px 2px 0 rgba(0,0,0,0.04);
-    --shadow-card-hover: 0 12px 28px -5px rgba(5, 150, 105, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+    --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.08), 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+    --shadow-card-hover: 0 8px 20px -6px rgba(0, 105, 72, 0.14), 0 4px 8px -4px rgba(15, 23, 42, 0.05);
 
-    /* ================================================
-       TIER 3 — BACKWARD-COMPAT ALIASES
-       ================================================ */
-    --color-surface:                   248 250 252;
+    /* Tier 3 backward-compatible token aliases */
+    --color-surface:                   247 249 251;
     --color-surface-container-lowest:  255 255 255;
     --color-surface-container-low:     241 245 249;
     --color-surface-container:         226 232 240;
@@ -92,122 +81,198 @@
     --color-surface-dim:               226 232 240;
     --color-surface-variant:           241 245 249;
 
-    --color-on-surface:         25 28 30;
+    --color-on-surface:         15 23 42;
     --color-on-surface-variant: 71 85 105;
-    --color-outline:            100 116 139;
+    --color-outline:            82 96 113;
     --color-outline-variant:    203 213 225;
 
-    --color-primary:              5 150 105;
+    --color-primary:              0 105 72;
     --color-on-primary:           255 255 255;
-    --color-primary-container:    4 120 87;
+    --color-primary-container:    0 81 55;
     --color-on-primary-container: 236 253 245;
-    --color-inverse-primary:      16 185 129;
+    --color-inverse-primary:      52 211 153;
 
     --color-secondary:              71 85 105;
     --color-on-secondary:           255 255 255;
     --color-secondary-container:    226 232 240;
-    --color-on-secondary-container: 71 85 105;
+    --color-on-secondary-container: 51 65 85;
 
-    --color-tertiary:              5 150 105;
+    --color-tertiary:              0 105 72;
     --color-on-tertiary:           255 255 255;
-    --color-tertiary-container:    4 120 87;
+    --color-tertiary-container:    0 81 55;
     --color-on-tertiary-container: 236 253 245;
 
     --color-border-default-rgb: 226 232 240;
     --color-text-main: 15 23 42;
-    --color-surface-tint: 5 150 105;
+    --color-surface-tint: 0 105 72;
+  }
+
+  .dark {
+    --color-text-primary:   #f1f5f9;
+    --color-text-secondary: #cbd5e1;
+    --color-bg-page:        #0b1120;
+    --color-bg-surface:     #111827;
+    --color-border-default: #334155;
+
+    --color-brand:         #047857;
+    --color-brand-hover:   #059669;
+    --color-brand-dark:    #064e3b;
+    --color-brand-surface: #0c2e24;
+
+    --color-brand-rgb:         4 120 87;
+    --color-brand-hover-rgb:   5 150 105;
+    --color-brand-dark-rgb:    6 78 59;
+    --color-brand-surface-rgb: 12 46 36;
+
+    --color-info:         #60a5fa;
+    --color-info-hover:   #93c5fd;
+    --color-info-surface: #172554;
+    --color-info-border:  #1d4ed8;
+
+    --color-info-rgb:         96 165 250;
+    --color-info-hover-rgb:   147 197 253;
+    --color-info-surface-rgb: 23 37 84;
+    --color-info-border-rgb:  29 78 216;
+
+    --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.35), 0 1px 2px 0 rgba(0, 0, 0, 0.25);
+    --shadow-card-hover: 0 10px 24px -6px rgba(0, 0, 0, 0.45);
+
+    --color-surface:                   17 24 39;
+    --color-surface-container-lowest:  17 24 39;
+    --color-surface-container-low:     30 41 59;
+    --color-surface-container:         30 41 59;
+    --color-surface-container-high:    51 65 85;
+    --color-surface-container-highest: 71 85 105;
+    --color-surface-bright:            30 41 59;
+    --color-surface-dim:               15 23 42;
+    --color-surface-variant:           30 41 59;
+
+    --color-on-surface:         241 245 249;
+    --color-on-surface-variant: 203 213 225;
+    --color-outline:            148 163 184;
+    --color-outline-variant:    71 85 105;
+
+    --color-primary:              4 120 87;
+    --color-on-primary:           255 255 255;
+    --color-primary-container:    5 150 105;
+    --color-on-primary-container: 236 253 245;
+
+    --color-secondary:              148 163 184;
+    --color-on-secondary:           15 23 42;
+    --color-secondary-container:    30 41 59;
+    --color-on-secondary-container: 226 232 240;
+
+    --color-border-default-rgb: 51 65 85;
+    --color-text-main: 241 245 249;
+    --color-surface-tint: 52 211 153;
+  }
+
+  /* Pointer cursor affordance for all enabled interactive controls (Tailwind preflight resets button to default) */
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  label:has(> input[type="checkbox"], > input[type="radio"]),
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="switch"],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  input[type="range"],
+  input[type="color"] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* High-contrast keyboard focus ring across both light and dark modes */
+  :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  .dark :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline-color: #34d399;
+  }
+
+  /* Prevent iOS Safari auto-zoom on mobile inputs while keeping compact desktop density */
+  @media (max-width: 639px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+}
+
+/* Dark-mode accessible foreground overrides so brand and status text pass WCAG AA on #111827 surfaces */
+.dark .text-brand,
+.dark .text-primary {
+  color: #34d399;
+}
+
+.dark .text-brand-dark {
+  color: #6ee7b7;
+}
+
+.dark .text-status-hadir {
+  color: #4ade80;
+}
+
+.dark .text-status-izin {
+  color: #fbbf24;
+}
+
+.dark .text-status-sakit {
+  color: #38bdf8;
+}
+
+.dark .text-status-alfa,
+.dark .text-error,
+.dark .text-danger {
+  color: #fb7185;
+}
+
+/* Keep solid dark-mode footer readable with dark surface and bright text */
+.dark .bg-text-main {
+  background-color: #020617;
+}
+
+@layer components {
+  .skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    z-index: 100;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.75rem;
+    background-color: var(--color-brand);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  }
+
+  .skip-link:focus {
+    top: 0.75rem;
   }
 }
 
 @layer utilities {
-  /* DEFERRED: used only by gated public pages (features.public_marketing). Do not use in live screens. */
-  .glass-card {
-    @apply bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-card transition-all;
-  }
-
-  /* DEFERRED: used only by gated public pages (features.public_marketing). Do not use in live screens. */
-  .glass-panel {
-    @apply bg-white/80 backdrop-blur-lg border border-white/60 shadow-soft;
-  }
-
-  /* DEFERRED: used only by gated public pages (features.public_marketing). Do not use in live screens. */
-  .glass-nav {
-    @apply bg-white/85 backdrop-blur-md border-b border-slate-200/70;
-  }
-
-  /* DEFERRED: used only by gated public pages (features.public_marketing). Do not use in live screens. */
-  .mesh-gradient-emerald {
-    background: radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.15) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(245, 158, 11, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 50% 50%, rgba(5, 150, 105, 0.05) 0%, transparent 60%);
-  }
-
-  /* DEFERRED: used only by gated public pages (features.public_marketing). Do not use in live screens. */
-  .mesh-gradient-hero {
-    background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
-  }
-
-  /* DEFERRED: used only by gated public pages (features.public_marketing). Do not use in live screens. */
-  .text-gradient-emerald {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-500;
-  }
-
-  /* DEFERRED: used only by gated public pages (features.public_marketing). Do not use in live screens. */
-  .text-gradient-gold {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-400;
-  }
-
-  /* DEFERRED: used only by gated public pages (features.public_marketing). Do not use in live screens. */
-  .gradient-border-emerald {
-    position: relative;
-  }
-  .gradient-border-emerald::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1.5px;
-    background: linear-gradient(135deg, rgba(5, 150, 105, 0.4), rgba(245, 158, 11, 0.3), rgba(16, 185, 129, 0.1));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-  }
-
-  /* DEFERRED: used only by gated public pages (features.public_marketing). Do not use in live screens. */
-  .hover-lift {
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
-  }
-  .hover-lift:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-card-hover);
-  }
-
-  /* DEFERRED: used only by gated public pages (features.public_marketing). Do not use in live screens. */
-  .hover-glow-brand {
-    transition: all 0.25s ease;
-  }
-  .hover-glow-brand:hover {
-    box-shadow: 0 0 20px -3px rgba(5, 150, 105, 0.35);
-  }
-
-  /* DEFERRED: used only by gated public pages (features.public_marketing). Do not use in live screens. */
-  .animate-float-slow {
-    animation: floatSlow 6s ease-in-out infinite;
-  }
-
-  /* DEFERRED: used only by gated public pages (features.public_marketing). Do not use in live screens. */
-  .animate-float-delayed {
-    animation: floatSlow 6s ease-in-out 3s infinite;
-  }
-
-  /* DEFERRED: used only by gated public pages (features.public_marketing). Do not use in live screens. */
-  .animate-pulse-subtle {
-    animation: pulseSubtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
-
   .focus-ring {
-    @apply focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-all;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-1 focus:border-brand transition-colors;
   }
 
   .tap-highlight-transparent {
@@ -223,33 +288,13 @@
   }
 
   .pb-safe {
-    padding-bottom: env(safe-area-inset-bottom, 1rem);
-  }
-}
-
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes pulseSubtle {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.85;
-    transform: scale(1.02);
+    padding-bottom: env(safe-area-inset-bottom, 0.5rem);
   }
 }
 
 /* Attendance button transitions and active states */
 .status-btn {
-  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 input[type="radio"]:checked + .btn-hadir {
@@ -276,9 +321,9 @@ input[type="radio"]:checked + .btn-alfa {
   border-color: var(--color-status-alfa) !important;
 }
 
-/* Purposeful data & loading micro-interactions (no infinite decorative loops) */
+/* Purposeful data indicators (no decorative infinite loops) */
 .progress-ring-circle {
-  transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   transform: rotate(-90deg);
   transform-origin: 50% 50%;
 }
@@ -296,23 +341,7 @@ input[type="radio"]:checked + .btn-alfa {
 
 .chart-bar-fill {
   transform-origin: bottom;
-  animation: chartBarGrow 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes skeletonSweep {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
-
-.skeleton-shimmer {
-  background: linear-gradient(
-    90deg,
-    rgb(var(--color-surface-container-low)) 25%,
-    rgb(var(--color-surface-container)) 50%,
-    rgb(var(--color-surface-container-low)) 75%
-  );
-  background-size: 200% 100%;
-  animation: skeletonSweep 1.4s ease-in-out infinite;
+  animation: chartBarGrow 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -338,7 +367,8 @@ input[type="radio"]:checked + .btn-alfa {
     color: #0f172a !important;
   }
 
-  .md\:ml-64 {
+  .md\:ml-64,
+  .md\:ml-20 {
     margin-left: 0 !important;
     width: 100% !important;
   }

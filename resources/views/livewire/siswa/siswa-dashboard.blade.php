@@ -2,12 +2,12 @@
     @if(!$siswa)
         <div class="text-center py-12 text-status-alfa bg-status-alfa/10 rounded-2xl border border-status-alfa/20 shadow-sm p-6 flex flex-col items-center gap-2">
             <svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" /></svg>
-            <h3 class="text-xl font-bold">Data Siswa Belum Terhubung</h3>
+            <h1 class="text-xl font-bold">Data Siswa Belum Terhubung</h1>
             <p class="text-sm mt-1 text-on-surface-variant">Akun login Anda belum terhubung dengan data siswa di pangkalan data madrasah.</p>
         </div>
     @else
-        <!-- Profile Bento Header Card -->
-        <div class="bg-surface-container-lowest rounded-2xl shadow-card p-6 md:p-8 border border-border-default relative overflow-hidden group">
+        <!-- Student Profile Header Card -->
+        <div class="bg-surface-container-lowest rounded-2xl shadow-card p-6 md:p-8 border border-border-default relative overflow-hidden">
             <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 relative z-10">
                 <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-primary text-on-primary flex items-center justify-center font-bold text-3xl shrink-0 shadow-md">
                     {{ substr($siswa->nama, 0, 1) }}
@@ -15,7 +15,7 @@
                 <div class="flex-1 w-full space-y-2">
                     <div class="flex flex-wrap justify-between items-start gap-2">
                         <div>
-                            <h2 class="font-headline-lg text-2xl font-bold text-text-main">{{ $siswa->nama }}</h2>
+                            <h1 class="font-headline-lg text-2xl font-bold text-text-main">{{ $siswa->nama }}</h1>
                             <p class="text-xs text-on-surface-variant flex flex-wrap items-center gap-2 mt-0.5 font-mono tabular-nums">
                                 <span>NISN: <strong>{{ $siswa->nisn }}</strong></span>
                                 <span>&bull;</span>
@@ -133,23 +133,27 @@
         </div>
 
         <!-- Role Tabs Bar -->
-        <div id="jadwal-hari-ini" class="bg-surface-container-lowest rounded-2xl p-1.5 shadow-card border border-border-default flex flex-wrap gap-2">
-            <button wire:click="$set('activeTab', 'jadwal')" class="flex-1 min-h-[44px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all duration-150 flex items-center justify-center gap-2 {{ $activeTab === 'jadwal' ? 'bg-primary text-on-primary shadow-xs' : 'text-on-surface-variant hover:bg-surface' }}">
+        <div id="jadwal-hari-ini" role="tablist" aria-label="Navigasi Data Akademik Siswa" class="bg-surface-container-lowest rounded-2xl p-1.5 shadow-card border border-border-default flex flex-wrap gap-2">
+            <button type="button" role="tab" aria-selected="{{ $activeTab === 'jadwal' ? 'true' : 'false' }}" wire:click="$set('activeTab', 'jadwal')" class="flex-1 min-h-[44px] py-2.5 px-3 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-2 {{ $activeTab === 'jadwal' ? 'bg-primary text-on-primary shadow-xs' : 'text-on-surface-variant hover:bg-surface' }}">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
                 <span>Jadwal Pelajaran</span>
             </button>
-            <button wire:click="$set('activeTab', 'absensi')" class="flex-1 min-h-[44px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all duration-150 flex items-center justify-center gap-2 {{ $activeTab === 'absensi' ? 'bg-primary text-on-primary shadow-xs' : 'text-on-surface-variant hover:bg-surface' }}">
+            <button type="button" role="tab" aria-selected="{{ $activeTab === 'absensi' ? 'true' : 'false' }}" wire:click="$set('activeTab', 'absensi')" class="flex-1 min-h-[44px] py-2.5 px-3 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-2 {{ $activeTab === 'absensi' ? 'bg-primary text-on-primary shadow-xs' : 'text-on-surface-variant hover:bg-surface' }}">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0 1 18 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3 1.5 1.5 3-3.75" /></svg>
                 <span>Riwayat Absensi</span>
             </button>
-            <button id="nilai-terbaru" wire:click="$set('activeTab', 'nilai')" class="flex-1 min-h-[44px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all duration-150 flex items-center justify-center gap-2 {{ $activeTab === 'nilai' ? 'bg-primary text-on-primary shadow-xs' : 'text-on-surface-variant hover:bg-surface' }}">
+            <button type="button" id="nilai-terbaru" role="tab" aria-selected="{{ $activeTab === 'nilai' ? 'true' : 'false' }}" wire:click="$set('activeTab', 'nilai')" class="flex-1 min-h-[44px] py-2.5 px-3 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-2 {{ $activeTab === 'nilai' ? 'bg-primary text-on-primary shadow-xs' : 'text-on-surface-variant hover:bg-surface' }}">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" /></svg>
                 <span>Nilai Formatif</span>
             </button>
         </div>
 
         <!-- Tab Content -->
-        <div class="animate-fade-in">
+        <div class="animate-fade-in relative" role="tabpanel">
+            <div wire:loading wire:target="activeTab" role="status" aria-live="polite" class="mb-3 px-4 py-2.5 rounded-xl bg-brand-surface border border-brand/20 text-brand-dark text-xs font-semibold flex items-center gap-2">
+                <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
+                <span>Memuat data tab...</span>
+            </div>
             @php $todayHariSiswa = \App\Models\JadwalPelajaran::hariSekarang(); @endphp
 
             @if($activeTab === 'jadwal')
@@ -162,7 +166,7 @@
                             <div class="bg-surface-container-lowest rounded-2xl shadow-card border {{ $isTodayCard ? 'border-brand/50 ring-1 ring-brand/20' : 'border-border-default' }} p-5 space-y-3">
                                 <div class="flex items-center justify-between border-b border-border-default pb-2">
                                     <div class="flex items-center gap-2">
-                                        <h4 class="font-headline-md text-base font-bold text-primary">{{ $hari }}</h4>
+                                        <h2 class="font-headline-md text-base font-bold text-primary">{{ $hari }}</h2>
                                         @if($isTodayCard)
                                             <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-brand text-white">Hari Ini</span>
                                         @endif

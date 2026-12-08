@@ -90,7 +90,7 @@
             <span class="text-xs font-bold text-on-surface-variant">Tingkat:</span>
             <div class="flex items-center gap-1 bg-surface-page p-1 rounded-xl border border-border-default">
                 @foreach(['Semua', 'X', 'XI', 'XII'] as $tkt)
-                    <button wire:click="$set('selectedTingkat', '{{ $tkt }}')" class="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-all {{ $selectedTingkat === $tkt ? 'bg-brand text-white shadow-xs' : 'text-on-surface-variant hover:text-brand' }}">
+                    <button type="button" wire:key="tkt-{{ $tkt }}" aria-pressed="{{ $selectedTingkat === $tkt ? 'true' : 'false' }}" wire:click="$set('selectedTingkat', '{{ $tkt }}')" class="min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors {{ $selectedTingkat === $tkt ? 'bg-brand text-white shadow-xs' : 'text-on-surface-variant hover:text-brand' }}">
                         {{ $tkt }}
                     </button>
                 @endforeach
@@ -215,8 +215,8 @@
                 @endforelse
             </div>
 
-            <a href="{{ route('waka.rekap-absensi') }}" wire:navigate class="min-h-[44px] px-4 py-2 rounded-xl border border-border-default bg-surface text-xs font-bold text-brand hover:bg-brand-surface transition-colors flex items-center justify-center gap-1.5">
-                <span>Lihat Detail Presensi Rombel &rarr;</span>
+            <a href="{{ route('waka.rekap-absensi') }}" wire:navigate class="min-h-[44px] px-4 py-2 rounded-xl border border-border-default bg-surface text-xs font-bold text-brand hover:bg-brand-surface transition-colors flex items-center justify-center">
+                Lihat Detail Presensi Rombel
             </a>
         </section>
     </div>

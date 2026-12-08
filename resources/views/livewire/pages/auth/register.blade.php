@@ -36,7 +36,8 @@ new #[Layout('layouts.guest')] class extends Component
     }
 }; ?>
 
-<div>
+<div class="bg-surface-container-lowest rounded-2xl shadow-card p-6 sm:p-8 w-full border border-border-default">
+    <h1 class="text-xl font-extrabold text-text-primary font-display mb-4">Daftar Akun Baru</h1>
     <form wire:submit="register">
         <!-- Name -->
         <div>
@@ -75,12 +76,12 @@ new #[Layout('layouts.guest')] class extends Component
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand" href="{{ route('login') }}" wire:navigate>
+        <div class="flex items-center justify-end gap-3 mt-5">
+            <a class="min-h-[44px] inline-flex items-center underline text-sm text-text-secondary hover:text-text-primary rounded-md focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand" href="{{ route('login') }}" wire:navigate>
                 {{ __('Already registered?') }}
             </a>
 
-            <x-primary-button class="ms-4">
+            <x-primary-button>
                 {{ __('Register') }}
             </x-primary-button>
         </div>

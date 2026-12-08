@@ -69,7 +69,8 @@ new #[Layout('layouts.guest')] class extends Component
     }
 }; ?>
 
-<div>
+<div class="bg-surface-container-lowest rounded-2xl shadow-card p-6 sm:p-8 w-full border border-border-default">
+    <h1 class="text-xl font-extrabold text-text-primary font-display mb-4">Buat Kata Sandi Baru</h1>
     <form wire:submit="resetPassword">
         <!-- Email Address -->
         <div>

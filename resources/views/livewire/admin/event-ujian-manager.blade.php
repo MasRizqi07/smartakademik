@@ -2,10 +2,10 @@
     <!-- Page Header -->
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-            <h2 class="font-headline-lg text-2xl md:text-3xl font-bold text-primary">Manajemen Event Ujian &amp; Asesmen</h2>
+            <h1 class="font-headline-lg text-2xl md:text-3xl font-bold text-primary">Manajemen Event Ujian &amp; Asesmen</h1>
             <p class="font-body-default text-body-default text-on-surface-variant mt-1">Kelola agenda PTS, PAS, pembagian ruang ujian, dan penugasan pengawas madrasah.</p>
         </div>
-        <button wire:click="openAddModal" wire:loading.attr="disabled" class="h-touch-target px-6 bg-primary hover:bg-primary-container text-on-primary rounded-xl font-label-md text-sm font-semibold shadow-sm transition-all flex items-center gap-2 active:scale-[0.98] disabled:opacity-60">
+        <button type="button" wire:click="openAddModal" wire:loading.attr="disabled" class="h-touch-target px-6 bg-primary hover:bg-primary-container text-on-primary rounded-xl font-label-md text-sm font-semibold shadow-sm transition-all flex items-center gap-2 active:scale-[0.98] disabled:opacity-60">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
             <span>Tambah Jadwal Asesmen</span>
         </button>
@@ -29,7 +29,7 @@
                 <span class="text-[10px] font-bold uppercase tracking-wider text-primary px-2.5 py-1 bg-primary/10 rounded-full">Aktif Semester</span>
             </div>
             <div>
-                <h3 class="font-body-default text-xs text-on-surface-variant">Total Event Asesmen</h3>
+                <h2 class="font-body-default text-xs text-on-surface-variant">Total Event Asesmen</h2>
                 <p class="font-headline-lg text-2xl font-bold text-text-main mt-1 tabular-nums">{{ $eventList->total() }} Ujian</p>
             </div>
         </div>
@@ -42,7 +42,7 @@
                 <span class="text-[10px] font-bold uppercase tracking-wider text-status-hadir px-2.5 py-1 bg-status-hadir/15 rounded-full">Halaman Ini</span>
             </div>
             <div>
-                <h3 class="font-body-default text-xs text-on-surface-variant">Pengawas Terploting</h3>
+                <h2 class="font-body-default text-xs text-on-surface-variant">Pengawas Terploting</h2>
                 <p class="font-headline-lg text-2xl font-bold text-text-main mt-1 tabular-nums">{{ $eventList->whereNotNull('pengawas_nama')->count() }} <span class="text-xs font-normal text-on-surface-variant">/ Sesi</span></p>
             </div>
         </div>
@@ -55,7 +55,7 @@
                 <span class="text-[10px] font-bold uppercase tracking-wider text-status-izin px-2.5 py-1 bg-status-izin/15 rounded-full">Siap Pakai</span>
             </div>
             <div>
-                <h3 class="font-body-default text-xs text-on-surface-variant">Ruang &amp; Lab Digunakan</h3>
+                <h2 class="font-body-default text-xs text-on-surface-variant">Ruang &amp; Lab Digunakan</h2>
                 <p class="font-headline-lg text-2xl font-bold text-text-main mt-1 tabular-nums">{{ $eventList->pluck('ruangan')->filter()->unique()->count() }} Ruang</p>
             </div>
         </div>
@@ -84,7 +84,13 @@
     </div>
 
     <!-- Data Table Container -->
-    <div class="bg-surface-container-lowest rounded-2xl border border-border-default shadow-card flex flex-col overflow-hidden">
+    <div class="bg-surface-container-lowest rounded-2xl border border-border-default shadow-card flex flex-col overflow-hidden relative">
+        <div wire:loading wire:target="search, filterJenis, previousPage, nextPage, gotoPage" role="status" aria-live="polite" class="absolute inset-0 z-20 bg-surface-container-lowest/85 flex items-center justify-center">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-lg bg-surface border border-border-default shadow-sm text-xs font-semibold text-text-main">
+                <svg class="w-4 h-4 animate-spin text-primary" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                <span>Memuat jadwal asesmen...</span>
+            </div>
+        </div>
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
                 <thead>
@@ -99,14 +105,11 @@
                 </thead>
                 <tbody class="divide-y divide-border-default font-body-default text-text-main">
                     @forelse ($eventList as $e)
-                        <tr class="hover:bg-surface-container-low transition-colors">
+                        <tr wire:key="event-{{ $e->id }}" class="hover:bg-surface-container-low transition-colors">
                             <td class="py-3.5 px-5">
-                                <div class="flex items-center gap-2.5">
-                                    <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
-                                    <div>
-                                        <p class="font-bold text-text-main text-sm">{{ $e->nama }}</p>
-                                        <span class="text-[11px] font-semibold text-primary uppercase">{{ $e->jenis }}</span>
-                                    </div>
+                                <div>
+                                    <p class="font-bold text-text-main text-sm">{{ $e->nama }}</p>
+                                    <span class="text-[11px] font-semibold text-primary uppercase">{{ $e->jenis }}</span>
                                 </div>
                             </td>
                             <td class="py-3.5 px-5 tabular-nums">
@@ -127,7 +130,7 @@
                                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase {{ ($e->status ?? 'Terjadwal') === 'Terjadwal' ? 'bg-status-hadir/15 text-status-hadir' : 'bg-status-izin/15 text-status-izin' }}">
                                         {{ $e->status ?? 'Terjadwal' }}
                                     </span>
-                                    <span class="text-[11px] font-semibold text-on-surface-variant">{{ $e->peserta ? $e->peserta . ' Siswa' : '–' }}</span>
+                                    <span class="text-[11px] font-semibold text-on-surface-variant">{{ $e->peserta ? $e->peserta . ' Siswa' : '-' }}</span>
                                 </div>
                             </td>
                             <td class="py-3.5 px-5 text-right">
@@ -164,12 +167,20 @@
 
     <!-- Add / Edit Modal Dialog -->
     @if($isAddOpen)
-        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 animate-fade-in" role="dialog" aria-modal="true" aria-labelledby="event-modal-title">
+        <div
+            x-data
+            @keydown.escape.window="$wire.set('isAddOpen', false)"
+            @click.self="$wire.set('isAddOpen', false)"
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 animate-fade-in"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="event-modal-title"
+        >
             <div class="bg-surface-container-lowest rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-border-default flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
                 <div class="flex justify-between items-center border-b border-border-default pb-3">
-                    <h3 id="event-modal-title" class="font-headline-md text-lg font-bold text-text-main">
+                    <h2 id="event-modal-title" class="font-headline-md text-lg font-bold text-text-main">
                         {{ $eventId ? 'Edit Jadwal Event Ujian' : 'Tambah Jadwal Event Ujian' }}
-                    </h3>
+                    </h2>
                     <button type="button" wire:click="$set('isAddOpen', false)" aria-label="Tutup modal" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container rounded-full">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
                     </button>
@@ -247,7 +258,8 @@
                             Batal
                         </button>
                         <button type="submit" wire:loading.attr="disabled" wire:target="saveEvent" class="min-h-[44px] px-5 py-2 bg-primary text-on-primary rounded-xl font-label-md font-bold hover:bg-primary-container disabled:opacity-60">
-                            {{ $eventId ? 'Perbarui Event' : 'Simpan Jadwal Ujian' }}
+                            <span wire:loading.remove wire:target="saveEvent">{{ $eventId ? 'Perbarui Event' : 'Simpan Jadwal Ujian' }}</span>
+                            <span wire:loading wire:target="saveEvent">Menyimpan...</span>
                         </button>
                     </div>
                 </form>

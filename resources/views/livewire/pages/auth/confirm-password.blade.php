@@ -33,8 +33,9 @@ new #[Layout('layouts.guest')] class extends Component
     }
 }; ?>
 
-<div>
-    <div class="mb-4 text-sm text-gray-600">
+<div class="bg-surface-container-lowest rounded-2xl shadow-card p-6 sm:p-8 w-full border border-border-default">
+    <h1 class="text-xl font-extrabold text-text-primary font-display mb-2">Konfirmasi Kata Sandi</h1>
+    <div class="mb-5 text-sm text-text-secondary leading-relaxed">
         {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
     </div>
 

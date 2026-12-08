@@ -15,9 +15,10 @@
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
                 <span>Reset</span>
             </button>
-            <button wire:click="save" wire:loading.attr="disabled" type="button" class="inline-flex items-center gap-1.5 px-4 min-h-[44px] py-2 bg-brand text-white font-semibold text-xs rounded-xl shadow-xs hover:bg-brand-hover transition-all active:scale-[0.98] disabled:opacity-60">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-                <span>Simpan Presensi</span>
+            <button wire:click="save" wire:loading.attr="disabled" wire:target="save" type="button" class="inline-flex items-center gap-1.5 px-4 min-h-[44px] py-2 bg-brand text-white font-semibold text-xs rounded-xl shadow-xs hover:bg-brand-hover transition-colors disabled:opacity-60">
+                <svg wire:loading.remove wire:target="save" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                <span wire:loading.remove wire:target="save">Simpan Presensi</span>
+                <span wire:loading wire:target="save">Menyimpan...</span>
             </button>
         </div>
     </div>
@@ -42,10 +43,10 @@
         <div class="lg:col-span-7 bg-surface-container-lowest rounded-2xl p-5 border border-border-default shadow-card flex flex-col sm:flex-row gap-4 items-end">
             <div class="flex-1 w-full">
                 <label for="absensi-jadwal" class="block text-xs font-bold text-text-main mb-1.5">Pilih Jadwal Mengajar</label>
-                <select id="absensi-jadwal" wire:model.live="selectedJadwalId" class="w-full min-h-[44px] text-xs font-semibold py-2.5 px-3 rounded-xl border border-border-default bg-surface-page focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all outline-none">
+                <select id="absensi-jadwal" wire:model.live="selectedJadwalId" class="w-full min-h-[44px] text-xs font-semibold py-2.5 px-3 rounded-xl border border-border-default bg-surface-page text-text-main focus:ring-2 focus:ring-brand/20 focus:border-brand transition-colors">
                     @forelse($jadwals as $j)
                         <option value="{{ $j->id }}">
-                            {{ $j->hari }} (Jam ke-{{ $j->jam_ke }}) — {{ $j->kelas->nama_kelas ?? 'Kelas' }} &bull; {{ $j->mapel->nama_mapel ?? 'Mapel' }}
+                            {{ $j->hari }} (Jam ke-{{ $j->jam_ke }}) | {{ $j->kelas->nama_kelas ?? 'Kelas' }} &bull; {{ $j->mapel->nama_mapel ?? 'Mapel' }}
                         </option>
                     @empty
                         <option value="">Belum ada jadwal mengajar terdaftar</option>
@@ -102,12 +103,9 @@
 
     <!-- Student Attendance List -->
     <div class="bg-surface-container-lowest rounded-2xl border border-border-default shadow-card overflow-hidden">
-        <div class="p-4 border-b border-border-default bg-surface flex items-center justify-between">
+        <div class="p-4 border-b border-border-default bg-surface flex items-center justify-between gap-2">
             <span class="text-xs font-bold text-text-main uppercase tracking-wider tabular-nums">Daftar Kehadiran Siswa ({{ count($siswas) }} Siswa)</span>
-            <span class="text-xs text-on-surface-variant flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-brand"></span>
-                <span>Periksa &amp; Tekan Simpan</span>
-            </span>
+            <span class="text-xs text-on-surface-variant font-medium">Periksa lalu tekan Simpan</span>
         </div>
 
         <div class="divide-y divide-border-default">
@@ -138,8 +136,9 @@
                         <button
                             type="button"
                             wire:click="setPresence({{ $siswa->id }}, 'hadir')"
+                            aria-pressed="{{ $currentStatus === 'hadir' ? 'true' : 'false' }}"
                             aria-label="Tandai Hadir untuk {{ $siswa->nama }}"
-                            class="min-w-[44px] min-h-[44px] px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-150 active:scale-[0.97] flex items-center justify-center {{ $currentStatus === 'hadir' ? 'bg-status-hadir text-white shadow-xs' : 'bg-surface-page text-on-surface-variant border border-border-default hover:border-status-hadir hover:text-status-hadir' }}"
+                            class="min-w-[44px] min-h-[44px] px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold transition-colors flex items-center justify-center {{ $currentStatus === 'hadir' ? 'bg-status-hadir text-white shadow-xs' : 'bg-surface-page text-on-surface-variant border border-border-default hover:border-status-hadir hover:text-status-hadir' }}"
                         >
                             <span class="sm:hidden">H</span>
                             <span class="hidden sm:inline">Hadir</span>
@@ -148,8 +147,9 @@
                         <button
                             type="button"
                             wire:click="setPresence({{ $siswa->id }}, 'izin')"
+                            aria-pressed="{{ $currentStatus === 'izin' ? 'true' : 'false' }}"
                             aria-label="Tandai Izin untuk {{ $siswa->nama }}"
-                            class="min-w-[44px] min-h-[44px] px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-150 active:scale-[0.97] flex items-center justify-center {{ $currentStatus === 'izin' ? 'bg-status-izin text-white shadow-xs' : 'bg-surface-page text-on-surface-variant border border-border-default hover:border-status-izin hover:text-status-izin' }}"
+                            class="min-w-[44px] min-h-[44px] px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold transition-colors flex items-center justify-center {{ $currentStatus === 'izin' ? 'bg-status-izin text-white shadow-xs' : 'bg-surface-page text-on-surface-variant border border-border-default hover:border-status-izin hover:text-status-izin' }}"
                         >
                             <span class="sm:hidden">I</span>
                             <span class="hidden sm:inline">Izin</span>
@@ -158,8 +158,9 @@
                         <button
                             type="button"
                             wire:click="setPresence({{ $siswa->id }}, 'sakit')"
+                            aria-pressed="{{ $currentStatus === 'sakit' ? 'true' : 'false' }}"
                             aria-label="Tandai Sakit untuk {{ $siswa->nama }}"
-                            class="min-w-[44px] min-h-[44px] px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-150 active:scale-[0.97] flex items-center justify-center {{ $currentStatus === 'sakit' ? 'bg-status-sakit text-white shadow-xs' : 'bg-surface-page text-on-surface-variant border border-border-default hover:border-status-sakit hover:text-status-sakit' }}"
+                            class="min-w-[44px] min-h-[44px] px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold transition-colors flex items-center justify-center {{ $currentStatus === 'sakit' ? 'bg-status-sakit text-white shadow-xs' : 'bg-surface-page text-on-surface-variant border border-border-default hover:border-status-sakit hover:text-status-sakit' }}"
                         >
                             <span class="sm:hidden">S</span>
                             <span class="hidden sm:inline">Sakit</span>
@@ -168,8 +169,9 @@
                         <button
                             type="button"
                             wire:click="setPresence({{ $siswa->id }}, 'alfa')"
+                            aria-pressed="{{ $currentStatus === 'alfa' ? 'true' : 'false' }}"
                             aria-label="Tandai Alfa untuk {{ $siswa->nama }}"
-                            class="min-w-[44px] min-h-[44px] px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-150 active:scale-[0.97] flex items-center justify-center {{ $currentStatus === 'alfa' ? 'bg-status-alfa text-white shadow-xs' : 'bg-surface-page text-on-surface-variant border border-border-default hover:border-status-alfa hover:text-status-alfa' }}"
+                            class="min-w-[44px] min-h-[44px] px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold transition-colors flex items-center justify-center {{ $currentStatus === 'alfa' ? 'bg-status-alfa text-white shadow-xs' : 'bg-surface-page text-on-surface-variant border border-border-default hover:border-status-alfa hover:text-status-alfa' }}"
                         >
                             <span class="sm:hidden">A</span>
                             <span class="hidden sm:inline">Alfa</span>
@@ -198,28 +200,36 @@
     @if(count($siswas) > 0)
         <div class="sticky bottom-16 md:bottom-4 z-20 bg-surface-container-lowest p-4 rounded-2xl border border-border-default shadow-lg flex flex-col sm:flex-row items-center justify-between gap-3">
             <span class="text-xs text-on-surface-variant font-medium tabular-nums">
-                Terisi <strong class="text-text-main">{{ $markedCount }}</strong> dari <strong class="text-text-main">{{ $totalSiswa }}</strong> siswa — periksa lalu tekan Simpan.
+                Terisi <strong class="text-text-main">{{ $markedCount }}</strong> dari <strong class="text-text-main">{{ $totalSiswa }}</strong> siswa. Periksa kembali lalu tekan Simpan.
             </span>
-            <button wire:click="save" wire:loading.attr="disabled" type="button" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-brand text-white font-bold text-xs rounded-xl shadow-xs hover:bg-brand-hover transition-all duration-150 active:scale-[0.98] disabled:opacity-60">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-                <span>Simpan Presensi Kelas</span>
+            <button wire:click="save" wire:loading.attr="disabled" wire:target="save" type="button" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-brand text-white font-bold text-xs rounded-xl shadow-xs hover:bg-brand-hover transition-colors disabled:opacity-60">
+                <svg wire:loading.remove wire:target="save" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                <span wire:loading.remove wire:target="save">Simpan Presensi Kelas</span>
+                <span wire:loading wire:target="save">Menyimpan presensi...</span>
             </button>
         </div>
     @endif
 
     <!-- Note Modal -->
     @if($isNoteModalOpen)
-        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" role="dialog" aria-modal="true" aria-labelledby="note-modal-title">
+        <div
+            @keydown.escape.window="$wire.set('isNoteModalOpen', false)"
+            @click.self="$wire.set('isNoteModalOpen', false)"
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="note-modal-title"
+        >
             <div class="bg-surface-container-lowest rounded-2xl p-6 border border-border-default shadow-xl max-w-md w-full space-y-4">
                 <div class="flex items-center justify-between pb-3 border-b border-border-default">
-                    <h3 id="note-modal-title" class="font-bold text-sm text-text-main">Catatan Presensi: {{ $activeSiswaName }}</h3>
+                    <h2 id="note-modal-title" class="font-bold text-sm text-text-main">Catatan Presensi: {{ $activeSiswaName }}</h2>
                     <button wire:click="$set('isNoteModalOpen', false)" type="button" aria-label="Tutup modal catatan" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-on-surface-variant hover:text-text-main rounded-lg">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
                     </button>
                 </div>
                 <div>
                     <label for="absensi-note-text" class="block text-xs font-semibold text-on-surface-variant mb-1.5">Keterangan / Alasan Ketidakhadiran</label>
-                    <textarea id="absensi-note-text" wire:model="noteText" rows="3" class="w-full text-xs p-3 rounded-xl border border-border-default bg-surface-page focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none" placeholder="Contoh: Sakit demam surat dokter terlampir..."></textarea>
+                    <textarea id="absensi-note-text" wire:model="noteText" rows="3" class="w-full text-xs p-3 rounded-xl border border-border-default bg-surface-page text-text-main focus:ring-2 focus:ring-brand/20 focus:border-brand" placeholder="Contoh: Sakit demam surat dokter terlampir..."></textarea>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button wire:click="$set('isNoteModalOpen', false)" type="button" class="min-h-[44px] px-4 py-2 text-xs font-semibold rounded-xl border border-border-default text-on-surface-variant hover:bg-surface-container transition-colors">Batal</button>

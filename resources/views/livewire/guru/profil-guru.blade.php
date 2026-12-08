@@ -14,10 +14,10 @@
         </div>
     @endif
 
-    <!-- Bento Grid Layout -->
+    <!-- Identity & Teaching Load Layout -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <!-- Identity Card (8 Cols) -->
-        <div class="lg:col-span-8 bg-surface-container-lowest rounded-2xl shadow-card p-6 md:p-8 border border-border-default relative overflow-hidden group">
+        <div class="lg:col-span-8 bg-surface-container-lowest rounded-2xl shadow-card p-6 md:p-8 border border-border-default relative overflow-hidden">
             <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 relative z-10">
                 <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-3xl shrink-0 shadow-md">
                     {{ substr($nama, 0, 1) }}
@@ -25,7 +25,7 @@
                 <div class="flex-1 w-full space-y-2">
                     <div class="flex flex-wrap justify-between items-start gap-2">
                         <div>
-                            <h2 class="font-headline-lg text-2xl font-bold text-text-main">{{ $nama }}</h2>
+                            <h1 class="font-headline-lg text-2xl font-bold text-text-main">{{ $nama }}</h1>
                             <p class="text-xs text-on-surface-variant flex items-center gap-1.5 mt-0.5 font-mono">
                                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Zm6-10.125a1.875 1.875 0 1 1-3.75 0 1.875 1.875 0 0 1 3.75 0Zm1.294 6.336a6.721 6.721 0 0 1-3.17.789 6.721 6.721 0 0 1-3.168-.789 3.376 3.376 0 0 1 6.338 0Z" /></svg>
                                 <span>NIP/NUPTK: {{ $nip }}</span>
@@ -100,16 +100,16 @@
 
         <!-- Subjects Taught List (12 Cols) -->
         <div class="lg:col-span-12 bg-surface-container-lowest rounded-2xl shadow-card p-6 md:p-8 border border-border-default space-y-4">
-            <h3 class="font-headline-md text-base font-bold text-text-main flex items-center gap-2">
+            <h2 class="font-headline-md text-base font-bold text-text-main flex items-center gap-2">
                 <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
                 <span>Mata Pelajaran &amp; Jadwal Mengajar Aktif</span>
-            </h3>
+            </h2>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 @forelse($jadwals as $j)
-                    <div class="p-4 rounded-xl bg-surface border border-border-default flex justify-between items-center transition-shadow hover:shadow-md">
+                    <div wire:key="profil-jadwal-{{ $j->id }}" class="p-4 rounded-xl bg-surface-page border border-border-default flex justify-between items-center">
                         <div>
-                            <h4 class="font-label-md text-sm font-bold text-text-main">{{ $j->mapel->nama_mapel ?? 'Mapel' }}</h4>
+                            <h3 class="font-label-md text-sm font-bold text-text-main">{{ $j->mapel->nama_mapel ?? 'Mapel' }}</h3>
                             <p class="text-xs text-on-surface-variant mt-0.5">Kelas {{ $j->kelas->tingkat ?? '' }} {{ $j->kelas->nama_kelas ?? '' }} &bull; Hari {{ $j->hari }}</p>
                         </div>
                         <span class="bg-surface-container-high px-2.5 py-1 rounded-md text-xs font-bold text-on-surface-variant tabular-nums">Jam {{ $j->jam_ke }}</span>
@@ -124,16 +124,15 @@
 
         @if($todayScheds->isNotEmpty())
             <div class="lg:col-span-12 bg-surface-container-lowest rounded-2xl shadow-card p-6 md:p-8 border border-border-default space-y-4">
-                <h3 class="font-headline-md text-base font-bold text-text-main flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-brand"></span>
-                    <span>Timeline Mengajar Hari Ini ({{ $todayHari }})</span>
-                </h3>
+                <h2 class="font-headline-md text-base font-bold text-text-main">
+                    Timeline Mengajar Hari Ini ({{ $todayHari }})
+                </h2>
                 <div class="space-y-3">
                     @foreach($todayScheds as $ts)
                         @php $sess = $ts->sessionStatus(); @endphp
-                        <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-surface border border-border-default">
+                        <div wire:key="today-sched-{{ $ts->id }}" class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-surface-page border border-border-default">
                             <div class="flex items-center gap-3">
-                                <span class="font-mono text-xs font-bold text-brand tabular-nums">{{ substr((string) $ts->waktu_mulai, 0, 5) }}–{{ substr((string) $ts->waktu_selesai, 0, 5) }}</span>
+                                <span class="font-mono text-xs font-bold text-brand tabular-nums">{{ substr((string) $ts->waktu_mulai, 0, 5) }}-{{ substr((string) $ts->waktu_selesai, 0, 5) }}</span>
                                 <div>
                                     <p class="text-sm font-bold text-text-main">{{ $ts->mapel->nama_mapel ?? '-' }}</p>
                                     <p class="text-xs text-on-surface-variant">Kelas {{ $ts->kelas->nama_kelas ?? '-' }} &bull; Jam ke-{{ $ts->jam_ke }}</p>
@@ -141,7 +140,7 @@
                             </div>
                             <div class="flex items-center gap-2">
                                 <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase {{ $sess['key'] === 'berlangsung' ? 'bg-status-hadir/15 text-status-hadir' : 'bg-surface-container text-on-surface-variant' }}">{{ $sess['label'] }}</span>
-                                <a href="{{ route('guru.absensi', ['jadwal' => $ts->id]) }}" wire:navigate class="min-h-[36px] px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-bold hover:bg-brand-hover transition-colors">Presensi</a>
+                                <a href="{{ route('guru.absensi', ['jadwal' => $ts->id]) }}" wire:navigate class="min-h-[44px] inline-flex items-center px-3.5 py-2 rounded-lg bg-brand text-white text-xs font-bold hover:bg-brand-hover transition-colors">Presensi</a>
                             </div>
                         </div>
                     @endforeach
@@ -152,35 +151,43 @@
 
     <!-- Edit Profile Modal -->
     @if($isEditOpen)
-        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fade-in" role="dialog" aria-modal="true">
+        <div
+            @keydown.escape.window="$wire.set('isEditOpen', false)"
+            @click.self="$wire.set('isEditOpen', false)"
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fade-in"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="profil-modal-title"
+        >
             <div class="bg-surface-container-lowest rounded-2xl max-w-md w-full p-6 shadow-2xl border border-border-default flex flex-col gap-4">
                 <div class="flex justify-between items-center border-b border-border-default pb-3">
-                    <h3 class="font-headline-md text-lg font-bold text-text-main">Edit Profil Guru</h3>
-                    <button wire:click="$set('isEditOpen', false)" class="text-on-surface-variant hover:bg-surface-container p-1 rounded-full">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
+                    <h2 id="profil-modal-title" class="font-headline-md text-lg font-bold text-text-main">Edit Profil Guru</h2>
+                    <button type="button" wire:click="$set('isEditOpen', false)" aria-label="Tutup modal edit profil" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container rounded-lg">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
                     </button>
                 </div>
 
                 <form wire:submit.prevent="updateProfile" class="space-y-4 text-sm">
                     <div>
-                        <label class="block text-xs font-semibold text-on-surface-variant mb-1">Nama Lengkap &amp; Gelar</label>
-                        <input wire:model="nama" type="text" required class="w-full px-3 py-2 rounded-lg border border-border-default bg-surface text-sm">
+                        <label for="profil-guru-nama" class="block text-xs font-semibold text-on-surface-variant mb-1">Nama Lengkap &amp; Gelar</label>
+                        <input id="profil-guru-nama" wire:model="nama" type="text" required class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-border-default bg-surface-page text-text-main text-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-on-surface-variant mb-1">NIP / NUPTK</label>
-                        <input wire:model="nip" type="text" required class="w-full px-3 py-2 rounded-lg border border-border-default bg-surface text-sm font-mono">
+                        <label for="profil-guru-nip" class="block text-xs font-semibold text-on-surface-variant mb-1">NIP / NUPTK</label>
+                        <input id="profil-guru-nip" wire:model="nip" type="text" required class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-border-default bg-surface-page text-text-main text-sm font-mono">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-on-surface-variant mb-1">Telepon / HP</label>
-                        <input wire:model="phone" type="text" required class="w-full px-3 py-2 rounded-lg border border-border-default bg-surface text-sm">
+                        <label for="profil-guru-phone" class="block text-xs font-semibold text-on-surface-variant mb-1">Telepon / HP</label>
+                        <input id="profil-guru-phone" wire:model="phone" type="text" required class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-border-default bg-surface-page text-text-main text-sm">
                     </div>
 
                     <div class="flex justify-end gap-2 pt-3 border-t border-border-default">
-                        <button type="button" wire:click="$set('isEditOpen', false)" class="min-h-[44px] px-4 py-2 bg-surface text-on-surface-variant rounded-lg font-label-md hover:bg-surface-container">
+                        <button type="button" wire:click="$set('isEditOpen', false)" class="min-h-[44px] px-4 py-2 bg-surface-page text-on-surface-variant border border-border-default rounded-lg font-label-md hover:bg-surface-container">
                             Batal
                         </button>
-                        <button type="submit" wire:loading.attr="disabled" class="min-h-[44px] px-5 py-2 bg-primary text-on-primary rounded-lg font-label-md hover:bg-primary-container disabled:opacity-60">
-                            Simpan Perubahan
+                        <button type="submit" wire:loading.attr="disabled" wire:target="updateProfile" class="min-h-[44px] px-5 py-2 bg-primary text-on-primary rounded-lg font-label-md hover:bg-primary-container disabled:opacity-60">
+                            <span wire:loading.remove wire:target="updateProfile">Simpan Perubahan</span>
+                            <span wire:loading wire:target="updateProfile">Menyimpan...</span>
                         </button>
                     </div>
                 </form>

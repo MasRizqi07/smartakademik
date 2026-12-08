@@ -2,7 +2,7 @@
     <!-- Header Title -->
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-            <h2 class="text-2xl md:text-3xl font-bold text-brand font-display">Input Nilai Formatif Siswa</h2>
+            <h1 class="text-2xl md:text-3xl font-bold text-brand font-display">Input Nilai Formatif Siswa</h1>
             <p class="text-sm text-on-surface-variant mt-1">Pencatatan nilai tugas dan ulangan harian formatif dengan indikator ambang batas KKM.</p>
         </div>
     </div>
@@ -87,7 +87,7 @@
         </div>
 
         <form wire:submit="save" class="animate-fade-in relative flex flex-col gap-6">
-            <div wire:loading wire:target="save" class="absolute inset-0 z-30 bg-surface-page/80 rounded-2xl flex items-center justify-center">
+            <div wire:loading wire:target="save" role="status" aria-live="polite" class="absolute inset-0 z-30 bg-surface-page/80 rounded-2xl flex items-center justify-center">
                 <div class="flex items-center gap-3 p-4 bg-surface-container-lowest rounded-xl shadow-card border border-border-default">
                     <svg class="w-6 h-6 text-brand animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
                     <span class="text-sm font-semibold text-text-main">Menyimpan data nilai...</span>
@@ -96,10 +96,10 @@
 
             <div class="bg-surface-container-lowest rounded-2xl border border-border-default shadow-card p-5 sm:p-6 flex flex-col gap-4">
                 <div class="flex items-center justify-between pb-4 border-b border-border-default">
-                    <h3 class="text-base font-bold text-text-main flex items-center gap-2 font-display">
+                    <h2 class="text-base font-bold text-text-main flex items-center gap-2 font-display">
                         <svg class="w-5 h-5 text-brand" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" /></svg>
-                        <span class="tabular-nums">Daftar Nilai Siswa (Skala 0 – 100 &bull; KKM {{ $kkm }})</span>
-                    </h3>
+                        <span class="tabular-nums">Daftar Nilai Siswa (Skala 0 sampai 100 &bull; KKM {{ $kkm }})</span>
+                    </h2>
                     <span class="text-xs font-bold text-brand-dark bg-brand-surface px-3 py-1 rounded-full tabular-nums">
                         {{ count($siswas) }} Siswa
                     </span>
@@ -159,9 +159,10 @@
                 <span class="text-xs text-on-surface-variant tabular-nums">
                     Total Siswa Rombel: <strong class="text-text-main text-sm">{{ count($siswas) }}</strong> &bull; Terisi: <strong class="text-text-main">{{ $filledCount }}</strong>
                 </span>
-                <button type="submit" wire:loading.attr="disabled" class="w-full sm:w-auto min-h-[44px] px-8 bg-brand hover:bg-brand-hover text-white font-bold text-sm rounded-xl shadow-xs transition-all duration-150 flex items-center justify-center gap-2 shrink-0 active:scale-[0.98] disabled:opacity-60">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
-                    <span>Simpan Nilai Formatif</span>
+                <button type="submit" wire:loading.attr="disabled" wire:target="save" class="w-full sm:w-auto min-h-[44px] px-8 bg-brand hover:bg-brand-hover text-white font-bold text-sm rounded-xl shadow-xs transition-colors flex items-center justify-center gap-2 shrink-0 disabled:opacity-60">
+                    <svg wire:loading.remove wire:target="save" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                    <span wire:loading.remove wire:target="save">Simpan Nilai Formatif</span>
+                    <span wire:loading wire:target="save">Menyimpan nilai...</span>
                 </button>
             </div>
         </form>

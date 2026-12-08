@@ -36,8 +36,9 @@ new #[Layout('layouts.guest')] class extends Component
     }
 }; ?>
 
-<div>
-    <div class="mb-4 text-sm text-gray-600">
+<div class="bg-surface-container-lowest rounded-2xl shadow-card p-6 sm:p-8 w-full border border-border-default">
+    <h1 class="text-xl font-extrabold text-text-primary font-display mb-2">Atur Ulang Kata Sandi</h1>
+    <div class="mb-5 text-sm text-text-secondary leading-relaxed">
         {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
     </div>
 

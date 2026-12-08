@@ -35,8 +35,9 @@ new #[Layout('layouts.guest')] class extends Component
     }
 }; ?>
 
-<div>
-    <div class="mb-4 text-sm text-gray-600">
+<div class="bg-surface-container-lowest rounded-2xl shadow-card p-6 sm:p-8 w-full border border-border-default">
+    <h1 class="text-xl font-extrabold text-text-primary font-display mb-2">Verifikasi Alamat Email</h1>
+    <div class="mb-5 text-sm text-text-secondary leading-relaxed">
         {{ __('Thanks for signing up! Before getting started, could you verify your email address by clicking on the link we just emailed to you? If you didn\'t receive the email, we will gladly send you another.') }}
     </div>
 
@@ -51,7 +52,7 @@ new #[Layout('layouts.guest')] class extends Component
             {{ __('Resend Verification Email') }}
         </x-primary-button>
 
-        <button wire:click="logout" type="submit" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand">
+        <button wire:click="logout" type="button" class="min-h-[44px] px-2 underline text-sm text-text-secondary hover:text-text-primary rounded-md focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand">
             {{ __('Log Out') }}
         </button>
     </div>

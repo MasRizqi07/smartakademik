@@ -2,7 +2,7 @@
     <!-- Header Title & Actions -->
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-            <h2 class="font-headline-lg text-2xl md:text-3xl font-bold text-primary">Manajemen Jadwal Pelajaran</h2>
+            <h1 class="font-headline-lg text-2xl md:text-3xl font-bold text-primary">Manajemen Jadwal Pelajaran</h1>
             <p class="font-body-default text-body-default text-on-surface-variant mt-1">Susun dan pantau jadwal kegiatan belajar mengajar lintas kelas dan guru di MAN 4 Jombang.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
@@ -86,7 +86,7 @@
                     <div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
                     </div>
-                    <h3 class="font-headline-md text-lg font-bold text-text-main">{{ $jadwalId ? 'Edit Jadwal Pelajaran' : 'Tambah Jadwal Baru' }}</h3>
+                    <h2 class="font-headline-md text-lg font-bold text-text-main">{{ $jadwalId ? 'Edit Jadwal Pelajaran' : 'Tambah Jadwal Baru' }}</h2>
                 </div>
                 <button type="button" wire:click="resetForm" aria-label="Tutup" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-2 text-on-surface-variant hover:bg-surface-container rounded-full">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
@@ -168,8 +168,11 @@
 
     <!-- Data Table / Weekly Grid Container -->
     <div class="bg-surface-container-lowest rounded-2xl border border-border-default shadow-card flex flex-col overflow-hidden relative">
-        <div wire:loading wire:target="search, selectedHari, selectedKelas, viewMode, previousPage, nextPage, gotoPage" class="absolute inset-0 z-20 bg-surface-container-lowest/80 flex items-center justify-center">
-            <svg class="w-8 h-8 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+        <div wire:loading wire:target="search, selectedHari, selectedKelas, viewMode, previousPage, nextPage, gotoPage" role="status" aria-live="polite" class="absolute inset-0 z-20 bg-surface-container-lowest/85 flex items-center justify-center">
+            <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-surface-container-lowest border border-border-default shadow-card text-xs font-semibold text-text-main">
+                <svg class="w-5 h-5 animate-spin text-brand" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                <span>Memuat jadwal pelajaran...</span>
+            </div>
         </div>
 
         @if($viewMode === 'grid')
@@ -240,7 +243,7 @@
                     </thead>
                     <tbody class="divide-y divide-border-default/60 font-body-default text-text-main">
                         @forelse ($jadwals as $j)
-                            <tr class="hover:bg-surface-container-low/70 transition-colors">
+                            <tr wire:key="jadwal-{{ $j->id }}" class="hover:bg-surface-container-low/70 transition-colors">
                                 <td class="py-3.5 px-5">
                                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-primary/10 text-primary uppercase">
                                         {{ $j->hari }} &bull; Jam {{ $j->jam_ke }}

@@ -1,6 +1,6 @@
 <div class="space-y-8">
     <div class="mb-4">
-        <h2 class="font-headline-lg text-2xl md:text-3xl font-bold text-text-main font-display">Pusat Bantuan &amp; Kontak IT Support</h2>
+        <h1 class="font-headline-lg text-2xl md:text-3xl font-bold text-text-main font-display">Pusat Bantuan &amp; Kontak IT Support</h1>
         <p class="font-body-default text-sm sm:text-base text-on-surface-variant mt-1">Kirim tiket kendala operasional portal atau cek status tiket Anda langsung dari sistem.</p>
     </div>
 
@@ -20,15 +20,15 @@
         </div>
     @enderror
 
-    <!-- Bento Grid Layout for Contact Info -->
+    <!-- Contact Form & Ticket Tracker Layout -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <!-- Main Contact Form (7 Cols) -->
         <div class="lg:col-span-7 bg-surface-container-lowest rounded-2xl shadow-card border border-border-default overflow-hidden">
             <div class="p-6 border-b border-border-default bg-surface flex items-center justify-between">
-                <h3 class="font-headline-md text-lg font-bold text-text-main flex items-center gap-2 font-display">
+                <h2 class="font-headline-md text-lg font-bold text-text-main flex items-center gap-2 font-display">
                     <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" /></svg>
                     <span>Formulir Tiket Bantuan IT</span>
-                </h3>
+                </h2>
                 <span class="text-xs bg-brand-surface text-brand-dark px-2.5 py-0.5 rounded-full font-bold">Tercatat di DB</span>
             </div>
 
@@ -66,9 +66,9 @@
 
                 <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <p class="text-xs text-on-surface-variant">Permintaan Anda akan dicatat untuk ditindaklanjuti oleh Admin TU.</p>
-                    <button wire:loading.attr="disabled" wire:target="submitTicket" class="px-8 h-touch-target bg-brand hover:bg-brand-hover text-white rounded-xl text-sm font-bold shadow-xs transition-all duration-150 active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-60" type="submit">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" /></svg>
-                        <span>Kirim Tiket</span>
+                    <button wire:loading.attr="disabled" wire:target="submitTicket" class="px-8 h-touch-target bg-brand hover:bg-brand-hover text-white rounded-xl text-sm font-bold shadow-xs transition-colors flex items-center justify-center gap-2 disabled:opacity-60" type="submit">
+                        <span wire:loading.remove wire:target="submitTicket">Kirim Tiket</span>
+                        <span wire:loading wire:target="submitTicket">Mengirim tiket...</span>
                     </button>
                 </div>
             </form>
@@ -112,8 +112,9 @@
                 <div class="flex gap-2">
                     <label for="ticket-search" class="sr-only">Masukkan kode tiket</label>
                     <input id="ticket-search" wire:model="ticketSearch" wire:keydown.enter="checkTicket" class="flex-1 min-h-[44px] px-3 py-2 bg-surface-page rounded-xl border border-border-default text-xs font-mono uppercase focus:ring-2 focus:ring-brand/20 focus:border-brand outline-none" placeholder="Kode tiket (mis: TK-XXXXXX)">
-                    <button wire:click="checkTicket" type="button" class="min-h-[44px] px-4 py-2 bg-brand text-white rounded-xl text-xs font-bold hover:bg-brand-hover transition-colors">
-                        Cek
+                    <button wire:click="checkTicket" wire:loading.attr="disabled" wire:target="checkTicket" type="button" class="min-h-[44px] px-4 py-2 bg-brand text-white rounded-xl text-xs font-bold hover:bg-brand-hover transition-colors disabled:opacity-60">
+                        <span wire:loading.remove wire:target="checkTicket">Cek</span>
+                        <span wire:loading wire:target="checkTicket">Mencari...</span>
                     </button>
                 </div>
 
@@ -135,19 +136,13 @@
 
             <!-- Quick Guidance Shortcuts -->
             <div class="bg-surface-container-lowest rounded-2xl shadow-card border border-border-default p-6 space-y-3">
-                <h3 class="font-headline-md text-base font-bold text-text-main font-display">Langkah Cepat Kendala Umum</h3>
-                <ul class="space-y-2 text-xs text-on-surface-variant">
-                    <li class="flex items-start gap-2">
-                        <span class="w-1.5 h-1.5 rounded-full bg-brand mt-1.5 shrink-0"></span>
-                        <span><strong>Lupa kata sandi:</strong> Hubungi Admin TU di ruang tata usaha dengan membawa NIP atau NISN aktif.</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                        <span class="w-1.5 h-1.5 rounded-full bg-brand mt-1.5 shrink-0"></span>
-                        <span><strong>Jadwal belum muncul:</strong> Pastikan Waka Kurikulum telah memetakan jadwal kelas di modul Jadwal Pelajaran.</span>
-                    </li>
+                <h2 class="font-headline-md text-base font-bold text-text-main font-display">Langkah Cepat Kendala Umum</h2>
+                <ul class="list-disc pl-4 space-y-2 text-xs text-on-surface-variant">
+                    <li><strong>Lupa kata sandi:</strong> Hubungi Admin TU di ruang tata usaha dengan membawa NIP atau NISN aktif.</li>
+                    <li><strong>Jadwal belum muncul:</strong> Pastikan Waka Kurikulum telah memetakan jadwal kelas di modul Jadwal Pelajaran.</li>
                 </ul>
-                <a href="{{ \Illuminate\Support\Facades\Route::has('bantuan') ? route('bantuan') : url('/bantuan') }}" class="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-bold text-brand hover:underline pt-1">
-                    <span>Baca FAQ Pusat Bantuan &rarr;</span>
+                <a href="{{ \Illuminate\Support\Facades\Route::has('bantuan') ? route('bantuan') : url('/bantuan') }}" class="min-h-[44px] inline-flex items-center text-xs font-bold text-brand hover:underline pt-1">
+                    Baca FAQ Pusat Bantuan
                 </a>
             </div>
         </div>

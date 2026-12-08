@@ -64,11 +64,11 @@ new class extends Component
 
 <section>
     <header>
-        <h2 class="text-lg font-medium text-gray-900">
+        <h2 class="text-lg font-bold text-text-primary font-display">
             {{ __('Profile Information') }}
         </h2>
 
-        <p class="mt-1 text-sm text-gray-600">
+        <p class="mt-1 text-sm text-text-secondary">
             {{ __("Update your account's profile information and email address.") }}
         </p>
     </header>
@@ -87,10 +87,10 @@ new class extends Component
 
             @if (auth()->user() instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! auth()->user()->hasVerifiedEmail())
                 <div>
-                    <p class="text-sm mt-2 text-gray-800">
+                    <p class="text-sm mt-2 text-text-primary">
                         {{ __('Your email address is unverified.') }}
 
-                        <button wire:click.prevent="sendVerification" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand">
+                        <button type="button" wire:click.prevent="sendVerification" class="min-h-[44px] px-1 underline text-sm text-brand hover:text-brand-hover rounded-md focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand">
                             {{ __('Click here to re-send the verification email.') }}
                         </button>
                     </p>

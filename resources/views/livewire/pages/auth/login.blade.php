@@ -91,11 +91,11 @@ new #[Layout('layouts.guest')] class extends Component
 <div class="bg-surface-container-lowest rounded-2xl shadow-card p-6 sm:p-8 w-full border border-border-default relative overflow-hidden" x-data="{ showPassword: false }">
     <!-- Logo & Header -->
     <div class="text-center mb-6 flex flex-col items-center">
-        <div class="w-16 h-16 mb-3 rounded-2xl bg-surface border border-border-default p-1.5 flex items-center justify-center shadow-card overflow-hidden">
-            <img src="{{ asset('images/man4jombang/logo-man4-jombang.jpg') }}" alt="Logo Resmi MAN 4 Jombang" class="w-full h-full object-contain" />
+        <div class="w-16 h-16 mb-3 rounded-2xl bg-white border border-border-default p-1.5 flex items-center justify-center shadow-card overflow-hidden">
+            <img src="{{ asset('images/man4jombang/logo-man4-jombang.jpg') }}" width="489" height="408" alt="Logo Resmi MAN 4 Jombang" class="w-full h-full object-contain" fetchpriority="high" />
         </div>
         <h1 class="text-2xl font-extrabold text-brand tracking-tight font-display">MAN 4 Jombang</h1>
-        <p class="text-xs text-text-secondary mt-1">Portal Akademik Terpadu — SmartAkademik</p>
+        <p class="text-xs text-text-secondary mt-1">Portal Akademik Terpadu | SmartAkademik</p>
     </div>
 
     <!-- Session Status -->
@@ -139,7 +139,7 @@ new #[Layout('layouts.guest')] class extends Component
                     required
                     autofocus
                     autocomplete="username"
-                    class="block w-full min-h-[44px] pl-10 pr-3 py-2.5 rounded-xl border border-border-default bg-surface-page text-sm text-text-primary placeholder:text-text-secondary focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all outline-none"
+                    class="block w-full min-h-[44px] pl-10 pr-3 py-2.5 rounded-xl border border-border-default bg-surface-page text-sm text-text-primary placeholder:text-text-secondary focus:border-brand focus:ring-2 focus:ring-brand/20 transition-colors"
                     placeholder="{{ $roleMeta['placeholder'] }}"
                 />
             </div>
@@ -163,14 +163,15 @@ new #[Layout('layouts.guest')] class extends Component
                     name="password"
                     required
                     autocomplete="current-password"
-                    class="block w-full min-h-[44px] pl-10 pr-12 py-2.5 rounded-xl border border-border-default bg-surface-page text-sm text-text-primary placeholder:text-text-secondary focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all outline-none"
+                    class="block w-full min-h-[44px] pl-10 pr-12 py-2.5 rounded-xl border border-border-default bg-surface-page text-sm text-text-primary placeholder:text-text-secondary focus:border-brand focus:ring-2 focus:ring-brand/20 transition-colors"
                     placeholder="••••••••"
                 />
                 <button
                     type="button"
                     @click="showPassword = !showPassword"
+                    :aria-pressed="showPassword.toString()"
                     aria-label="Tampilkan atau sembunyikan kata sandi"
-                    class="absolute inset-y-0 right-0 min-w-[44px] min-h-[44px] px-3 flex items-center justify-center text-text-secondary hover:text-brand transition-colors focus:outline-none"
+                    class="absolute inset-y-0 right-0 min-w-[44px] min-h-[44px] px-3 flex items-center justify-center text-text-secondary hover:text-brand rounded-r-xl transition-colors focus-visible:ring-2 focus-visible:ring-brand"
                 >
                     <svg x-show="!showPassword" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />

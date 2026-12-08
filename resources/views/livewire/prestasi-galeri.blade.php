@@ -1,7 +1,7 @@
 <div class="space-y-8">
     <!-- Header Section -->
     <div>
-        <h2 class="font-headline-lg text-2xl md:text-3xl font-bold text-text-main font-display">Galeri Prestasi Siswa</h2>
+        <h1 class="font-headline-lg text-2xl md:text-3xl font-bold text-text-main font-display">Galeri Prestasi Siswa</h1>
         <p class="font-body-default text-sm text-on-surface-variant mt-1">Arsip capaian akademik, sains, olahraga, seni, dan keagamaan siswa MAN 4 Jombang.</p>
     </div>
 
@@ -29,7 +29,7 @@
             <span class="text-on-surface-variant text-xs font-bold uppercase tracking-wider">Filter Kategori</span>
             <div class="flex flex-wrap gap-1.5">
                 @foreach(['Semua', 'Akademik', 'Olahraga', 'Seni', 'Keagamaan'] as $cat)
-                    <button type="button" wire:click="$set('category', '{{ $cat }}')" class="min-h-[36px] px-2.5 py-1 text-xs rounded-lg transition-colors {{ $category === $cat ? 'bg-brand text-white font-bold' : 'bg-surface-page text-on-surface-variant hover:bg-surface-container' }}">
+                    <button type="button" wire:key="cat-{{ $cat }}" wire:click="$set('category', '{{ $cat }}')" aria-pressed="{{ $category === $cat ? 'true' : 'false' }}" class="min-h-[44px] px-3 py-2 text-xs rounded-lg transition-colors {{ $category === $cat ? 'bg-brand text-white font-bold' : 'bg-surface-page text-on-surface-variant hover:bg-surface-container' }}">
                         {{ $cat }}
                     </button>
                 @endforeach
@@ -50,7 +50,7 @@
     @else
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach($items as $item)
-                <button type="button" wire:click="openDetail({{ $item->id }})" class="text-left bg-surface-container-lowest rounded-2xl shadow-card border border-border-default hover:border-brand/40 p-6 flex flex-col justify-between group transition-all duration-150 hover:shadow-md">
+                <button type="button" wire:key="prestasi-{{ $item->id }}" wire:click="openDetail({{ $item->id }})" class="text-left bg-surface-container-lowest rounded-2xl shadow-card border border-border-default hover:border-brand/40 p-6 flex flex-col justify-between group transition-colors duration-150">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
                             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide border {{ $item->tingkat === 'Nasional' ? 'bg-brand-surface text-brand-dark border-brand/20' : ($item->tingkat === 'Provinsi' ? 'bg-status-izin/15 text-status-izin border-status-izin/30' : 'bg-surface-container text-text-main border-border-default') }}">
@@ -85,7 +85,14 @@
 
     <!-- Detail Modal Dialog -->
     @if($isModalOpen)
-        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 animate-fade-in" role="dialog" aria-modal="true" aria-labelledby="prestasi-modal-title">
+        <div
+            @keydown.escape.window="$wire.set('isModalOpen', false)"
+            @click.self="$wire.set('isModalOpen', false)"
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fade-in"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="prestasi-modal-title"
+        >
             <div class="bg-surface-container-lowest rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-border-default flex flex-col gap-4">
                 <div class="flex justify-between items-start">
                     <div class="flex items-center gap-2">

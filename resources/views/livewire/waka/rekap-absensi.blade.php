@@ -2,8 +2,8 @@
     <!-- Header Title & Action Bar -->
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-            <h2 class="text-2xl md:text-3xl font-bold text-brand font-display">Rekapitulasi Presensi Bulanan</h2>
-            <p class="text-sm text-on-surface-variant mt-1">Laporan komprehensif tingkat kehadiran siswa per kelas dan matriks harian bulanan.</p>
+            <h1 class="text-2xl md:text-3xl font-bold text-brand font-display">Rekapitulasi Presensi Bulanan</h1>
+            <p class="text-sm text-on-surface-variant mt-1">Laporan tingkat kehadiran siswa per kelas dan matriks harian bulanan.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 print:hidden">
             <button wire:click="exportCsv" wire:loading.attr="disabled" class="px-4 min-h-[44px] border border-brand/20 bg-brand-surface hover:bg-brand/20 text-brand-dark rounded-xl text-xs font-bold transition-all active:scale-[0.98] flex items-center gap-2 disabled:opacity-60">
@@ -136,10 +136,16 @@
     </div>
 
     <!-- Data Table / Monthly Matrix Container -->
-    <div class="bg-surface-container-lowest rounded-2xl border border-border-default shadow-card flex flex-col overflow-hidden">
+    <div class="bg-surface-container-lowest rounded-2xl border border-border-default shadow-card flex flex-col overflow-hidden relative">
+        <div wire:loading wire:target="search, selectedKelas, startDate, endDate, matrixMonth, viewMode, previousPage, nextPage, gotoPage" role="status" aria-live="polite" class="absolute inset-0 z-20 bg-surface-container-lowest/85 flex items-center justify-center">
+            <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-surface-container-lowest border border-border-default shadow-card text-xs font-semibold text-text-main">
+                <svg class="w-5 h-5 animate-spin text-brand" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
+                <span>Memuat rekap presensi...</span>
+            </div>
+        </div>
         @if($viewMode === 'matrix')
             <div class="px-5 py-3.5 bg-surface border-b border-border-default flex items-center justify-between gap-2">
-                <h3 class="text-sm font-bold text-text-main font-display">Matriks Kehadiran Harian — {{ $matrixMonthLabel }}</h3>
+                <h2 class="text-sm font-bold text-text-main font-display">Matriks Kehadiran Harian: {{ $matrixMonthLabel }}</h2>
                 <span class="text-xs text-on-surface-variant tabular-nums">{{ $matrixDays }} Hari</span>
             </div>
             <div class="overflow-x-auto">
@@ -159,7 +165,7 @@
                                 $stat = $rekapData[$s->id] ?? ['persentase' => 0];
                                 $studentDays = $dailyMatrix[$s->id] ?? [];
                             @endphp
-                            <tr class="hover:bg-surface-container-low transition-colors">
+                            <tr wire:key="rekap-abs-row-{{ $s->id }}" class="hover:bg-surface-container-low transition-colors">
                                 <td class="py-2.5 px-4 sticky left-0 z-10 bg-surface-container-lowest border-r border-border-default">
                                     <p class="font-bold text-text-main truncate max-w-[170px]">{{ $s->nama }}</p>
                                     <p class="text-[10px] text-on-surface-variant font-mono">{{ $s->kelas->nama_kelas ?? '-' }}</p>
@@ -211,7 +217,7 @@
                                 $stat = $rekapData[$s->id] ?? ['hadir'=>0,'izin'=>0,'sakit'=>0,'alfa'=>0,'total'=>0,'persentase'=>0];
                                 $pct = $stat['persentase'];
                             @endphp
-                            <tr class="hover:bg-surface-container-low transition-colors">
+                            <tr wire:key="rekap-abs-row-{{ $s->id }}" class="hover:bg-surface-container-low transition-colors">
                                 <td class="py-2.5 px-5">
                                     <div class="flex items-center gap-3">
                                         <div class="w-8 h-8 rounded-full bg-brand-surface text-brand-dark flex items-center justify-center font-bold text-xs shrink-0">

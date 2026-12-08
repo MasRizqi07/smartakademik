@@ -45,7 +45,6 @@ class NilaiGuru extends Component
             return;
         }
 
-        // Get unique combinations of Kelas and Mapel taught by this Guru, ordered by class & subject
         $jadwals = JadwalPelajaran::query()
             ->join('kelas', 'jadwal_pelajaran.kelas_id', '=', 'kelas.id')
             ->join('mapel', 'jadwal_pelajaran.mapel_id', '=', 'mapel.id')

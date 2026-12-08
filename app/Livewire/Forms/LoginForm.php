@@ -36,12 +36,11 @@ class LoginForm extends Form
         $loginIdentifier = trim($this->email);
         $emailToAttempt = $loginIdentifier;
 
-        // Check if user entered NIP
+        // Allow login via NIP/NUPTK or NISN by resolving to the linked account email.
         $guru = Guru::with('user')->where('nip_nuptk', $loginIdentifier)->first();
         if ($guru && $guru->user) {
             $emailToAttempt = $guru->user->email;
         } else {
-            // Check if user entered NISN
             $siswa = Siswa::with('user')->where('nisn', $loginIdentifier)->first();
             if ($siswa && $siswa->user) {
                 $emailToAttempt = $siswa->user->email;
